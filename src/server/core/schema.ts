@@ -61,20 +61,24 @@ export const accounts = pgTable("accounts", {
   ...timestamps,
 });
 
-export const twoFactor = pgTable("two_factor", {
+export const twoFactors = pgTable("two_factor", {
   id: id(),
   userId: uuid("user_id")
     .notNull()
     .references(() => users.id, { onDelete: "cascade" }),
   secret: text("secret").notNull(),
   backupCodes: text("backup_codes").notNull(),
+  verified: boolean("verified").notNull().default(true),
+  failedVerificationCount: integer("failed_verification_count").notNull().default(0),
+  lockedUntil: timestamp("locked_until", { withTimezone: true }),
 });
 
-export const verification = pgTable("verification", {
+export const verifications = pgTable("verification", {
   id: id(),
   identifier: text("identifier").notNull(),
   value: text("value").notNull(),
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  ...timestamps,
 });
 
 export const items = pgTable(
@@ -114,6 +118,14 @@ export const usersRelations = relations(users, ({ many }) => ({
   accounts: many(accounts),
   items: many(items),
   files: many(files),
+}));
+
+export const sessionsRelations = relations(sessions, ({ one }) => ({
+  user: one(users, { fields: [sessions.userId], references: [users.id] }),
+}));
+
+export const accountsRelations = relations(accounts, ({ one }) => ({
+  user: one(users, { fields: [accounts.userId], references: [users.id] }),
 }));
 
 export const itemsRelations = relations(items, ({ one }) => ({
