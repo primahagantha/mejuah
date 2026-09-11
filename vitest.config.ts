@@ -5,8 +5,7 @@ export default defineConfig({
   plugins: [react()],
   test: {
     setupFiles: ["./tests/setup.ts"],
-    environment: "jsdom",
-    environmentMatchGlobs: [["tests/unit/routes/**", "node"], ["tests/unit/**", "node"]],
+    environment: "node",
     include: ["tests/unit/**/*.test.{ts,tsx}"],
     coverage: { provider: "v8", reporter: ["text", "lcov"] },
   },
