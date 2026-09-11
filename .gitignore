@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.astro/
+.vercel/
+.wrangler/
+.codegraph/
+coverage/
+playwright-report/
+test-results/
+*.log
+.env
+.env.*
+!.env.example
+!.env.test
+.DS_Store
