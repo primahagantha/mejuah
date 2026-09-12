@@ -91,4 +91,4 @@ Notes:
 
 # Codegraph
 
-Prefer `codegraph_explore` before grep/read for structural questions; treat returned source as read.
+Prefer `codegraph_explore` before grep/read for structural questions; treat returned source as read. Project-local install only: `npx @colbymchenry/codegraph init` (never run the global `install`; wire MCP config manually). Re-index with `/index-code` after large refactors and verify coverage of `src/`, `tests/`, `drizzle/`, `scripts/`.
