@@ -8,12 +8,12 @@ export interface ItemFilters {
 export type UpdateItemInput = Partial<Pick<Item, "title" | "description" | "status">>;
 
 export async function listItems(filters: ItemFilters = {}): Promise<Item[]> {
-  const res = await api.items.$get({ query: {} });
+  const res = await api.items.$get({
+    query: filters.status ? { status: filters.status } : {},
+  });
   if (!res.ok) throw new Error("Failed to load items");
   const body = await res.json();
-  const all = body.items as unknown as Item[];
-  if (!filters.status) return all;
-  return all.filter((item) => item.status === filters.status);
+  return body.items as unknown as Item[];
 }
 
 export async function createItem(input: { title: string; description?: string }): Promise<Item> {

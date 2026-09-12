@@ -19,17 +19,24 @@ const updateSchema = createSchema.partial();
 const listSchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(20),
   cursor: z.uuid().optional(),
+  status: z.enum(["todo", "in_progress", "done"]).optional(),
 });
 
 export const itemsRoutes = new Hono()
   .use("*", requireAuth)
   .get("/", zValidator("query", listSchema, validationHook), async (c) => {
     const user = getUser(c);
-    const { limit } = c.req.valid("query");
+    const { limit, status } = c.req.valid("query");
     const rows = await db()
       .select()
       .from(items)
-      .where(and(eq(items.userId, user.id), isNull(items.deletedAt)))
+      .where(
+        and(
+          eq(items.userId, user.id),
+          isNull(items.deletedAt),
+          ...(status ? [eq(items.status, status)] : []),
+        ),
+      )
       .orderBy(desc(items.createdAt))
       .limit(limit + 1);
     const hasMore = rows.length > limit;
