@@ -1,4 +1,5 @@
 ---
+import AuthButtons from "../islands/AuthButtons";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
@@ -10,8 +11,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       Vercel, or Cloudflare.
     </p>
     <div class="mt-8 flex items-center justify-center gap-4">
-      <a href="/login" class="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground">Log in</a>
-      <a href="/signup" class="rounded-md border px-4 py-2 text-sm font-medium">Sign up</a>
+      <AuthButtons client:idle />
     </div>
   </section>
 </BaseLayout>
