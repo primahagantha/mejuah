@@ -18,5 +18,8 @@ describe("items routes", () => {
       body: JSON.stringify({ title: "" }),
     });
     expect(res.status).toBe(400);
+    const body = (await res.json()) as { error: { code: string; requestId?: string } };
+    expect(body.error.code).toBe("VALIDATION_ERROR");
+    expect(body.error.requestId).toBeDefined();
   });
 });

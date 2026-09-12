@@ -6,6 +6,7 @@ import { allowedMime, env } from "../core/env";
 import { files } from "../core/schema";
 import { getUser, requireAuth } from "../middleware/auth";
 import { jsonError } from "../middleware/error";
+import { validationHook } from "../middleware/validation";
 import { db } from "../platform/db";
 import { createStorageProvider } from "../platform/storage";
 
@@ -30,7 +31,7 @@ const confirmSchema = z.object({ id: z.uuid() });
 
 export const storageRoutes = new Hono()
   .use("*", requireAuth)
-  .post("/presign", zValidator("json", presignSchema), async (c) => {
+  .post("/presign", zValidator("json", presignSchema, validationHook), async (c) => {
     const user = getUser(c);
     const { filename, mime, size } = c.req.valid("json");
     const safe = filename.replace(/[^a-zA-Z0-9._-]/g, "_");
@@ -47,7 +48,7 @@ export const storageRoutes = new Hono()
       .returning();
     return c.json({ uploadUrl: url, fileId: row?.id, key });
   })
-  .post("/confirm", zValidator("json", confirmSchema), async (c) => {
+  .post("/confirm", zValidator("json", confirmSchema, validationHook), async (c) => {
     const user = getUser(c);
     const { id } = c.req.valid("json");
     const [row] = await db()

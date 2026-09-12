@@ -5,6 +5,7 @@ import { z } from "zod";
 import { items } from "../core/schema";
 import { getUser, requireAuth } from "../middleware/auth";
 import { jsonError } from "../middleware/error";
+import { validationHook } from "../middleware/validation";
 import { db } from "../platform/db";
 
 const createSchema = z.object({
@@ -22,7 +23,7 @@ const listSchema = z.object({
 
 export const itemsRoutes = new Hono()
   .use("*", requireAuth)
-  .get("/", zValidator("query", listSchema), async (c) => {
+  .get("/", zValidator("query", listSchema, validationHook), async (c) => {
     const user = getUser(c);
     const { limit } = c.req.valid("query");
     const rows = await db()
@@ -35,7 +36,7 @@ export const itemsRoutes = new Hono()
     const data = hasMore ? rows.slice(0, limit) : rows;
     return c.json({ items: data, nextCursor: hasMore ? data[data.length - 1]?.id : null });
   })
-  .post("/", zValidator("json", createSchema), async (c) => {
+  .post("/", zValidator("json", createSchema, validationHook), async (c) => {
     const user = getUser(c);
     const input = c.req.valid("json");
     const [created] = await db()
@@ -44,7 +45,7 @@ export const itemsRoutes = new Hono()
       .returning();
     return c.json({ item: created }, 201);
   })
-  .patch("/:id", zValidator("json", updateSchema), async (c) => {
+  .patch("/:id", zValidator("json", updateSchema, validationHook), async (c) => {
     const user = getUser(c);
     const id = c.req.param("id");
     const input = c.req.valid("json");
