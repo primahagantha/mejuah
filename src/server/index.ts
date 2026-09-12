@@ -1,6 +1,10 @@
 import { Hono } from "hono";
+import { corsMiddleware } from "./middleware/cors";
 import { errorHandler, notFound } from "./middleware/error";
+import { headersMiddleware } from "./middleware/headers";
 import { requestLogger } from "./middleware/logger";
+import { originMiddleware } from "./middleware/origin";
+import { rateLimitMiddleware } from "./middleware/rate-limit";
 import { healthRoutes } from "./routes/health";
 
 export type Env = { Variables: { requestId: string; user?: unknown } };
@@ -8,6 +12,10 @@ export type Env = { Variables: { requestId: string; user?: unknown } };
 export function createApp(): Hono<Env> {
   const app = new Hono<Env>().basePath("/api");
   app.use("*", requestLogger);
+  app.use("*", headersMiddleware);
+  app.use("*", corsMiddleware);
+  app.use("*", originMiddleware);
+  app.use("*", rateLimitMiddleware);
   app.route("/health", healthRoutes);
   app.notFound(notFound);
   app.onError(errorHandler);
