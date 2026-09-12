@@ -34,7 +34,10 @@ export function createStorageProvider(opts: StorageOptions): StorageProvider {
   const client = new S3Client({
     region: "auto",
     endpoint: `https://${opts.accountId}.r2.cloudflarestorage.com`,
-    credentials: { accessKeyId: opts.accessKeyId ?? "", secretAccessKey: opts.secretAccessKey ?? "" },
+    credentials: {
+      accessKeyId: opts.accessKeyId ?? "",
+      secretAccessKey: opts.secretAccessKey ?? "",
+    },
   });
 
   return {

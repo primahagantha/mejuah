@@ -1,4 +1,4 @@
-import { getDb, type DrizzleDb } from "../core/db";
+import { type DrizzleDb, getDb } from "../core/db";
 
 export type { DrizzleDb };
 

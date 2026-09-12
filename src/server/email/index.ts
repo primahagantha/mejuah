@@ -45,15 +45,27 @@ export const mailer = createMailer({
 });
 
 export async function sendVerifyEmail(to: string, url: string): Promise<void> {
-  await mailer.send({ to, subject: "Verify your email", html: await render(VerifyEmailEmail({ url })) });
+  await mailer.send({
+    to,
+    subject: "Verify your email",
+    html: await render(VerifyEmailEmail({ url })),
+  });
 }
 
 export async function sendResetPasswordEmail(to: string, url: string): Promise<void> {
-  await mailer.send({ to, subject: "Reset your password", html: await render(ResetPasswordEmail({ url })) });
+  await mailer.send({
+    to,
+    subject: "Reset your password",
+    html: await render(ResetPasswordEmail({ url })),
+  });
 }
 
 export async function sendTwoFactorEnabledEmail(to: string): Promise<void> {
-  await mailer.send({ to, subject: "Two-factor enabled", html: await render(TwoFactorEnabledEmail()) });
+  await mailer.send({
+    to,
+    subject: "Two-factor enabled",
+    html: await render(TwoFactorEnabledEmail()),
+  });
 }
 
 export async function sendWelcomeEmail(to: string, name: string): Promise<void> {

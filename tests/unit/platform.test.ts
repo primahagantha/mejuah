@@ -8,12 +8,20 @@ describe("storage provider", () => {
   });
 
   it("rejects oversized uploads", async () => {
-    const provider = createStorageProvider({ mode: "memory", allowedMime: ["image/png"], maxBytes: 5 });
+    const provider = createStorageProvider({
+      mode: "memory",
+      allowedMime: ["image/png"],
+      maxBytes: 5,
+    });
     await expect(provider.presignPut("k", "image/png", 6)).rejects.toThrow();
   });
 
   it("returns a url for valid requests", async () => {
-    const provider = createStorageProvider({ mode: "memory", allowedMime: ["image/png"], maxBytes: 100 });
+    const provider = createStorageProvider({
+      mode: "memory",
+      allowedMime: ["image/png"],
+      maxBytes: 100,
+    });
     await expect(provider.presignPut("k", "image/png", 10)).resolves.toContain("memory://");
   });
 });

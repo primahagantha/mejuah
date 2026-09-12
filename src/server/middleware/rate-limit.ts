@@ -21,16 +21,19 @@ function getLimiter(): Ratelimit | null {
   return limiter;
 }
 
-export async function rateLimitMiddleware(c: Context, next: Next): Promise<void | Response> {
+export async function rateLimitMiddleware(c: Context, next: Next): Promise<Response | undefined> {
   const bucket = c.get("user") as { id?: string } | undefined;
   const key = deriveKey(c, bucket?.id);
   const active = getLimiter();
-  if (!active) return next();
+  if (!active) {
+    await next();
+    return;
+  }
   const result = await active.limit(key);
   c.header("x-ratelimit-remaining", String(result.remaining));
   if (!result.success) {
     c.header("retry-after", String(Math.ceil((result.reset - Date.now()) / 1000)));
     return jsonError(c, "RATE_LIMITED", "Too many requests", 429);
   }
-  return next();
+  await next();
 }
