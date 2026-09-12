@@ -6,7 +6,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
 const target = process.env.DEPLOY_TARGET ?? "node";
-const adapters = { node: node({ mode: "standalone" }), vercel, cloudflare };
+const adapters = { node: node({ mode: "standalone" }), vercel: vercel(), cloudflare: cloudflare() };
 
 export default defineConfig({
   output: "server",
