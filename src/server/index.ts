@@ -13,17 +13,22 @@ import { storageRoutes } from "./routes/storage";
 
 export type Env = { Variables: { requestId: string; user?: unknown } };
 
-export function createApp(): Hono<Env> {
+const apiRoutes = new Hono<Env>()
+  .route("/health", healthRoutes)
+  .route("/items", itemsRoutes)
+  .route("/storage", storageRoutes)
+  .route("/me", meRoutes);
+
+export type AppType = typeof apiRoutes;
+
+export function createApp() {
   const app = new Hono<Env>().basePath("/api");
   app.use("*", requestLogger);
   app.use("*", headersMiddleware);
   app.use("*", corsMiddleware);
   app.use("*", originMiddleware);
   app.use("*", rateLimitMiddleware);
-  app.route("/health", healthRoutes);
-  app.route("/items", itemsRoutes);
-  app.route("/storage", storageRoutes);
-  app.route("/me", meRoutes);
+  app.route("/", apiRoutes);
   app.on(["POST", "GET"], "/auth/*", (c) => auth.handler(c.req.raw));
   app.notFound(notFound);
   app.onError(errorHandler);
@@ -31,4 +36,3 @@ export function createApp(): Hono<Env> {
 }
 
 export const app = createApp();
-export type AppType = typeof app;
