@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { auth } from "./auth";
 import { corsMiddleware } from "./middleware/cors";
 import { errorHandler, notFound } from "./middleware/error";
 import { headersMiddleware } from "./middleware/headers";
@@ -17,6 +18,7 @@ export function createApp(): Hono<Env> {
   app.use("*", originMiddleware);
   app.use("*", rateLimitMiddleware);
   app.route("/health", healthRoutes);
+  app.on(["POST", "GET"], "/auth/*", (c) => auth.handler(c.req.raw));
   app.notFound(notFound);
   app.onError(errorHandler);
   return app;
