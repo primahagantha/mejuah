@@ -4,6 +4,8 @@ dist/
 .vercel/
 .wrangler/
 .codegraph/
+.claude/skills/
+agent/skills/
 coverage/
 playwright-report/
 test-results/
