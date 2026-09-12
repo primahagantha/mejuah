@@ -9,7 +9,7 @@ A production-shaped, type-safe fullstack starter: Astro shell with React islands
 - Demo domain: deletable `items` CRUD plus `files` upload flow (R2 presigned PUT + confirm).
 - Storage: R2 via S3-compatible API on Node/Vercel, native binding shape on Cloudflare; memory provider when R2 is unconfigured.
 - Email: Resend + React Email templates (welcome, verify, reset, two-factor enabled).
-- Hardening: fixed middleware order, origin verification, CORS allowlist, tiered rate limits, normalized error envelope, request logging with Pino.
+- Hardening: fixed middleware order, origin verification, CORS allowlist, single sliding-window rate limit (Upstash, keyed by user ID when authed else IP, limit from `RATE_LIMIT_ANON`; `RATE_LIMIT_AUTH`/`RATE_LIMIT_SENSITIVE` reserved for future tiers), normalized error envelope, request logging with Pino.
 - Testing: Vitest unit suite, Playwright E2E (always headless), axe accessibility spec.
 - CI: static, unit, E2E, matrix build, audit, container scan, and Lighthouse jobs.
 - AI context layer: `AGENTS.md` / `CLAUDE.md` / `.cursorrules`, OpenCode agents, skills, commands, and a codegraph skill.
@@ -91,7 +91,7 @@ src/
     email/               # Resend mailer + React Email templates
     platform/            # runtime-specific DB + storage (only place for these)
 drizzle/                 # migrations + seed (test@example.com + 20 items)
-scripts/                 # setup, db-reset
+scripts/                 # db-reset
 tests/                   # unit/** (vitest), e2e/** (playwright, headless always)
 .opencode/               # agents, skills, commands
 docs/                    # the 12 guides

@@ -1,6 +1,6 @@
 # Security
 
-Defense in depth: fixed middleware order, allowlisted origins, tiered rate limits, session auth, validated write paths, and a single error envelope that never leaks internals.
+Defense in depth: fixed middleware order, allowlisted origins, single sliding-window rate limit (Upstash, keyed by user ID when authed else IP, limit from `RATE_LIMIT_ANON`; `RATE_LIMIT_AUTH`/`RATE_LIMIT_SENSITIVE` reserved for future tiers), session auth, validated write paths, and a single error envelope that never leaks internals.
 
 ## Middleware Order (Fixed)
 
@@ -11,7 +11,7 @@ Defense in depth: fixed middleware order, allowlisted origins, tiered rate limit
 - **Secure headers** (`headersMiddleware`) on every request.
 - **CORS** allowlist from `CORS_ORIGINS` (comma-separated, parsed to `corsOrigins`).
 - **Origin verification** (`originMiddleware`): safe methods (`GET`/`HEAD`/`OPTIONS`) pass; other methods with an `Origin` header must match the allowlist or get `403 FORBIDDEN`.
-- **Rate limiting** (`rateLimitMiddleware`, Upstash sliding window per minute): tier vars default to `RATE_LIMIT_ANON=60`, `RATE_LIMIT_AUTH=300`, `RATE_LIMIT_SENSITIVE=10`. Keys are `user:<id>:<path>` when authenticated, `ip:<ip>:<path>` otherwise. When Upstash env is absent the middleware is a pass-through. Exceeded limits return `429 RATE_LIMITED` with `retry-after`.
+- **Rate limiting** (`rateLimitMiddleware`, Upstash sliding window per minute): single limiter with limit from `RATE_LIMIT_ANON` (default 60), keyed `user:<id>:<path>` when authenticated else `ip:<ip>:<path>` (`RATE_LIMIT_AUTH`/`RATE_LIMIT_SENSITIVE` are validated but reserved for future tiers). When Upstash env is absent the middleware is a pass-through; exceeded limits return `429 RATE_LIMITED` with `retry-after`.
 - **Auth**: `requireAuth` (401 when no session), `requireAdmin` (403 unless `role === "admin"`). See [authentication](authentication.md).
 
 ## Validation
