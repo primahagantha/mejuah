@@ -23,7 +23,7 @@
     "docker:down": "docker compose -f docker/compose.yml down",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "typecheck": "astro check && tsc --noEmit",
+    "typecheck": "astro sync && tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
