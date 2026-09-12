@@ -31,7 +31,11 @@ export default function Uploader(): React.JSX.Element {
   };
   return (
     <div className="flex items-center gap-2">
-      <Input type="file" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+      <Input
+        type="file"
+        aria-label="Choose file to upload"
+        onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+      />
       <Button onClick={upload} disabled={!file || status === "uploading"}>
         Upload
       </Button>
