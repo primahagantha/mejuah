@@ -4,7 +4,7 @@ description: Generate, apply, and seed Drizzle Postgres migrations for this boil
 
 # /db-migrate
 
-Run from the repo root (`D:\production\boilerplate`):
+Run from the repo root:
 
 1. `pnpm db:generate` (`drizzle-kit generate` — snapshot `src/server/core/schema.ts` into `drizzle/`).
 2. `pnpm db:migrate` (`drizzle-kit migrate` — apply `drizzle/` migrations via `drizzle.config.ts`).

@@ -19,5 +19,5 @@ You own all server logic under `src/server/`.
 ## Owned files
 
 - `src/server/index.ts`, `src/server/routes/`, `src/server/middleware/`, `src/server/core/`
-- `src/server/auth/`, `src/server/storage/` via `src/server/platform/storage.ts`, `src/server/email/`, `src/server/platform/`
+- `src/server/auth/`, `src/server/email/`, `src/server/platform/` (types, env, db, storage), storage route `src/server/routes/storage.ts`
 - `drizzle/`, `drizzle.config.ts`, `scripts/db-reset.ts`

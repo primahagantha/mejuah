@@ -19,7 +19,7 @@ Stack: Astro 7, React 19, Tailwind 4, Hono 4.13, Drizzle 0.45 / Postgres, Better
 
 # File Boundaries
 
-- Backend: `src/server/index.ts` (app + `apiRoutes` + `AppType`), `src/server/routes/` (health, me, items, storage), `src/server/middleware/` (logger, headers, cors, origin, rate-limit, auth, error, validation), `src/server/core/` (env, db, schema, logger), `src/server/auth/`, `src/server/storage/`, `src/server/email/`, `src/server/platform/` (types, env, db, storage).
+- Backend: `src/server/index.ts` (app + `apiRoutes` + `AppType`), `src/server/routes/` (health, me, items, storage), `src/server/middleware/` (logger, headers, cors, origin, rate-limit, auth, error, validation), `src/server/core/` (env, db, schema, logger), `src/server/auth/`, `src/server/email/`, `src/server/platform/` (types, env, db, storage).
 - Frontend: `src/pages/`, `src/layouts/`, `src/components/`, `src/islands/`, `src/features/`, `src/lib/` (api-client, query-client, utils), `src/styles/global.css`.
 - Data: `drizzle/` (migrations, seed), `drizzle.config.ts`, `scripts/` (setup, db-reset).
 - Tests: `tests/unit/**` (vitest), `tests/e2e/**` (playwright, headless always).

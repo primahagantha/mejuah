@@ -1,5 +1,5 @@
 ---
-description: Run the full pre-push gate for this boilerplate: Biome, typecheck, unit tests.
+description: "Run the full pre-push gate for this boilerplate: Biome, typecheck, unit tests."
 ---
 
 # /review
