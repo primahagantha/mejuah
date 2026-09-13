@@ -34,6 +34,6 @@ Absent `UPSTASH_REDIS_REST_URL`/`TOKEN`, the middleware passes everything throug
 
 `R2_ACCOUNT_ID` is unset, so storage runs in `memory` mode. Set the full R2 group (`R2_ACCOUNT_ID`, keys, `R2_BUCKET`) to get real presigned URLs. `VALIDATION_ERROR` on presign means MIME/size/key guards rejected the request — compare against `UPLOAD_ALLOWED_MIME` / `UPLOAD_MAX_BYTES`.
 
-## Lighthouse CI Fails on Assert
+## Lighthouse CI Warns on Scores
 
-`.lighthouserc.json` uses `preset: "lighthouse:no-pwa"` against `/` and `/dashboard` with a single run — strict enough to fail on a bad day. See [ai-agents](ai-agents.md) for how to relax it.
+`.lighthouserc.json` collects `/`, `/login`, and `/signup` with a single run (`numberOfRuns: 1`) and every assertion is `warn`-only, so a bad day cannot red the build — but it also cannot catch a regression. `/dashboard` is not audited. Tighten thresholds (prefer per-metric budgets for LCP/CLS/TBT/INP) only after scores are stable; see the `web-perf-lighthouse` skill for the workflow.

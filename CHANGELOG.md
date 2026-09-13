@@ -6,7 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- **Demo landing** — prerendered `/` with a status badge, stack strip, feature cards, and a three-step try-it guide; `/login`, `/signup`, and `/two-factor` are prerendered too, and `BaseLayout` now ships `meta description` plus Open Graph tags.
+- **Two-factor UI** — TOTP enrollment on the dashboard (`TwoFactorSetup`: password confirm, QR code, secret copy, backup codes, verify step), a `/two-factor` sign-in verification page (`TwoFactorVerify`), and login redirect when a second factor is required.
+- **Agent skills** — eleven skills mirrored across `.opencode/skill/`, `agent/skills/`, `.agents/skills/`, and `.claude/skills/`: nine SEO workflows adapted from `every-app/open-seo` plus `web-perf-lighthouse` and `wcag-a11y`.
+
+### Changed
+
+- Removed unused production dependencies (`lucide-react`, `react-hook-form`, `@hookform/resolvers`); moved `@tanstack/react-query-devtools` to devDependencies; added `qrcode.react` for TOTP enrollment.
+- Axe accessibility spec now also covers `/two-factor`.
+
+### Fixed
+
+- Landing color-contrast violations on the status badge and inline code (axe `color-contrast`, serious).
+- Missing accessible name on the favicon SVG.
+- `biome.json` schema version mismatch with the installed Biome CLI.
 
 ## [1.0.0] - 2026-09-12
 

@@ -9,7 +9,7 @@ After every trim, re-run the gate: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `
 | Module | Files | Portfolio | Simple game/site | SaaS MVP | Large app |
 | ------ | ----- | --------- | ---------------- | -------- | --------- |
 | Auth (server) | `src/server/auth/`, `src/server/middleware/auth.ts`, `src/lib/auth-client.ts` | Trim | Trim | Keep | Keep + roles |
-| Auth UI | `src/islands/LoginForm.tsx`, `SignupForm.tsx`, `AuthButtons.tsx`, `src/pages/login.astro`, `signup.astro` | Trim | Trim | Keep | Keep |
+| Auth UI | `src/islands/LoginForm.tsx`, `SignupForm.tsx`, `AuthButtons.tsx`, `TwoFactorSetup.tsx`, `TwoFactorVerify.tsx`, `src/pages/login.astro`, `signup.astro`, `two-factor.astro` | Trim | Trim | Keep | Keep |
 | Items demo | `src/server/routes/items.ts`, `src/features/items/`, `src/islands/ItemsDashboard.tsx`, `src/pages/dashboard.astro` | Trim | Trim | Extend | Extend |
 | Storage | `src/server/routes/storage.ts`, `src/islands/Uploader.tsx`, `src/server/platform/storage.ts` | Trim | Optional | Keep | Keep |
 | Email | `src/server/email/` | Trim | Trim | Keep | Keep |
@@ -81,4 +81,4 @@ If you are picking up this boilerplate and are unsure which preset fits, answer 
 4. Transactional email (verify, reset, receipts)? Yes → keep Email (Preset 3+).
 5. More than one developer or more than ~5 resources? Yes → Preset 4 conventions from day one.
 6. Deploy target today: VPS/Docker (`node`, default), Vercel, or Cloudflare? Cloudflare Workers is compile-only in v1 — pick it only if you accept the manual items in `docs/deployment-cloudflare.md`.
-7. Do you need TOTP enrollment UI or per-user rate-limit tiers? Both are documented TODOs — budget for them or defer explicitly.
+7. Do you need per-user rate-limit tiers? They are a documented TODO — budget for them or defer explicitly. (TOTP enrollment UI ships with the template: `TwoFactorSetup` on the dashboard plus the `/two-factor` sign-in page.)
