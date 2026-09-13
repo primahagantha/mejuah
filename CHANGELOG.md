@@ -28,7 +28,7 @@ Initial release of the boilerplate.
 - **CI** — GitHub Actions with static, unit, e2e, build matrix, audit, container scan, and Lighthouse jobs.
 - **Tooling** — Biome as the only linter/formatter, Husky hooks (`pre-commit` lint-staged plus optional gitleaks, `pre-push` typecheck and tests, `commit-msg` commitlint), and t3-env validated environment variables.
 - **AI context layer** — `AGENTS.md` as the single source of truth with `CLAUDE.md` and `.cursorrules` as thin pointers, plus `.opencode/` agents, commands, and skills, and a codegraph index.
-- **Documentation** — README plus twelve guides covering getting started, architecture, authentication, database, storage, security, the three deploy targets, testing, troubleshooting, and the AI agent layer.
+- **Documentation** — README plus thirteen guides covering getting started, architecture, authentication, database, storage, security, the three deploy targets, testing, troubleshooting, presets, and the AI agent layer.
 
 ### Known limitations
 
