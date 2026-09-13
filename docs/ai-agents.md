@@ -4,15 +4,15 @@ How the AI context layer fits together: checked-in rules, OpenCode agents/skills
 
 ## Rule Files Split
 
-- `AGENTS.md` — canonical. Architecture, file boundaries, commands, coding and security rules, the `apiRoutes` invariant, the Codegraph note. Edit this one when rules change.
-- `CLAUDE.md` — pointer to `AGENTS.md` plus a one-paragraph summary. Keeps Claude Code oriented without duplicating rules.
-- `.cursorrules` — same pointer with the hard rules inline (strict TS, no `any`, Biome, Zod validation, no server secrets on the client).
+- `AGENTS.md` — canonical. Architecture, file boundaries, commands, coding and security rules, the `apiRoutes` invariant, the commit convention, the release flow, agent playbooks, decision records, and the Codegraph note. Edit this one when rules change.
+- `CLAUDE.md` — pointer to `AGENTS.md` plus the non-negotiables (commit convention, `apiRoutes` invariant, `validationHook`, headless E2E, the pre-handoff gate). Keeps Claude Code oriented without duplicating rules.
+- `.cursorrules` — same pointer with the hard rules inline (strict TS, no `any`, Biome, Zod validation, no server secrets on the client, Conventional Commits).
 
 ## `.opencode/` Contents
 
 - `agent/` — six subagents: `architect` (design), `backend` (Hono/Drizzle), `frontend` (Astro islands), `reviewer` (code review), `security` (threat review), `guide` (answers how-to questions from these docs).
-- `skill/` — 20 repo skills keyframing the stack: `hono-rpc`, `hono-security`, `drizzle-schema`, `drizzle-migrations`, `better-auth`, `r2-presign`, `resend-email`, `upstash-rate-limit`, `t3-env`, `zod-schemas`, `tanstack-query`, `zustand`, `astro-islands`, `vitest`, `playwright`, `axe-a11y`, `biome`, `docker`, `owasp-top-10`, `codegraph`.
-- `command/` — `/db-migrate` (safe migrate flow), `/review` (review pass), `/new-island` (scaffold an island + feature slice), `/deploy` (target-aware deploy), `/index-code` (re-index codegraph).
+- `skill/` — 21 repo skills keyframing the stack: `hono-rpc`, `hono-security`, `drizzle-schema`, `drizzle-migrations`, `better-auth`, `r2-presign`, `resend-email`, `upstash-rate-limit`, `t3-env`, `zod-schemas`, `tanstack-query`, `zustand`, `astro-islands`, `vitest`, `playwright`, `axe-a11y`, `biome`, `docker`, `owasp-top-10`, `codegraph`, `semantic-commits`.
+- `command/` — `/db-migrate` (safe migrate flow), `/review` (review pass), `/new-island` (scaffold an island + feature slice), `/deploy` (target-aware deploy), `/index-code` (re-index codegraph), `/commit` (Conventional Commit validated by commitlint), `/release` (semver bump + changelog + tag).
 
 ## Guide Subagent
 

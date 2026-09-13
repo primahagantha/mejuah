@@ -126,6 +126,10 @@ Every script exists in `package.json`. Run via `pnpm <script>` (or `npx <underly
 | `test:watch`     | `vitest`                                            |
 | `test:e2e`       | `playwright test`                                   |
 | `test:a11y`      | `playwright test tests/e2e/a11y.spec.ts`            |
+| `commitlint`     | `commitlint --from origin/main --to HEAD`           |
+| `release:patch`  | `npm version patch -m "chore(release): v%s"`        |
+| `release:minor`  | `npm version minor -m "chore(release): v%s"`        |
+| `release:major`  | `npm version major -m "chore(release): v%s"`        |
 | `prepare`        | `husky`                                             |
 
 Notes:
@@ -136,12 +140,16 @@ Notes:
 
 ## AI Context & Agents
 
-- `AGENTS.md` is canonical; `CLAUDE.md` and `.cursorrules` point at it with a short summary.
+- `AGENTS.md` is canonical — architecture, commands, coding and security rules, commit convention, release flow, agent playbooks, and decision records. `CLAUDE.md` and `.cursorrules` point at it with a short summary rather than duplicating it.
 - `.opencode/agent/` holds `architect`, `backend`, `frontend`, `reviewer`, `security`, and `guide` subagents.
-- `.opencode/skill/` holds 20 repo skills (Hono RPC, Drizzle, Better-Auth, R2 presign, Upstash, codegraph, and more).
-- `.opencode/command/` holds `/db-migrate`, `/review`, `/new-island`, `/deploy`, `/index-code`.
+- `.opencode/skill/` holds 21 repo skills (Hono RPC, Drizzle, Better-Auth, R2 presign, Upstash, semantic commits, codegraph, and more).
+- `.opencode/command/` holds `/db-migrate`, `/review`, `/new-island`, `/deploy`, `/index-code`, `/commit`, `/release`.
 - `.agents/skills/` holds 13 taste-skills pinned by `skills-lock.json`.
 - The `guide` subagent answers how-to questions from these docs.
+
+## Commits & Releases
+
+Conventional Commits (`type(scope): subject`) enforced by commitlint in the `commit-msg` hook. Versioning is semver derived from commit types; releases update `CHANGELOG.md` then run `pnpm release:*`. See [CONTRIBUTING.md](CONTRIBUTING.md) and the Commit Convention section of `AGENTS.md`.
 
 See [docs/ai-agents.md](docs/ai-agents.md).
 
