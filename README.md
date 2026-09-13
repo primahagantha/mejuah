@@ -5,11 +5,11 @@ A production-shaped, type-safe fullstack starter: Astro shell with React islands
 ## Features
 
 - Type-safe API: Hono `AppType` consumed with `hc<AppType>` — client and server can never drift.
-- Auth: email/password with verification, password reset, Google/GitHub OAuth, two-factor.
+- Auth: email/password with verification, password reset, Google/GitHub OAuth, sign-in/sign-up forms, session-aware UI, and a fail-closed dashboard guard. Two-factor is wired server-side; the TOTP enrollment UI is not built yet.
 - Demo domain: deletable `items` CRUD plus `files` upload flow (R2 presigned PUT + confirm).
-- Storage: R2 via S3-compatible API on Node/Vercel, native binding shape on Cloudflare; memory provider when R2 is unconfigured.
+- Storage: R2 via S3-compatible API on Node/Vercel; memory provider when R2 is unconfigured. Confirm verifies the object exists before marking a file uploaded.
 - Email: Resend + React Email templates (welcome, verify, reset, two-factor enabled).
-- Hardening: fixed middleware order, origin verification, CORS allowlist, single sliding-window rate limit (Upstash, keyed by user ID when authed else IP, limit from `RATE_LIMIT_ANON`; `RATE_LIMIT_AUTH`/`RATE_LIMIT_SENSITIVE` reserved for future tiers), normalized error envelope, request logging with Pino.
+- Hardening: fixed middleware order, origin verification, CORS allowlist, single pre-auth sliding-window rate limit (Upstash, IP-keyed; `RATE_LIMIT_AUTH`/`RATE_LIMIT_SENSITIVE` reserved), normalized error envelope with `fieldErrors`, request logging with Pino.
 - Testing: Vitest unit suite, Playwright E2E (always headless), axe accessibility spec.
 - CI: static, unit, E2E, matrix build, audit, container scan, and Lighthouse jobs.
 - AI context layer: `AGENTS.md` / `CLAUDE.md` / `.cursorrules`, OpenCode agents, skills, commands, and a codegraph skill.
@@ -66,9 +66,9 @@ See [docs/getting-started.md](docs/getting-started.md) for the full walkthrough 
 
 | Target     | Adapter              | Command                  | Notes                                              |
 | ---------- | -------------------- | ------------------------ | -------------------------------------------------- |
-| `node`     | `@astrojs/node`      | `pnpm build:node`        | Default. Standalone server, Docker image included. |
-| `vercel`   | `@astrojs/vercel`    | `pnpm build:vercel`      | Serverless. Build command is preset in `vercel.json`. |
-| `cloudflare` | `@astrojs/cloudflare` | `pnpm build:cloudflare` | Workers. Hyperdrive + R2 bindings in `wrangler.jsonc`. |
+| `node`     | `@astrojs/node`      | `pnpm build:node`        | Default and fully supported. Standalone server, Docker image included. |
+| `vercel`   | `@astrojs/vercel`    | `pnpm build:vercel`      | Supported. Serverless; build command preset in `vercel.json`. Build the artifact on Linux/CI (Windows hits an EPERM symlink step). |
+| `cloudflare` | `@astrojs/cloudflare` | `pnpm build:cloudflare` | Compiles today, runtime not yet verified. Needs a real Hyperdrive ID, an R2 bucket, and binding→connection-string threading (TODO). |
 
 Per-target guides: [Node](docs/deployment-node.md), [Vercel](docs/deployment-vercel.md), [Cloudflare](docs/deployment-cloudflare.md).
 

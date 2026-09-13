@@ -11,7 +11,7 @@ export function Dialog({
   onClose: () => void;
   title: string;
   children: ReactNode;
-}) {
+}): React.JSX.Element | null {
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();

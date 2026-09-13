@@ -2,6 +2,8 @@
 
 Workers target (`DEPLOY_TARGET=cloudflare`, `@astrojs/cloudflare` adapter, `nodejs_compat` flag). Postgres is reached through Hyperdrive; uploads use the R2 binding.
 
+> **Support status.** `pnpm build:cloudflare` compiles and is checked in CI, but the Workers **runtime path is not yet verified end to end**. `node` and `vercel` are the fully supported v1 targets. Before this target is production-ready you must finish the items under [Remaining manual work](#remaining-manual-work) — most importantly threading the Hyperdrive binding into the DB connection string. `src/server/platform/db.ts` currently resolves Hyperdrive from `globalThis.__HYPERDRIVE__` / `HYPERDRIVE_CONNECTION_STRING` and falls back to `DATABASE_URL`; a real Workers request supplies the binding on `env`, so that plumbing is still a TODO.
+
 ## Bindings (`wrangler.jsonc`)
 
 ```jsonc
@@ -31,8 +33,10 @@ npx wrangler deploy
 
 The `build` CI job compiles this target on every push/PR, but `wrangler deploy` itself is manual.
 
-## What Remains Manual
+## Remaining manual work
 
+- **Thread the Hyperdrive binding into the DB connection (TODO, blocking).** Pass the Workers `env.HYPERDRIVE.connectionString` into the request context and have `src/server/platform/db.ts` read it, instead of relying on the `globalThis` / env-var fallback.
+- **Verify Node-only libraries under `workerd`.** `pino` (`src/server/core/logger.ts`), `postgres` (`src/server/core/db.ts`), and the AWS S3 client (`src/server/platform/storage.ts`) are imported on the request path. They build, but confirm each runs on Workers or swap in a native/injected implementation (for example the `R2Bucket` binding instead of the S3 client).
 - Creating/replacing the Hyperdrive ID (placeholder checked in on purpose for local shape).
 - Creating the R2 bucket and any custom domain for `R2_PUBLIC_URL`.
 - `wrangler secret put` for every secret (Workers have no `.env` file).

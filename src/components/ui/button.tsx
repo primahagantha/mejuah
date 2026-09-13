@@ -22,6 +22,6 @@ export interface ButtonProps
   extends ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {}
 
-export function Button({ className, variant, size, ...props }: ButtonProps) {
+export function Button({ className, variant, size, ...props }: ButtonProps): React.JSX.Element {
   return <button className={cn(buttonVariants({ variant, size }), className)} {...props} />;
 }

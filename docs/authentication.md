@@ -41,6 +41,19 @@ import { getUser, requireAuth } from "../middleware/auth";
 
 `items` and `storage` routes both mount `requireAuth` for all their endpoints; `me` returns the current session user.
 
+## Client UI
+
+`src/lib/auth-client.ts` exports `authClient` (`createAuthClient()` from `better-auth/react`). The shipped UI:
+
+- `src/islands/LoginForm.tsx` — email/password sign-in plus Google and GitHub buttons (`authClient.signIn.email`, `authClient.signIn.social`).
+- `src/islands/SignupForm.tsx` — name/email/password sign-up (`authClient.signUp.email`).
+- `src/islands/AuthButtons.tsx` — session-aware header state via `authClient.useSession()`, with sign-out.
+- `src/pages/dashboard.astro` — fail-closed server guard: it resolves the session in frontmatter and redirects to `/login` when there is no session or when the session lookup throws (so it degrades safely without a database).
+
+OAuth providers are only registered when both the client id and secret are set, so unset credentials do not produce broken provider endpoints.
+
+**Not built yet:** TOTP enrollment UI. The server side (Better-Auth `twoFactor()` plugin plus the `two_factor` table) is wired, but there is no enrollment/challenge screen, so there is no two-factor E2E spec. Live sign-in and verification also need Postgres plus a Resend key.
+
 ## Email Verification
 
 `emailAndPassword.requireEmailVerification` is `true`: new accounts must verify before signing in with a password. Verification, reset, welcome, and two-factor-enabled messages are React Email templates in `src/server/email/templates/`.

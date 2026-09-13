@@ -137,6 +137,11 @@ jobs:
   lighthouse:
     runs-on: ubuntu-latest
     needs: [build]
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/boilerplate
+      BETTER_AUTH_SECRET: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+      APP_URL: http://localhost:4321
+      CORS_ORIGINS: http://localhost:4321
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
