@@ -1,9 +1,10 @@
 ---
+import SignupForm from "../islands/SignupForm";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 <BaseLayout title="Sign up">
   <div class="mx-auto max-w-sm">
     <h1 class="mb-4 text-2xl font-bold">Sign up</h1>
-    <p class="text-sm text-muted-foreground">Wire this form to <code>authClient.signUp.email</code> (Better-Auth client).</p>
+    <SignupForm client:load />
   </div>
 </BaseLayout>

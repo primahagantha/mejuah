@@ -2,6 +2,18 @@
 import ItemsDashboard from "../islands/ItemsDashboard";
 import Uploader from "../islands/Uploader";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { auth } from "../server/auth";
+
+let session: Awaited<ReturnType<typeof auth.api.getSession>> | null = null;
+try {
+  session = await auth.api.getSession({ headers: Astro.request.headers });
+} catch {
+  session = null;
+}
+
+if (!session?.user) {
+  return Astro.redirect("/login");
+}
 ---
 <BaseLayout title="Dashboard">
   <h1 class="mb-6 text-2xl font-bold">Dashboard</h1>

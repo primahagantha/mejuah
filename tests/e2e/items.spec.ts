@@ -1,8 +1,9 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("items", () => {
-  test("dashboard renders items or empty state", async ({ page }) => {
+  test("dashboard redirects unauthenticated visitors to login", async ({ page }) => {
     await page.goto("/dashboard");
-    await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+    await expect(page).toHaveURL(/\/login/);
+    await expect(page.getByRole("heading", { name: "Login" })).toBeVisible();
   });
 });

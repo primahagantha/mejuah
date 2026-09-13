@@ -7,6 +7,10 @@ import { type DrizzleDb, db } from "../platform/db";
 import { authHooks, sendReset, sendVerification } from "./hooks";
 
 export function buildAuthOptions(database: DrizzleDb = db()): BetterAuthOptions {
+  const googleId = process.env.GOOGLE_CLIENT_ID?.trim() || undefined;
+  const googleSecret = process.env.GOOGLE_CLIENT_SECRET?.trim() || undefined;
+  const githubId = process.env.GITHUB_CLIENT_ID?.trim() || undefined;
+  const githubSecret = process.env.GITHUB_CLIENT_SECRET?.trim() || undefined;
   return {
     secret: env.BETTER_AUTH_SECRET,
     baseURL: env.APP_URL,
@@ -30,14 +34,12 @@ export function buildAuthOptions(database: DrizzleDb = db()): BetterAuthOptions 
       },
     },
     socialProviders: {
-      google: {
-        clientId: env.GOOGLE_CLIENT_ID ?? "",
-        clientSecret: env.GOOGLE_CLIENT_SECRET ?? "",
-      },
-      github: {
-        clientId: env.GITHUB_CLIENT_ID ?? "",
-        clientSecret: env.GITHUB_CLIENT_SECRET ?? "",
-      },
+      ...(googleId && googleSecret
+        ? { google: { clientId: googleId, clientSecret: googleSecret } }
+        : {}),
+      ...(githubId && githubSecret
+        ? { github: { clientId: githubId, clientSecret: githubSecret } }
+        : {}),
     },
     plugins: [twoFactor()],
     databaseHooks: authHooks,
