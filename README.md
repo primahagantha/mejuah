@@ -94,8 +94,12 @@ drizzle/                 # migrations + seed (test@example.com + 20 items)
 scripts/                 # db-reset
 tests/                   # unit/** (vitest), e2e/** (playwright, headless always)
 .opencode/               # agents, skills, commands
-docs/                    # the 12 guides
+docs/                    # the 13 guides
 ```
+
+## Which Preset Fits Your Project?
+
+This boilerplate ships batteries included, but you rarely need all of it. Start from the questionnaire and trim table in [docs/presets.md](docs/presets.md): portfolio/landing, simple game or interactive site, SaaS MVP (the default shape), large team app, or fully static site — each with the exact files to keep, trim, or extend.
 
 See [docs/architecture.md](docs/architecture.md) for the full picture, including the `apiRoutes` invariant: add every future Hono route to the `apiRoutes` chain in `src/server/index.ts`, never directly on the basePath app, or RPC types silently diverge.
 
