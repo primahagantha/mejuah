@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npx cross-env DEPLOY_TARGET=vercel astro build",
+  "installCommand": "npx pnpm install --frozen-lockfile"
+}

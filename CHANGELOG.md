@@ -1,0 +1,57 @@
+# Changelog
+
+All notable changes to this project are documented here.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Commits follow [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) and are enforced by commitlint in the `commit-msg` hook.
+
+## [Unreleased]
+
+### Added
+
+- **Demo landing** — prerendered `/` with a status badge, stack strip, feature cards, and a three-step try-it guide; `/login`, `/signup`, and `/two-factor` are prerendered too, and `BaseLayout` now ships `meta description` plus Open Graph tags.
+- **Two-factor UI** — TOTP enrollment on the dashboard (`TwoFactorSetup`: password confirm, QR code, secret copy, backup codes, verify step), a `/two-factor` sign-in verification page (`TwoFactorVerify`), and login redirect when a second factor is required.
+- **Agent skills** — eleven skills mirrored across `.opencode/skill/`, `agent/skills/`, `.agents/skills/`, and `.claude/skills/`: nine SEO workflows adapted from `every-app/open-seo` plus `web-perf-lighthouse` and `wcag-a11y`.
+
+### Changed
+
+- Removed unused production dependencies (`lucide-react`, `react-hook-form`, `@hookform/resolvers`); moved `@tanstack/react-query-devtools` to devDependencies; added `qrcode.react` for TOTP enrollment.
+- Axe accessibility spec now also covers `/two-factor`.
+
+### Fixed
+
+- Landing color-contrast violations on the status badge and inline code (axe `color-contrast`, serious).
+- Missing accessible name on the favicon SVG.
+- `biome.json` schema version mismatch with the installed Biome CLI.
+
+## [1.0.0] - 2026-09-12
+
+Initial release of the boilerplate.
+
+### Added
+
+- **Shell and UI** — Astro 7 server output with React 19 islands, Tailwind 4 with an inline `@theme` shadcn palette (light/dark), and `button` / `input` / `card` / `badge` / `dialog` primitives.
+- **API** — Hono 4.13 mounted at `/api/[...all]`, with the route tree exported as `AppType` and consumed through `hc<AppType>` for end-to-end type safety.
+- **Middleware pipeline** — fixed order: request logger (Pino, request id) → secure headers → CORS allowlist → origin verification → Upstash sliding-window rate limit → per-route auth → route → normalized `notFound` / `onError`.
+- **Error envelope** — every failure returns `{ error: { code, message, requestId, fieldErrors? } }` with codes `VALIDATION_ERROR | UNAUTHORIZED | FORBIDDEN | NOT_FOUND | RATE_LIMITED | INTERNAL`; Zod failures flow through a shared `validationHook`.
+- **Data layer** — one Drizzle Postgres schema (`users`, `sessions`, `accounts`, `two_factor`, `verification`, `items`, `files`) with two migrations, plus seed and reset scripts.
+- **Auth** — Better-Auth 1.7 with the Drizzle adapter, email/password with required verification, password reset, Google and GitHub OAuth (registered only when credentials are present), the two-factor plugin, sign-in/sign-up forms, session-aware header, and a fail-closed dashboard guard.
+- **Storage** — Cloudflare R2 presigned PUT uploads with per-user keys, MIME/size validation, and an existence check before a file is marked uploaded; an in-memory provider is used when R2 is unconfigured.
+- **Email** — Resend with React Email templates for welcome, verification, password reset, and two-factor-enabled.
+- **Demo domain** — a deletable `items` vertical slice: routes, Zod schemas, TanStack Query hooks, a Zustand UI store, and islands.
+- **Deploy targets** — `DEPLOY_TARGET` selects `node` (default, Docker image included), `vercel`, or `cloudflare`; runtime-specific code is confined to `src/server/platform/`.
+- **Testing** — Vitest unit and component suites (jsdom per file), Playwright E2E that is always headless, and an axe accessibility spec.
+- **CI** — GitHub Actions with static, unit, e2e, build matrix, audit, container scan, and Lighthouse jobs.
+- **Tooling** — Biome as the only linter/formatter, Husky hooks (`pre-commit` lint-staged plus optional gitleaks, `pre-push` typecheck and tests, `commit-msg` commitlint), and t3-env validated environment variables.
+- **AI context layer** — `AGENTS.md` as the single source of truth with `CLAUDE.md` and `.cursorrules` as thin pointers, plus `.opencode/` agents, commands, and skills, and a codegraph index.
+- **Documentation** — README plus thirteen guides covering getting started, architecture, authentication, database, storage, security, the three deploy targets, testing, troubleshooting, presets, and the AI agent layer.
+
+### Known limitations
+
+- The Cloudflare Workers target compiles but its runtime path is unverified: the Hyperdrive binding is not yet threaded into the connection string, and Node-only libraries on the request path still need `workerd` validation. `node` and `vercel` are the supported targets.
+- There is no TOTP enrollment UI, so two-factor has no E2E coverage.
+- Item listing is limit-only; cursor pagination was intentionally removed rather than left as a non-functional contract.
+- Rate limiting runs before authentication, so keys are effectively IP-based; `RATE_LIMIT_AUTH` and `RATE_LIMIT_SENSITIVE` are reserved.
+- `pnpm build:vercel` fails on Windows at a symlink step; build that target on Linux or in CI.
+
+[Unreleased]: https://github.com/your-org/your-repo/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/your-org/your-repo/releases/tag/v1.0.0

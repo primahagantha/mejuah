@@ -1,0 +1,12 @@
+---
+import LoginForm from "../islands/LoginForm";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = true;
+---
+<BaseLayout title="Login">
+  <div class="mx-auto max-w-sm">
+    <h1 class="mb-4 text-2xl font-bold">Login</h1>
+    <LoginForm client:load />
+  </div>
+</BaseLayout>

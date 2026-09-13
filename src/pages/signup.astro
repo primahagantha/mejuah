@@ -1,0 +1,12 @@
+---
+import SignupForm from "../islands/SignupForm";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = true;
+---
+<BaseLayout title="Sign up">
+  <div class="mx-auto max-w-sm">
+    <h1 class="mb-4 text-2xl font-bold">Sign up</h1>
+    <SignupForm client:load />
+  </div>
+</BaseLayout>

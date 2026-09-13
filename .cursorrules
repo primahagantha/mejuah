@@ -1,0 +1,3 @@
+Canonical project rules: see AGENTS.md.
+Hard rules: TypeScript strict, no `any`, explicit return types, Biome formatting, validate inputs with Zod, never expose server secrets to the client.
+Commits: Conventional Commits (`type(scope): subject`), enforced by commitlint; never bypass hooks.
