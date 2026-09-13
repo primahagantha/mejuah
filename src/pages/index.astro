@@ -1,17 +1,107 @@
 ---
 import AuthButtons from "../islands/AuthButtons";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = true;
+
+const stack = ["Astro 7", "Hono RPC", "Drizzle", "Better-Auth", "R2", "Resend", "Upstash"];
 ---
 
-<BaseLayout title="Boilerplate">
-  <section class="py-16 text-center">
-    <h1 class="text-4xl font-bold">Type-safe fullstack boilerplate</h1>
-    <p class="mx-auto mt-4 max-w-xl text-muted-foreground">
+<BaseLayout title="Boilerplate — type-safe fullstack starter">
+  <section class="py-16 text-center sm:py-24">
+    <p
+      class="inline-block rounded-full border border-border bg-card px-3 py-1 text-xs font-medium uppercase tracking-widest text-muted-foreground"
+    >
+      Live demo ready
+    </p>
+    <h1 class="mx-auto mt-6 max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl">
+      Type-safe fullstack boilerplate
+    </h1>
+    <p class="mx-auto mt-4 max-w-xl leading-relaxed text-muted-foreground">
       Astro, Hono RPC, Drizzle, Better-Auth, R2, Resend, and Upstash — deployable to Node,
       Vercel, or Cloudflare.
     </p>
     <div class="mt-8 flex items-center justify-center gap-4">
       <AuthButtons client:idle />
     </div>
+    <p class="mt-4 text-sm text-muted-foreground">
+      New here? Create an account, then open the{" "}
+      <a class="underline underline-offset-4" href="/dashboard">dashboard</a>{" "}
+      to try items and uploads.
+    </p>
+    <ul class="mt-8 flex flex-wrap items-center justify-center gap-2" aria-label="Tech stack">
+      {
+        stack.map((item) => (
+          <li class="rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground">
+            {item}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="py-12 sm:py-16" aria-labelledby="features-heading">
+    <h2 id="features-heading" class="text-center text-2xl font-bold tracking-tight">
+      Everything a demo needs
+    </h2>
+    <div class="mt-8 grid gap-4 sm:grid-cols-3">
+      <article class="rounded-lg border border-border bg-card p-6">
+        <h3 class="font-semibold">Type-safe API</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+          Every endpoint is validated with Zod and consumed through
+          <code class="rounded bg-muted px-1 font-mono text-xs text-foreground"
+            >hc&lt;AppType&gt;</code
+          >
+          — no hand-written fetch paths, one shared error envelope.
+        </p>
+      </article>
+      <article class="rounded-lg border border-border bg-card p-6">
+        <h3 class="font-semibold">Auth and data</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+          Better-Auth sessions guard the dashboard, Drizzle scopes every query by user, and
+          TanStack Query keeps the item list fresh.
+        </p>
+      </article>
+      <article class="rounded-lg border border-border bg-card p-6">
+        <h3 class="font-semibold">Uploads and email</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+          Files go to R2 through short-lived presigned URLs with existence checks, and
+          transactional mail ships via Resend templates.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="border-t border-border py-12 sm:py-16" aria-labelledby="try-heading">
+    <h2 id="try-heading" class="text-center text-2xl font-bold tracking-tight">
+      Try it in three steps
+    </h2>
+    <ol class="mx-auto mt-8 max-w-2xl space-y-0">
+      <li class="flex gap-4 border-b border-border py-4">
+        <span class="font-mono text-sm text-muted-foreground">01</span>
+        <p class="text-sm leading-relaxed">
+          <a class="font-medium underline underline-offset-4" href="/signup">Sign up</a>{" "}
+          for an account, or{" "}
+          <a class="font-medium underline underline-offset-4" href="/login">log in</a>.
+        </p>
+      </li>
+      <li class="flex gap-4 border-b border-border py-4">
+        <span class="font-mono text-sm text-muted-foreground">02</span>
+        <p class="text-sm leading-relaxed">
+          Open the{" "}
+          <a class="font-medium underline underline-offset-4" href="/dashboard">dashboard</a>{" "}
+          and create your first item.
+        </p>
+      </li>
+      <li class="flex gap-4 py-4">
+        <span class="font-mono text-sm text-muted-foreground">03</span>
+        <p class="text-sm leading-relaxed">
+          Upload a file, then check service status at{" "}
+          <a class="font-mono text-xs underline underline-offset-4" href="/api/health"
+            >/api/health</a
+          >.
+        </p>
+      </li>
+    </ol>
   </section>
 </BaseLayout>
