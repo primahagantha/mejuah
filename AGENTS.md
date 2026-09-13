@@ -166,6 +166,7 @@ These are settled; re-open one only with an explicit instruction, and update thi
 | OAuth providers are conditional | Empty-string credentials would otherwise expose broken provider endpoints. |
 | `node` and `vercel` are the supported targets | Cloudflare compiles, but Hyperdrive binding threading and `workerd` validation of Node-only libraries are unfinished. |
 | Lighthouse assertions are warn-only | Score flakes must not red a fresh template; thresholds are advisory until tuned. |
+| `createApp()` return type | Annotating it erases or breaks the route generics; the inferred type is intentional. |
 
 # Codegraph
 
