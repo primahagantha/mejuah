@@ -19,7 +19,8 @@ export default function LoginForm(): React.JSX.Element {
         setError(res.error.message ?? "Sign in failed");
         return;
       }
-      window.location.href = "/dashboard";
+      const data = res.data as unknown as { twoFactorRedirect?: boolean } | null;
+      window.location.href = data?.twoFactorRedirect ? "/two-factor" : "/dashboard";
     } catch {
       setError("Sign in failed");
     } finally {

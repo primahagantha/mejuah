@@ -1,0 +1,12 @@
+---
+import TwoFactorVerify from "../islands/TwoFactorVerify";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = true;
+---
+<BaseLayout title="Two-factor verification">
+  <div class="mx-auto max-w-sm">
+    <h1 class="mb-4 text-2xl font-bold">Check your authenticator</h1>
+    <TwoFactorVerify client:load />
+  </div>
+</BaseLayout>

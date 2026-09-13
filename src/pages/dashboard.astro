@@ -1,5 +1,6 @@
 ---
 import ItemsDashboard from "../islands/ItemsDashboard";
+import TwoFactorSetup from "../islands/TwoFactorSetup";
 import Uploader from "../islands/Uploader";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { auth } from "../server/auth";
@@ -18,5 +19,11 @@ if (!session?.user) {
 <BaseLayout title="Dashboard">
   <h1 class="mb-6 text-2xl font-bold">Dashboard</h1>
   <div class="mb-8"><Uploader client:visible /></div>
-  <ItemsDashboard client:load />
+  <div class="mb-8"><ItemsDashboard client:load /></div>
+  <section aria-labelledby="security-heading">
+    <h2 id="security-heading" class="mb-3 text-lg font-semibold">
+      Security
+    </h2>
+    <TwoFactorSetup client:visible />
+  </section>
 </BaseLayout>
