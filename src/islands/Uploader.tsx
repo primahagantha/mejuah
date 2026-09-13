@@ -18,11 +18,12 @@ export default function Uploader(): React.JSX.Element {
         uploadUrl: string;
         fileId: string;
       };
-      await fetch(uploadUrl, {
+      const put = await fetch(uploadUrl, {
         method: "PUT",
         headers: { "content-type": file.type },
         body: file,
       });
+      if (!put.ok) throw new Error("upload failed");
       await api.storage.confirm.$post({ json: { id: fileId } });
       setStatus("done");
     } catch {

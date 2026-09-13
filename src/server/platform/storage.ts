@@ -1,4 +1,9 @@
-import { DeleteObjectCommand, PutObjectCommand, S3Client } from "@aws-sdk/client-s3";
+import {
+  DeleteObjectCommand,
+  HeadObjectCommand,
+  PutObjectCommand,
+  S3Client,
+} from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import type { StorageOptions, StorageProvider } from "./types";
 
@@ -25,6 +30,9 @@ export function createStorageProvider(opts: StorageOptions): StorageProvider {
         store.set(key, { contentType, size });
         return `memory://${key}`;
       },
+      async exists(key) {
+        return store.has(key);
+      },
       async delete(key) {
         store.delete(key);
       },
@@ -50,6 +58,19 @@ export function createStorageProvider(opts: StorageOptions): StorageProvider {
         ContentLength: size,
       });
       return getSignedUrl(client, command, { expiresIn: 300 });
+    },
+    async exists(key) {
+      try {
+        await client.send(new HeadObjectCommand({ Bucket: opts.bucket, Key: key }));
+        return true;
+      } catch (error) {
+        const name = (error as { name?: string }).name;
+        if (name === "NotFound" || name === "NoSuchKey") return false;
+        const status = (error as { $metadata?: { httpStatusCode?: number } }).$metadata
+          ?.httpStatusCode;
+        if (status === 404) return false;
+        throw error;
+      }
     },
     async delete(key) {
       await client.send(new DeleteObjectCommand({ Bucket: opts.bucket, Key: key }));

@@ -1,5 +1,6 @@
 export interface StorageProvider {
   presignPut(key: string, contentType: string, size: number): Promise<string>;
+  exists(key: string): Promise<boolean>;
   delete(key: string): Promise<void>;
 }
 

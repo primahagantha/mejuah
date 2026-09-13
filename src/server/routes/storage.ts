@@ -51,6 +51,13 @@ export const storageRoutes = new Hono()
   .post("/confirm", zValidator("json", confirmSchema, validationHook), async (c) => {
     const user = getUser(c);
     const { id } = c.req.valid("json");
+    const [pending] = await db()
+      .select()
+      .from(files)
+      .where(and(eq(files.id, id), eq(files.userId, user.id)));
+    if (!pending) return jsonError(c, "NOT_FOUND", "File not found", 404);
+    const uploaded = await storageProvider.exists(pending.key);
+    if (!uploaded) return jsonError(c, "NOT_FOUND", "File not found", 404);
     const [row] = await db()
       .update(files)
       .set({ status: "uploaded" })

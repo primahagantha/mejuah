@@ -9,9 +9,27 @@ export type ErrorCode =
   | "RATE_LIMITED"
   | "INTERNAL";
 
-export function jsonError(c: Context, code: ErrorCode, message: string, status: number): Response {
+export interface FieldError {
+  path: string;
+  message: string;
+}
+
+export function jsonError(
+  c: Context,
+  code: ErrorCode,
+  message: string,
+  status: number,
+  fieldErrors?: FieldError[],
+): Response {
   return c.json(
-    { error: { code, message, requestId: c.get("requestId") as string | undefined } },
+    {
+      error: {
+        code,
+        message,
+        requestId: c.get("requestId") as string | undefined,
+        ...(fieldErrors && fieldErrors.length > 0 ? { fieldErrors } : {}),
+      },
+    },
     status as never,
   );
 }
@@ -19,13 +37,17 @@ export function jsonError(c: Context, code: ErrorCode, message: string, status: 
 export async function errorHandler(err: Error, c: Context): Promise<Response> {
   if (err instanceof HTTPException) {
     const code: ErrorCode =
-      err.status === 401
-        ? "UNAUTHORIZED"
-        : err.status === 403
-          ? "FORBIDDEN"
-          : err.status === 429
-            ? "RATE_LIMITED"
-            : "INTERNAL";
+      err.status === 400
+        ? "VALIDATION_ERROR"
+        : err.status === 401
+          ? "UNAUTHORIZED"
+          : err.status === 403
+            ? "FORBIDDEN"
+            : err.status === 404
+              ? "NOT_FOUND"
+              : err.status === 429
+                ? "RATE_LIMITED"
+                : "INTERNAL";
     return jsonError(c, code, err.message, err.status);
   }
   return jsonError(c, "INTERNAL", "Internal server error", 500);

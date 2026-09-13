@@ -24,4 +24,23 @@ describe("storage provider", () => {
     });
     await expect(provider.presignPut("k", "image/png", 10)).resolves.toContain("memory://");
   });
+
+  it("reports exists true after presign in memory mode", async () => {
+    const provider = createStorageProvider({
+      mode: "memory",
+      allowedMime: ["image/png"],
+      maxBytes: 100,
+    });
+    await provider.presignPut("exists-key", "image/png", 10);
+    await expect(provider.exists("exists-key")).resolves.toBe(true);
+  });
+
+  it("reports exists false for unknown keys in memory mode", async () => {
+    const provider = createStorageProvider({
+      mode: "memory",
+      allowedMime: ["image/png"],
+      maxBytes: 100,
+    });
+    await expect(provider.exists("missing-key")).resolves.toBe(false);
+  });
 });

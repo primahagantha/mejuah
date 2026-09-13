@@ -21,7 +21,11 @@ export function validationHook(result: ValidationHookResult, c: Context): Respon
             )
             .join("; ")
         : "Validation failed";
-    return jsonError(c, "VALIDATION_ERROR", message, 400);
+    const fieldErrors = issues.map((issue) => ({
+      path: issue.path.map(String).join("."),
+      message: issue.message,
+    }));
+    return jsonError(c, "VALIDATION_ERROR", message, 400, fieldErrors);
   }
   return undefined;
 }
