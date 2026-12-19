@@ -66,9 +66,11 @@ boilerplate/
 ## Task 1: Repository Bootstrap
 
 **Files:**
+
 - Create: `package.json`, `tsconfig.json`, `biome.json`, `.gitignore`, `.editorconfig`, `astro.config.mjs` (placeholder), `.env.example`
 
 **Interfaces:**
+
 - Produces: npm scripts consumed by every later task (`dev`, `build:*`, `db:*`, `lint`, `format`, `typecheck`, `test`, `test:e2e`).
 
 - [ ] **Step 1: Create `.gitignore`**
@@ -151,7 +153,9 @@ test-results/
 ```json
 {
   "$schema": "https://biomejs.dev/schemas/2.0.0/schema.json",
-  "files": { "includes": ["**", "!dist", "!node_modules", "!.astro", "!coverage", "!playwright-report"] },
+  "files": {
+    "includes": ["**", "!dist", "!node_modules", "!.astro", "!coverage", "!playwright-report"]
+  },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },
   "linter": {
     "enabled": true,
@@ -211,6 +215,7 @@ SENTRY_DSN=
 - [ ] **Step 6: Install dependencies**
 
 Run:
+
 ```bash
 npx pnpm add astro @astrojs/react @astrojs/node @astrojs/vercel @astrojs/cloudflare react react-dom hono @hono/zod-validator zod drizzle-orm postgres better-auth @aws-sdk/client-s3 @aws-sdk/s3-request-presigner resend @react-email/components @upstash/ratelimit @upstash/redis @t3-oss/env-core pino zustand @tanstack/react-query @tanstack/react-query-devtools lucide-react react-hook-form @hookform/resolvers clsx tailwind-merge class-variance-authority tailwindcss @tailwindcss/vite
 npx pnpm add -D typescript @types/node @types/react @types/react-dom drizzle-kit drizzle-seed tsx vitest @vitest/coverage-v8 @vitejs/plugin-react jsdom @testing-library/react @testing-library/jest-dom @testing-library/user-event @playwright/test @axe-core/playwright @biomejs/biome husky lint-staged cross-env"
@@ -234,11 +239,13 @@ git commit -m "chore: bootstrap repo tooling and config"
 ## Task 2: Env Validation (`@t3-oss/env-core`)
 
 **Files:**
+
 - Create: `src/server/core/env.ts`
 - Test: `tests/unit/env.test.ts`
 - Modify: `package.json` (add `vitest` config file next task)
 
 **Interfaces:**
+
 - Produces: `env` object with typed `server` keys and `client` keys; `type ServerEnv`.
 
 - [ ] **Step 1: Write the failing test**
@@ -325,7 +332,9 @@ export const env = createEnv({
     R2_BUCKET: z.string().optional(),
     R2_PUBLIC_URL: z.string().optional(),
     UPLOAD_MAX_BYTES: z.coerce.number().int().positive().default(10485760),
-    UPLOAD_ALLOWED_MIME: z.string().default("image/png,image/jpeg,image/webp,image/gif,application/pdf"),
+    UPLOAD_ALLOWED_MIME: z
+      .string()
+      .default("image/png,image/jpeg,image/webp,image/gif,application/pdf"),
     RESEND_API_KEY: z.string().optional(),
     EMAIL_FROM: z.string().default("noreply@example.com"),
     UPSTASH_REDIS_REST_URL: z.string().optional(),
@@ -366,10 +375,12 @@ git commit -m "feat(core): add validated environment with t3-env"
 ## Task 3: Drizzle Schema & Migration
 
 **Files:**
+
 - Create: `src/server/core/schema.ts`, `drizzle.config.ts`
 - Test: `tests/unit/schema.test.ts`
 
 **Interfaces:**
+
 - Produces: tables `users`, `sessions`, `accounts`, `twoFactor`, `verification`, `items`, `files`; types `Item`, `NewItem`, `User`.
 
 - [ ] **Step 1: Write the failing test**
@@ -400,7 +411,15 @@ Expected: FAIL — cannot resolve `../../src/server/core/schema`.
 ```ts
 import { relations } from "drizzle-orm";
 import {
-  boolean, index, integer, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid,
+  boolean,
+  index,
+  integer,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uniqueIndex,
+  uuid,
 } from "drizzle-orm/pg-core";
 
 const id = () => uuid("id").primaryKey().defaultRandom();
@@ -426,7 +445,9 @@ export const users = pgTable("users", {
 
 export const sessions = pgTable("sessions", {
   id: id(),
-  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
   token: text("token").notNull().unique(),
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
   ipAddress: text("ip_address"),
@@ -436,7 +457,9 @@ export const sessions = pgTable("sessions", {
 
 export const accounts = pgTable("accounts", {
   id: id(),
-  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
   providerId: text("provider_id").notNull(),
   accountId: text("account_id").notNull(),
   accessToken: text("access_token"),
@@ -451,7 +474,9 @@ export const accounts = pgTable("accounts", {
 
 export const twoFactor = pgTable("two_factor", {
   id: id(),
-  userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  userId: uuid("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
   secret: text("secret").notNull(),
   backupCodes: text("backup_codes").notNull(),
 });
@@ -467,7 +492,9 @@ export const items = pgTable(
   "items",
   {
     id: id(),
-    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
     title: text("title").notNull(),
     description: text("description"),
     status: itemStatusEnum("status").notNull().default("todo"),
@@ -481,7 +508,9 @@ export const files = pgTable(
   "files",
   {
     id: id(),
-    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
     key: text("key").notNull(),
     mime: text("mime").notNull(),
     size: integer("size").notNull().default(0),
@@ -549,10 +578,12 @@ git commit -m "feat(core): add drizzle schema and initial migration"
 ## Task 4: Platform Abstraction (env, db, storage)
 
 **Files:**
+
 - Create: `src/server/platform/types.ts`, `src/server/platform/db.ts`, `src/server/platform/storage.ts`, `src/server/core/db.ts`
 - Test: `tests/unit/platform.test.ts`
 
 **Interfaces:**
+
 - Consumes: `env` (Task 2), schema (Task 3).
 - Produces: `getDb(): DrizzleDb`; `type DrizzleDb`; `StorageProvider` with `presignPut(key, contentType, size): Promise<string>` and `delete(key): Promise<void>`; `getStorage(): StorageProvider`.
 
@@ -569,12 +600,20 @@ describe("storage provider", () => {
   });
 
   it("rejects oversized uploads", async () => {
-    const provider = createStorageProvider({ mode: "memory", allowedMime: ["image/png"], maxBytes: 5 });
+    const provider = createStorageProvider({
+      mode: "memory",
+      allowedMime: ["image/png"],
+      maxBytes: 5,
+    });
     await expect(provider.presignPut("k", "image/png", 6)).rejects.toThrow();
   });
 
   it("returns a url for valid requests", async () => {
-    const provider = createStorageProvider({ mode: "memory", allowedMime: ["image/png"], maxBytes: 100 });
+    const provider = createStorageProvider({
+      mode: "memory",
+      allowedMime: ["image/png"],
+      maxBytes: 100,
+    });
     await expect(provider.presignPut("k", "image/png", 10)).resolves.toContain("memory://");
   });
 });
@@ -644,7 +683,10 @@ export function createStorageProvider(opts: StorageOptions): StorageProvider {
   const client = new S3Client({
     region: "auto",
     endpoint: `https://${opts.accountId}.r2.cloudflarestorage.com`,
-    credentials: { accessKeyId: opts.accessKeyId ?? "", secretAccessKey: opts.secretAccessKey ?? "" },
+    credentials: {
+      accessKeyId: opts.accessKeyId ?? "",
+      secretAccessKey: opts.secretAccessKey ?? "",
+    },
   });
 
   return {
@@ -720,10 +762,12 @@ git commit -m "feat(platform): add db and storage provider abstraction"
 ## Task 5: Logger
 
 **Files:**
+
 - Create: `src/server/core/logger.ts`
 - Test: `tests/unit/logger.test.ts`
 
 **Interfaces:**
+
 - Produces: `logger` (Pino), `createRequestLogger(requestId): Logger`.
 
 - [ ] **Step 1: Write the failing test**
@@ -776,10 +820,12 @@ git commit -m "feat(core): add pino logger with request scope"
 ## Task 6: Email (Resend + React Email)
 
 **Files:**
+
 - Create: `src/server/email/index.ts`, `src/server/email/templates/verify-email.tsx`, `src/server/email/templates/reset-password.tsx`, `src/server/email/templates/two-factor-enabled.tsx`, `src/server/email/templates/welcome.tsx`
 - Test: `tests/unit/email.test.ts`
 
 **Interfaces:**
+
 - Produces: `sendVerifyEmail`, `sendResetPasswordEmail`, `sendTwoFactorEnabledEmail`, `sendWelcomeEmail`, each `(to: string, data) => Promise<void>`.
 
 - [ ] **Step 1: Write the failing test**
@@ -855,15 +901,27 @@ export const mailer = createMailer({
 });
 
 export async function sendVerifyEmail(to: string, url: string): Promise<void> {
-  await mailer.send({ to, subject: "Verify your email", html: await render(VerifyEmailEmail({ url })) });
+  await mailer.send({
+    to,
+    subject: "Verify your email",
+    html: await render(VerifyEmailEmail({ url })),
+  });
 }
 
 export async function sendResetPasswordEmail(to: string, url: string): Promise<void> {
-  await mailer.send({ to, subject: "Reset your password", html: await render(ResetPasswordEmail({ url })) });
+  await mailer.send({
+    to,
+    subject: "Reset your password",
+    html: await render(ResetPasswordEmail({ url })),
+  });
 }
 
 export async function sendTwoFactorEnabledEmail(to: string): Promise<void> {
-  await mailer.send({ to, subject: "Two-factor enabled", html: await render(TwoFactorEnabledEmail()) });
+  await mailer.send({
+    to,
+    subject: "Two-factor enabled",
+    html: await render(TwoFactorEnabledEmail()),
+  });
 }
 
 export async function sendWelcomeEmail(to: string, name: string): Promise<void> {
@@ -874,31 +932,57 @@ export async function sendWelcomeEmail(to: string, name: string): Promise<void> 
 - [ ] **Step 3: Implement the four templates**
 
 `src/server/email/templates/verify-email.tsx`:
+
 ```tsx
 import { Button, Heading, Text } from "@react-email/components";
 export function VerifyEmailEmail({ url }: { url: string }) {
-  return (<div><Heading>Verify your email</Heading><Text>Click below to verify.</Text><Button href={url}>Verify</Button></div>);
+  return (
+    <div>
+      <Heading>Verify your email</Heading>
+      <Text>Click below to verify.</Text>
+      <Button href={url}>Verify</Button>
+    </div>
+  );
 }
 ```
 `src/server/email/templates/reset-password.tsx`:
+
 ```tsx
 import { Button, Heading, Text } from "@react-email/components";
 export function ResetPasswordEmail({ url }: { url: string }) {
-  return (<div><Heading>Reset your password</Heading><Text>Click below to reset.</Text><Button href={url}>Reset</Button></div>);
+  return (
+    <div>
+      <Heading>Reset your password</Heading>
+      <Text>Click below to reset.</Text>
+      <Button href={url}>Reset</Button>
+    </div>
+  );
 }
 ```
 `src/server/email/templates/two-factor-enabled.tsx`:
+
 ```tsx
 import { Heading, Text } from "@react-email/components";
 export function TwoFactorEnabledEmail() {
-  return (<div><Heading>Two-factor enabled</Heading><Text>2FA is now active on your account.</Text></div>);
+  return (
+    <div>
+      <Heading>Two-factor enabled</Heading>
+      <Text>2FA is now active on your account.</Text>
+    </div>
+  );
 }
 ```
 `src/server/email/templates/welcome.tsx`:
+
 ```tsx
 import { Heading, Text } from "@react-email/components";
 export function WelcomeEmail({ name }: { name: string }) {
-  return (<div><Heading>Welcome, {name}</Heading><Text>Thanks for signing up.</Text></div>);
+  return (
+    <div>
+      <Heading>Welcome, {name}</Heading>
+      <Text>Thanks for signing up.</Text>
+    </div>
+  );
 }
 ```
 
@@ -919,10 +1003,12 @@ git commit -m "feat(email): add resend mailer and react-email templates"
 ## Task 7: Better-Auth Configuration
 
 **Files:**
+
 - Create: `src/server/auth/index.ts`, `src/server/auth/hooks.ts`
 - Test: `tests/unit/auth.test.ts`
 
 **Interfaces:**
+
 - Consumes: `db`, schema, env, email.
 - Produces: `auth` instance; `type Session = typeof auth.$Infer.Session`.
 
@@ -936,7 +1022,9 @@ describe("auth config", () => {
   it("enables email/password and both oauth providers", () => {
     const opts = buildAuthOptions();
     expect(opts.emailAndPassword?.enabled).toBe(true);
-    expect(Object.keys(opts.socialProviders ?? {})).toEqual(expect.arrayContaining(["google", "github"]));
+    expect(Object.keys(opts.socialProviders ?? {})).toEqual(
+      expect.arrayContaining(["google", "github"]),
+    );
   });
 
   it("enables two factor", () => {
@@ -963,8 +1051,14 @@ export function buildAuthOptions() {
     database: drizzleAdapter(db(), { provider: "pg", schema }),
     emailAndPassword: { enabled: true, requireEmailVerification: true },
     socialProviders: {
-      google: { clientId: env.GOOGLE_CLIENT_ID ?? "", clientSecret: env.GOOGLE_CLIENT_SECRET ?? "" },
-      github: { clientId: env.GITHUB_CLIENT_ID ?? "", clientSecret: env.GITHUB_CLIENT_SECRET ?? "" },
+      google: {
+        clientId: env.GOOGLE_CLIENT_ID ?? "",
+        clientSecret: env.GOOGLE_CLIENT_SECRET ?? "",
+      },
+      github: {
+        clientId: env.GITHUB_CLIENT_ID ?? "",
+        clientSecret: env.GITHUB_CLIENT_SECRET ?? "",
+      },
     },
     plugins: [twoFactor()],
     hooks: authHooks,
@@ -1027,10 +1121,12 @@ git commit -m "feat(auth): configure better-auth with oauth and 2fa"
 ## Task 8: Hono App Skeleton, Error Handling, Health
 
 **Files:**
+
 - Create: `src/server/index.ts`, `src/server/routes/health.ts`, `src/server/middleware/error.ts`, `src/server/middleware/logger.ts`
 - Test: `tests/unit/routes/health.test.ts`
 
 **Interfaces:**
+
 - Produces: `app` (Hono), `type AppType = typeof app`; error codes.
 
 - [ ] **Step 1: Write the failing test**
@@ -1064,7 +1160,7 @@ import type { Context, Next } from "hono";
 import { HTTPException } from "hono/http-exception";
 
 export type ErrorCode =
-  | "VALIDATION_ERROR" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "INTERNAL";
+  "VALIDATION_ERROR" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "INTERNAL";
 
 export function jsonError(c: Context, code: ErrorCode, message: string, status: number): Response {
   return c.json(
@@ -1076,7 +1172,13 @@ export function jsonError(c: Context, code: ErrorCode, message: string, status: 
 export async function errorHandler(err: Error, c: Context): Promise<Response> {
   if (err instanceof HTTPException) {
     const code: ErrorCode =
-      err.status === 401 ? "UNAUTHORIZED" : err.status === 403 ? "FORBIDDEN" : err.status === 429 ? "RATE_LIMITED" : "INTERNAL";
+      err.status === 401
+        ? "UNAUTHORIZED"
+        : err.status === 403
+          ? "FORBIDDEN"
+          : err.status === 429
+            ? "RATE_LIMITED"
+            : "INTERNAL";
     return jsonError(c, code, err.message, err.status);
   }
   return jsonError(c, "INTERNAL", "Internal server error", 500);
@@ -1100,7 +1202,10 @@ export async function requestLogger(c: Context, next: Next): Promise<void> {
   const log = createRequestLogger(requestId);
   const start = Date.now();
   await next();
-  log.info({ method: c.req.method, path: c.req.path, status: c.res.status, ms: Date.now() - start }, "request");
+  log.info(
+    { method: c.req.method, path: c.req.path, status: c.res.status, ms: Date.now() - start },
+    "request",
+  );
 }
 ```
 
@@ -1109,7 +1214,9 @@ export async function requestLogger(c: Context, next: Next): Promise<void> {
 ```ts
 import { Hono } from "hono";
 
-export const healthRoutes = new Hono().get("/", (c) => c.json({ status: "ok", ts: new Date().toISOString() }));
+export const healthRoutes = new Hono().get("/", (c) =>
+  c.json({ status: "ok", ts: new Date().toISOString() }),
+);
 ```
 
 - [ ] **Step 5: Implement `src/server/index.ts`**
@@ -1152,11 +1259,13 @@ git commit -m "feat(server): add hono app skeleton with error handling"
 ## Task 9: Security Middleware (headers, cors, origin, rate limit)
 
 **Files:**
+
 - Create: `src/server/middleware/headers.ts`, `src/server/middleware/cors.ts`, `src/server/middleware/origin.ts`, `src/server/middleware/rate-limit.ts`
 - Modify: `src/server/index.ts`
 - Test: `tests/unit/rate-limit.test.ts`
 
 **Interfaces:**
+
 - Produces: middleware wired in fixed order into `createApp`.
 
 - [ ] **Step 1: Write the failing test**
@@ -1230,7 +1339,9 @@ export async function originMiddleware(c: Context, next: Next): Promise<void | R
   const origin = c.req.header("origin");
   if (origin && !corsOrigins.includes(origin)) {
     return c.json(
-      { error: { code: "FORBIDDEN", message: "Origin not allowed", requestId: c.get("requestId") } },
+      {
+        error: { code: "FORBIDDEN", message: "Origin not allowed", requestId: c.get("requestId") },
+      },
       403,
     );
   }
@@ -1272,7 +1383,13 @@ export async function rateLimitMiddleware(c: Context, next: Next): Promise<void 
   if (!result.success) {
     c.header("retry-after", String(Math.ceil((result.reset - Date.now()) / 1000)));
     return c.json(
-      { error: { code: "RATE_LIMITED", message: "Too many requests", requestId: c.get("requestId") } },
+      {
+        error: {
+          code: "RATE_LIMITED",
+          message: "Too many requests",
+          requestId: c.get("requestId"),
+        },
+      },
       429,
     );
   }
@@ -1283,14 +1400,15 @@ export async function rateLimitMiddleware(c: Context, next: Next): Promise<void 
 - [ ] **Step 6: Wire into `src/server/index.ts` (fixed order)**
 
 Replace the `createApp` body's middleware section with:
+
 ```ts
-  const app = new Hono<Env>().basePath("/api");
-  app.use("*", requestLogger);
-  app.use("*", headersMiddleware);
-  app.use("*", corsMiddleware);
-  app.use("*", originMiddleware);
-  app.use("*", rateLimitMiddleware);
-  app.route("/health", healthRoutes);
+const app = new Hono<Env>().basePath("/api");
+app.use("*", requestLogger);
+app.use("*", headersMiddleware);
+app.use("*", corsMiddleware);
+app.use("*", originMiddleware);
+app.use("*", rateLimitMiddleware);
+app.route("/health", healthRoutes);
 ```
 Add the four imports at the top.
 
@@ -1311,11 +1429,13 @@ git commit -m "feat(security): add headers, cors, origin and rate limit middlewa
 ## Task 10: Auth Middleware & Guards
 
 **Files:**
+
 - Create: `src/server/middleware/auth.ts`
 - Modify: `src/server/index.ts`
 - Test: `tests/unit/routes/auth-guard.test.ts`
 
 **Interfaces:**
+
 - Produces: `requireAuth` (sets `c.get("user")`), `getSessionUser(c)`.
 
 - [ ] **Step 1: Write the failing test**
@@ -1343,10 +1463,16 @@ import type { Context, Next } from "hono";
 import { auth } from "../auth";
 import { jsonError } from "./error";
 
-export async function resolveUser(c: Context): Promise<{ id: string; email: string; role: string } | null> {
+export async function resolveUser(
+  c: Context,
+): Promise<{ id: string; email: string; role: string } | null> {
   const session = await auth.api.getSession({ headers: c.req.raw.headers });
   if (!session) return null;
-  return { id: session.user.id, email: session.user.email, role: (session.user as { role?: string }).role ?? "user" };
+  return {
+    id: session.user.id,
+    email: session.user.email,
+    role: (session.user as { role?: string }).role ?? "user",
+  };
 }
 
 export async function requireAuth(c: Context, next: Next): Promise<void | Response> {
@@ -1370,8 +1496,9 @@ export function requireAdmin(c: Context, next: Next): Promise<void | Response> {
 - [ ] **Step 3: Mount Better-Auth handler in `src/server/index.ts`**
 
 Add inside `createApp` before `app.notFound(notFound)`:
+
 ```ts
-  app.on(["POST", "GET"], "/auth/*", (c) => auth.handler(c.req.raw));
+app.on(["POST", "GET"], "/auth/*", (c) => auth.handler(c.req.raw));
 ```
 Add `import { auth } from "./auth";` at the top.
 
@@ -1392,11 +1519,13 @@ git commit -m "feat(auth): add session middleware and guards"
 ## Task 11: Items Routes
 
 **Files:**
+
 - Create: `src/server/routes/items.ts`
 - Modify: `src/server/index.ts`
 - Test: `tests/unit/routes/items.test.ts`
 
 **Interfaces:**
+
 - Consumes: `requireAuth`, `getUser`, db, schema.
 - Produces: `GET/POST/PATCH/DELETE /api/items`.
 
@@ -1414,7 +1543,9 @@ describe("items routes", () => {
   });
 
   it("validates create payload", async () => {
-    vi.spyOn(auth.api, "getSession").mockResolvedValue({ user: { id: "u1", email: "a@b.c", role: "user" } } as never);
+    vi.spyOn(auth.api, "getSession").mockResolvedValue({
+      user: { id: "u1", email: "a@b.c", role: "user" },
+    } as never);
     const res = await createApp().request("/api/items", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -1468,7 +1599,10 @@ export const itemsRoutes = new Hono()
   .post("/", zValidator("json", createSchema), async (c) => {
     const user = getUser(c);
     const input = c.req.valid("json");
-    const [created] = await db().insert(items).values({ ...input, userId: user.id }).returning();
+    const [created] = await db()
+      .insert(items)
+      .values({ ...input, userId: user.id })
+      .returning();
     return c.json({ item: created }, 201);
   })
   .patch("/:id", zValidator("json", updateSchema), async (c) => {
@@ -1499,8 +1633,9 @@ export const itemsRoutes = new Hono()
 - [ ] **Step 3: Mount in `src/server/index.ts`**
 
 Add before `app.notFound(notFound)`:
+
 ```ts
-  app.route("/items", itemsRoutes);
+app.route("/items", itemsRoutes);
 ```
 Add `import { itemsRoutes } from "./routes/items";`.
 
@@ -1521,11 +1656,13 @@ git commit -m "feat(items): add CRUD routes with zod validation and ownership ch
 ## Task 12: Storage Routes (presign/confirm)
 
 **Files:**
+
 - Create: `src/server/routes/storage.ts`
 - Modify: `src/server/index.ts`
 - Test: `tests/unit/routes/storage.test.ts`
 
 **Interfaces:**
+
 - Consumes: storage provider, db, `requireAuth`.
 - Produces: `POST /api/storage/presign`, `POST /api/storage/confirm`.
 
@@ -1543,7 +1680,9 @@ describe("storage routes", () => {
   });
 
   it("rejects disallowed mime", async () => {
-    vi.spyOn(auth.api, "getSession").mockResolvedValue({ user: { id: "u1", email: "a@b.c" } } as never);
+    vi.spyOn(auth.api, "getSession").mockResolvedValue({
+      user: { id: "u1", email: "a@b.c" },
+    } as never);
     const res = await createApp().request("/api/storage/presign", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -1600,7 +1739,10 @@ export const storageRoutes = new Hono()
     } catch (error) {
       return jsonError(c, "VALIDATION_ERROR", (error as Error).message, 400);
     }
-    const [row] = await db().insert(files).values({ userId: user.id, key, mime, size, status: "pending" }).returning();
+    const [row] = await db()
+      .insert(files)
+      .values({ userId: user.id, key, mime, size, status: "pending" })
+      .returning();
     return c.json({ uploadUrl: url, fileId: row?.id, key });
   })
   .post("/confirm", zValidator("json", confirmSchema), async (c) => {
@@ -1619,8 +1761,9 @@ export const storageRoutes = new Hono()
 - [ ] **Step 3: Mount in `src/server/index.ts`**
 
 Add before `app.notFound(notFound)`:
+
 ```ts
-  app.route("/storage", storageRoutes);
+app.route("/storage", storageRoutes);
 ```
 Add `import { storageRoutes } from "./routes/storage";`.
 
@@ -1641,11 +1784,13 @@ git commit -m "feat(storage): add presign and confirm routes"
 ## Task 13: Me Route & Astro API Entry
 
 **Files:**
+
 - Create: `src/server/routes/me.ts`, `src/pages/api/[...all].ts`
 - Modify: `src/server/index.ts`
 - Test: `tests/unit/routes/me.test.ts`
 
 **Interfaces:**
+
 - Produces: `GET /api/me`; Astro API catch-all delegating to Hono.
 
 - [ ] **Step 1: Write the failing test**
@@ -1670,14 +1815,17 @@ describe("GET /api/me", () => {
 import { Hono } from "hono";
 import { getUser, requireAuth } from "../middleware/auth";
 
-export const meRoutes = new Hono().use("*", requireAuth).get("/", (c) => c.json({ user: getUser(c) }));
+export const meRoutes = new Hono()
+  .use("*", requireAuth)
+  .get("/", (c) => c.json({ user: getUser(c) }));
 ```
 
 - [ ] **Step 3: Mount in `src/server/index.ts`**
 
 Add before `app.notFound(notFound)`:
+
 ```ts
-  app.route("/me", meRoutes);
+app.route("/me", meRoutes);
 ```
 Add `import { meRoutes } from "./routes/me";`.
 
@@ -1707,11 +1855,13 @@ git commit -m "feat(api): add me route and astro catch-all handler"
 ## Task 14: Astro Config, Tailwind, Base Layout, Landing
 
 **Files:**
+
 - Modify: `astro.config.mjs`
 - Create: `src/styles/global.css`, `src/layouts/BaseLayout.astro`, `src/pages/index.astro`, `src/components/{Header,Footer}.astro`
 - Test: `tests/e2e/smoke.spec.ts` (written later, Task 22)
 
 **Interfaces:**
+
 - Produces: working Astro pages and Tailwind styling; adapter selected by `DEPLOY_TARGET`.
 
 - [ ] **Step 1: Implement `astro.config.mjs`**
@@ -1741,7 +1891,9 @@ export default defineConfig({
 ```css
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
-:root { --radius: 0.5rem; }
+:root {
+  --radius: 0.5rem;
+}
 ```
 
 - [ ] **Step 3: Implement `src/layouts/BaseLayout.astro`**
@@ -1772,6 +1924,7 @@ const { title = "Boilerplate" } = Astro.props;
 - [ ] **Step 4: Implement `Header.astro` and `Footer.astro`**
 
 `src/components/Header.astro`:
+
 ```astro
 ---
 ---
@@ -1787,6 +1940,7 @@ const { title = "Boilerplate" } = Astro.props;
 </header>
 ```
 `src/components/Footer.astro`:
+
 ```astro
 ---
 ---
@@ -1830,10 +1984,12 @@ git commit -m "feat(web): add astro config, tailwind, layout and landing page"
 ## Task 15: shadcn/ui Primitives & Utils
 
 **Files:**
+
 - Create: `src/lib/utils.ts`, `src/components/ui/{button,input,card,badge,dialog}.tsx`
 - Modify: `tsconfig.json` (paths already set)
 
 **Interfaces:**
+
 - Produces: `cn()`, `Button`, `Input`, `Card`, `Badge`, `Dialog` components.
 
 - [ ] **Step 1: Implement `src/lib/utils.ts`**
@@ -1882,14 +2038,18 @@ export function Button({ className, variant, size, ...props }: ButtonProps) {
 - [ ] **Step 3: Implement `input`, `card`, `badge`**
 
 `src/components/ui/input.tsx`:
+
 ```tsx
 import type { InputHTMLAttributes } from "react";
 import { cn } from "../../lib/utils";
 export function Input({ className, ...props }: InputHTMLAttributes<HTMLInputElement>) {
-  return <input className={cn("h-10 w-full rounded-md border px-3 text-sm", className)} {...props} />;
+  return (
+    <input className={cn("h-10 w-full rounded-md border px-3 text-sm", className)} {...props} />
+  );
 }
 ```
 `src/components/ui/card.tsx`:
+
 ```tsx
 import type { HTMLAttributes } from "react";
 import { cn } from "../../lib/utils";
@@ -1898,11 +2058,17 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
 }
 ```
 `src/components/ui/badge.tsx`:
+
 ```tsx
 import type { HTMLAttributes } from "react";
 import { cn } from "../../lib/utils";
 export function Badge({ className, ...props }: HTMLAttributes<HTMLSpanElement>) {
-  return <span className={cn("inline-flex rounded-full bg-neutral-100 px-2 py-0.5 text-xs", className)} {...props} />;
+  return (
+    <span
+      className={cn("inline-flex rounded-full bg-neutral-100 px-2 py-0.5 text-xs", className)}
+      {...props}
+    />
+  );
 }
 ```
 
@@ -1911,17 +2077,32 @@ export function Badge({ className, ...props }: HTMLAttributes<HTMLSpanElement>) 
 ```tsx
 import { type ReactNode, useEffect } from "react";
 import { cn } from "../../lib/utils";
-export function Dialog({ open, onClose, title, children }: {
-  open: boolean; onClose: () => void; title: string; children: ReactNode;
+export function Dialog({
+  open,
+  onClose,
+  title,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  children: ReactNode;
 }) {
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
     if (open) window.addEventListener("keydown", handler);
     return () => window.removeEventListener("keydown", handler);
   }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/40" role="dialog" aria-modal="true" aria-label={title}>
+    <div
+      className="fixed inset-0 z-50 grid place-items-center bg-black/40"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+    >
       <div className={cn("w-full max-w-md rounded-lg bg-white p-6")}>
         <h2 className="mb-4 text-lg font-semibold">{title}</h2>
         {children}
@@ -1948,9 +2129,11 @@ git commit -m "feat(ui): add shadcn-style primitives and cn util"
 ## Task 16: API Client & Query Client
 
 **Files:**
+
 - Create: `src/lib/api-client.ts`, `src/lib/query-client.ts`
 
 **Interfaces:**
+
 - Produces: `api` (`hc<AppType>`) and `queryClient`.
 
 - [ ] **Step 1: Implement `src/lib/api-client.ts`**
@@ -1989,10 +2172,12 @@ git commit -m "feat(web): add hono rpc client and query client"
 ## Task 17: Items Feature Slice
 
 **Files:**
+
 - Create: `src/features/items/{api.ts,hooks.ts,store.ts,components/ItemList.tsx,components/ItemForm.tsx,index.ts}`
 - Test: `tests/unit/hooks/items.test.ts`
 
 **Interfaces:**
+
 - Consumes: `api`, `queryClient`.
 - Produces: `itemKeys`, `useItems`, `useCreateItem`, `useUpdateItem`, `useDeleteItem`, `useItemsUiStore`.
 
@@ -2020,7 +2205,9 @@ Expected: FAIL — `src/features/items` not found.
 import { api } from "../../lib/api-client";
 import type { Item } from "../../server/core/schema";
 
-export interface ItemFilters { status?: "todo" | "in_progress" | "done" }
+export interface ItemFilters {
+  status?: "todo" | "in_progress" | "done";
+}
 
 export async function listItems(filters: ItemFilters = {}): Promise<Item[]> {
   const res = await api.items.$get({ query: filters.status ? { status: filters.status } : {} });
@@ -2035,7 +2222,10 @@ export async function createItem(input: { title: string; description?: string })
   return (await res.json()).item as Item;
 }
 
-export async function updateItem(id: string, input: Partial<Pick<Item, "title" | "description" | "status">>): Promise<Item> {
+export async function updateItem(
+  id: string,
+  input: Partial<Pick<Item, "title" | "description" | "status">>,
+): Promise<Item> {
   const res = await api.items[":id"].$patch({ param: { id }, json: input });
   if (!res.ok) throw new Error("Failed to update item");
   return (await res.json()).item as Item;
@@ -2073,7 +2263,8 @@ export function useCreateItem() {
 export function useUpdateItem() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: ({ id, input }: { id: string; input: Parameters<typeof updateItem>[1] }) => updateItem(id, input),
+    mutationFn: ({ id, input }: { id: string; input: Parameters<typeof updateItem>[1] }) =>
+      updateItem(id, input),
     onSuccess: () => qc.invalidateQueries({ queryKey: itemKeys.all }),
   });
 }
@@ -2129,11 +2320,15 @@ export function ItemList() {
           <Card className="flex items-center justify-between">
             <div>
               <p className="font-medium">{item.title}</p>
-              {item.description ? <p className="text-sm text-neutral-500">{item.description}</p> : null}
+              {item.description ? (
+                <p className="text-sm text-neutral-500">{item.description}</p>
+              ) : null}
             </div>
             <div className="flex items-center gap-2">
               <Badge>{item.status}</Badge>
-              <button className="text-sm text-red-600" onClick={() => remove.mutate(item.id)}>Delete</button>
+              <button className="text-sm text-red-600" onClick={() => remove.mutate(item.id)}>
+                Delete
+              </button>
             </div>
           </Card>
         </li>
@@ -2168,8 +2363,12 @@ export function ItemForm() {
     <Dialog open={open} onClose={() => setOpen(false)} title="New item">
       <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" />
       <div className="mt-4 flex justify-end gap-2">
-        <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-        <Button onClick={submit} disabled={create.isPending}>Create</Button>
+        <Button variant="outline" onClick={() => setOpen(false)}>
+          Cancel
+        </Button>
+        <Button onClick={submit} disabled={create.isPending}>
+          Create
+        </Button>
       </div>
     </Dialog>
   );
@@ -2202,9 +2401,11 @@ git commit -m "feat(items): add feature slice with query hooks and ui store"
 ## Task 18: Islands and Pages
 
 **Files:**
+
 - Create: `src/islands/{ItemsDashboard,Uploader,AuthButtons}.tsx`, `src/pages/{dashboard,login,signup}.astro`
 
 **Interfaces:**
+
 - Consumes: items slice, api client.
 - Produces: hydrated islands and app pages.
 
@@ -2227,7 +2428,12 @@ export default function ItemsDashboard() {
       <div className="mb-4 flex items-center justify-between">
         <div className="flex gap-2">
           {[undefined, "todo", "in_progress", "done"].map((s) => (
-            <Button key={s ?? "all"} variant={status === s ? "default" : "outline"} size="sm" onClick={() => setFilter(s as never)}>
+            <Button
+              key={s ?? "all"}
+              variant={status === s ? "default" : "outline"}
+              size="sm"
+              onClick={() => setFilter(s as never)}
+            >
               {s ?? "all"}
             </Button>
           ))}
@@ -2256,7 +2462,9 @@ export default function Uploader() {
     if (!file) return;
     setStatus("uploading");
     try {
-      const res = await api.storage.presign.$post({ json: { filename: file.name, mime: file.type, size: file.size } });
+      const res = await api.storage.presign.$post({
+        json: { filename: file.name, mime: file.type, size: file.size },
+      });
       if (!res.ok) throw new Error("presign failed");
       const { uploadUrl, fileId } = await res.json();
       await fetch(uploadUrl, { method: "PUT", headers: { "content-type": file.type }, body: file });
@@ -2269,7 +2477,9 @@ export default function Uploader() {
   return (
     <div className="flex items-center gap-2">
       <Input type="file" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
-      <Button onClick={upload} disabled={!file || status === "uploading"}>Upload</Button>
+      <Button onClick={upload} disabled={!file || status === "uploading"}>
+        Upload
+      </Button>
       {status !== "idle" ? <span className="text-sm">{status}</span> : null}
     </div>
   );
@@ -2286,15 +2496,22 @@ import { Button } from "../components/ui/button";
 export default function AuthButtons() {
   const [user, setUser] = useState<{ email: string } | null>(null);
   useEffect(() => {
-    api.me.$get().then(async (r) => setUser(r.ok ? (await r.json()).user : null)).catch(() => setUser(null));
+    api.me
+      .$get()
+      .then(async (r) => setUser(r.ok ? (await r.json()).user : null))
+      .catch(() => setUser(null));
   }, []);
   if (user) {
     return <p className="text-sm">Signed in as {user.email}</p>;
   }
   return (
     <div className="flex justify-center gap-3">
-      <a href="/login"><Button variant="outline">Login</Button></a>
-      <a href="/signup"><Button>Sign up</Button></a>
+      <a href="/login">
+        <Button variant="outline">Login</Button>
+      </a>
+      <a href="/signup">
+        <Button>Sign up</Button>
+      </a>
     </div>
   );
 }
@@ -2318,6 +2535,7 @@ import Uploader from "../islands/Uploader";
 - [ ] **Step 5: Implement `src/pages/login.astro` and `signup.astro`**
 
 `src/pages/login.astro`:
+
 ```astro
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -2330,6 +2548,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 </BaseLayout>
 ```
 `src/pages/signup.astro`:
+
 ```astro
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -2359,9 +2578,11 @@ git commit -m "feat(web): add islands and dashboard/login/signup pages"
 ## Task 19: Seeding & DB Scripts
 
 **Files:**
+
 - Create: `drizzle/seed.ts`, `scripts/db-reset.ts`
 
 **Interfaces:**
+
 - Produces: seeded `test@example.com` user + 20 items.
 
 - [ ] **Step 1: Implement `drizzle/seed.ts`**
@@ -2437,10 +2658,12 @@ git commit -m "feat(db): add seeding and reset scripts"
 ## Task 20: Vitest Configuration & Setup
 
 **Files:**
+
 - Create: `vitest.config.ts`, `tests/setup.ts`
 - Modify: `package.json`
 
 **Interfaces:**
+
 - Produces: working `vitest run` across unit tests.
 
 - [ ] **Step 1: Implement `vitest.config.ts`**
@@ -2454,7 +2677,10 @@ export default defineConfig({
   test: {
     setupFiles: ["./tests/setup.ts"],
     environment: "jsdom",
-    environmentMatchGlobs: [["tests/unit/routes/**", "node"], ["tests/unit/**", "node"]],
+    environmentMatchGlobs: [
+      ["tests/unit/routes/**", "node"],
+      ["tests/unit/**", "node"],
+    ],
     include: ["tests/unit/**/*.test.{ts,tsx}"],
     coverage: { provider: "v8", reporter: ["text", "lcov"] },
   },
@@ -2487,9 +2713,11 @@ git commit -m "test: configure vitest with jsdom and setup env"
 ## Task 21: Playwright Configuration & E2E Specs
 
 **Files:**
+
 - Create: `playwright.config.ts`, `tests/e2e/{auth,items,upload,a11y,smoke}.spec.ts`, `tests/e2e/fixtures/mock-upload.ts`
 
 **Interfaces:**
+
 - Produces: headless E2E suite against a dev server.
 
 - [ ] **Step 1: Implement `playwright.config.ts`**
@@ -2527,7 +2755,9 @@ import { expect, test } from "@playwright/test";
 
 test("landing loads", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Type-safe fullstack boilerplate");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Type-safe fullstack boilerplate",
+  );
 });
 
 test("health endpoint", async ({ request }) => {
@@ -2576,7 +2806,9 @@ for (const path of ["/", "/login", "/dashboard"]) {
   test(`no serious a11y violations on ${path}`, async ({ page }) => {
     await page.goto(path);
     const results = await new AxeBuilder({ page }).analyze();
-    const serious = results.violations.filter((v) => ["serious", "critical"].includes(v.impact ?? ""));
+    const serious = results.violations.filter((v) =>
+      ["serious", "critical"].includes(v.impact ?? ""),
+    );
     expect(serious).toEqual([]);
   });
 }
@@ -2585,10 +2817,19 @@ for (const path of ["/", "/login", "/dashboard"]) {
 - [ ] **Step 6: Implement `tests/e2e/fixtures/mock-upload.ts` and `upload.spec.ts`**
 
 `tests/e2e/fixtures/mock-upload.ts`:
+
 ```ts
 export async function routePresignToMemory(page: import("@playwright/test").Page): Promise<void> {
   await page.route("**/api/storage/presign", async (route) => {
-    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ uploadUrl: "https://mock.r2.local/put", fileId: "00000000-0000-0000-0000-000000000000", key: "k" }) });
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        uploadUrl: "https://mock.r2.local/put",
+        fileId: "00000000-0000-0000-0000-000000000000",
+        key: "k",
+      }),
+    });
   });
   await page.route("https://mock.r2.local/**", async (route) => {
     await route.fulfill({ status: 200 });
@@ -2596,6 +2837,7 @@ export async function routePresignToMemory(page: import("@playwright/test").Page
 }
 ```
 `tests/e2e/upload.spec.ts`:
+
 ```ts
 import { expect, test } from "@playwright/test";
 import { routePresignToMemory } from "./fixtures/mock-upload";
@@ -2624,9 +2866,11 @@ git commit -m "test(e2e): add headless playwright suite with a11y and smoke spec
 ## Task 22: Deploy Presets & Docker
 
 **Files:**
+
 - Create: `wrangler.jsonc`, `vercel.json`, `docker/Dockerfile`, `docker/compose.yml`, `.dockerignore`
 
 **Interfaces:**
+
 - Produces: deployable configs for all three targets.
 
 - [ ] **Step 1: Implement `wrangler.jsonc`**
@@ -2743,6 +2987,7 @@ git commit -m "chore(deploy): add node/vercel/cloudflare presets and docker"
 ## Task 23: GitHub Actions CI
 
 **Files:**
+
 - Create: `.github/workflows/ci.yml`
 
 - [ ] **Step 1: Implement `.github/workflows/ci.yml`**
@@ -2836,6 +3081,7 @@ git commit -m "ci: add static, unit, e2e and build-matrix workflow"
 ## Task 24: Git Hooks (Husky + lint-staged + Gitleaks)
 
 **Files:**
+
 - Create: `.husky/pre-commit`, `.husky/pre-push`, `.lintstagedrc.json`
 - Modify: `package.json`
 
@@ -2881,9 +3127,11 @@ git commit -m "chore(hooks): add husky pre-commit and pre-push"
 ## Task 25: AI Context Layer (AGENTS.md, CLAUDE.md, .cursorrules)
 
 **Files:**
+
 - Create: `AGENTS.md`, `CLAUDE.md`, `.cursorrules`
 
 **Interfaces:**
+
 - Produces: canonical project context consumed by all agents.
 
 - [ ] **Step 1: Implement `AGENTS.md`**
@@ -2908,7 +3156,7 @@ This repository is a production-shaped fullstack boilerplate: Astro shell + Reac
 
 # Commands
 
-(dev, build:*, db:*, test, test:e2e, lint, typecheck, docker:*)
+(dev, build:_, db:_, test, test:e2e, lint, typecheck, docker:*)
 
 # Coding Rules
 
@@ -2960,11 +3208,13 @@ git commit -m "docs(ai): add canonical agents context and pointer files"
 ## Task 26: `.opencode/` Agents, Skills, Commands
 
 **Files:**
+
 - Create: `.opencode/agent/{architect,backend,frontend,reviewer,security,guide}.md`
 - Create: `.opencode/command/{db-migrate,review,new-island,deploy,index-code}.md`
 - Create: `.opencode/skill/**/SKILL.md` (one per topic)
 
 **Interfaces:**
+
 - Produces: project-local opencode agents, commands, and skills.
 
 - [ ] **Step 1: Implement `.opencode/agent/guide.md`**
@@ -3000,6 +3250,7 @@ git commit -m "chore(ai): add opencode agents, commands and project skills"
 ## Task 27: Install taste-skill and codegraph
 
 **Files:**
+
 - Create: `.codegraph/` (gitignored), project MCP config
 - Modify: `AGENTS.md` (record outcomes)
 
@@ -3029,6 +3280,7 @@ git commit -m "chore(ai): install taste-skill and codegraph, document usage"
 ## Task 28: README and Documentation Set
 
 **Files:**
+
 - Create: `README.md`, `docs/{getting-started,architecture,authentication,database,storage,security,deployment-node,deployment-vercel,deployment-cloudflare,testing,troubleshooting,ai-agents}.md`, `SECURITY.md`, `CONTRIBUTING.md`
 
 - [ ] **Step 1: Implement `README.md`**
@@ -3060,6 +3312,7 @@ git commit -m "docs: add readme, guides, security and contributing"
 ## Task 29: Final Verification
 
 **Files:**
+
 - Modify: `docs/superpowers/plans/2026-09-12-astro-fullstack-boilerplate.md` (record results)
 
 - [ ] **Step 1: Run static analysis**
@@ -3108,6 +3361,7 @@ git commit -m "chore: final verification and results recorded"
 ## Task 30: Success Criteria Cross-Check
 
 **Files:**
+
 - Modify: `docs/superpowers/specs/2026-09-12-astro-fullstack-boilerplate-design.md` (tick §19) — optional.
 
 - [ ] **Step 1: Walk spec §19**

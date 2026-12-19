@@ -32,18 +32,18 @@ Open `http://localhost:4321` (the default `APP_URL`).
 
 ## Day-to-Day Commands
 
-| Task              | Command          |
-| ----------------- | ---------------- |
-| Dev server        | `pnpm dev`       |
-| Inspect data      | `pnpm db:studio` |
-| New migration     | `pnpm db:generate` then `pnpm db:migrate` |
-| Fast schema sync (dev only) | `pnpm db:push` |
-| Reset + reseed    | `pnpm db:reset` (`tsx scripts/db-reset.ts`) |
-| Lint / format     | `pnpm lint` / `pnpm format` |
-| Types             | `pnpm typecheck` (`astro sync && tsc --noEmit`) |
-| Unit tests        | `pnpm test` / `pnpm test:watch` |
-| E2E (headless)    | `pnpm test:e2e` |
-| Accessibility     | `pnpm test:a11y` |
+| Task                        | Command                                         |
+| --------------------------- | ----------------------------------------------- |
+| Dev server                  | `pnpm dev`                                      |
+| Inspect data                | `pnpm db:studio`                                |
+| New migration               | `pnpm db:generate` then `pnpm db:migrate`       |
+| Fast schema sync (dev only) | `pnpm db:push`                                  |
+| Reset + reseed              | `pnpm db:reset` (`tsx scripts/db-reset.ts`)     |
+| Lint / format               | `pnpm lint` / `pnpm format`                     |
+| Types                       | `pnpm typecheck` (`astro sync && tsc --noEmit`) |
+| Unit tests                  | `pnpm test` / `pnpm test:watch`                 |
+| E2E (headless)              | `pnpm test:e2e`                                 |
+| Accessibility               | `pnpm test:a11y`                                |
 
 ## Next Steps
 

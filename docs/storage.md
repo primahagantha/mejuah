@@ -19,16 +19,16 @@ Both modes enforce the same guards: MIME must be in `UPLOAD_ALLOWED_MIME`, size 
 
 ## Configuration
 
-| Env                     | Purpose                                              |
-| ----------------------- | ---------------------------------------------------- |
-| `R2_ACCOUNT_ID`         | Selects `s3` mode when set; account in the endpoint  |
-| `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` | R2 API credentials              |
-| `R2_BUCKET`             | Target bucket                                        |
-| `R2_PUBLIC_URL`         | Public base URL for reading (wired into options)     |
-| `UPLOAD_MAX_BYTES`      | Cap, default `10485760` (10 MiB)                     |
-| `UPLOAD_ALLOWED_MIME`   | Comma list, default `image/png,image/jpeg,image/webp,image/gif,application/pdf` |
+| Env                                         | Purpose                                                                         |
+| ------------------------------------------- | ------------------------------------------------------------------------------- |
+| `R2_ACCOUNT_ID`                             | Selects `s3` mode when set; account in the endpoint                             |
+| `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` | R2 API credentials                                                              |
+| `R2_BUCKET`                                 | Target bucket                                                                   |
+| `R2_PUBLIC_URL`                             | Public base URL for reading (wired into options)                                |
+| `UPLOAD_MAX_BYTES`                          | Cap, default `10485760` (10 MiB)                                                |
+| `UPLOAD_ALLOWED_MIME`                       | Comma list, default `image/png,image/jpeg,image/webp,image/gif,application/pdf` |
 
-On Cloudflare Workers the `R2_BUCKET` binding in `wrangler.jsonc` (`bucket_name: boilerplate-uploads`) is the production counterpart — see [deployment-cloudflare](deployment-cloudflare.md).
+On Cloudflare Workers the `R2_BUCKET` binding in `cloudflare.config.ts` (`bucket_name: mejuah-uploads`) is the production counterpart — see [deployment-cloudflare](deployment-cloudflare.md).
 
 ## The `files` Table
 

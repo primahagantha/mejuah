@@ -6,7 +6,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-19
+
+Rebrand to **Mejuah Boilerplate**, upgrade core dependencies (Astro 7.5.2, Better-Auth 1.7.31, TypeScript 7.1.2, Biome 2.6.11), resolve all critical CVEs, harden security/UX defaults, redesign the UI, and add optional billing, organizations/RBAC, and the `create-mejuah-app` CLI scaffold.
+
 ### Added
+
+- **Billing module** — optional Stripe, Midtrans, and Xendit providers (`BILLING_PROVIDER`) with constant-time webhook signature verification, `subscriptions` table, and `/api/billing/*` RPC routes.
+- **Organizations and RBAC** — optional `organizations` and `memberships` (`owner`, `admin`, `member`) tables, RBAC helper, and `/api/orgs/*` RPC routes.
+- **Interactive CLI** — `pnpm create-app` (`scripts/create-mejuah-app.ts`) to scaffold a customized copy.
+- **HTML security headers** — `src/middleware.ts` for SSR pages, mirrored in `vercel.json` and `public/_headers` for static prerendered pages.
+- **Community & governance** — `LICENSE` (MIT), `CODE_OF_CONDUCT.md`, `.github/dependabot.yml`, `.github/PULL_REQUEST_TEMPLATE.md`, `public/robots.txt`.
+- **Tests & migration** — `middleware-order.test.ts`, `billing.test.ts`, `Uploader` confirm-failure test, `head()` metadata test, `tests/e2e/full-flow.spec.ts` (`E2E_AUTH=1`), and `drizzle/migrations/0002_abandoned_korg.sql` (10 tables + FK/unique indexes).
 
 - **Demo landing** — prerendered `/` with a status badge, stack strip, feature cards, and a three-step try-it guide; `/login`, `/signup`, and `/two-factor` are prerendered too, and `BaseLayout` now ships `meta description` plus Open Graph tags.
 - **Two-factor UI** — TOTP enrollment on the dashboard (`TwoFactorSetup`: password confirm, QR code, secret copy, backup codes, verify step), a `/two-factor` sign-in verification page (`TwoFactorVerify`), and login redirect when a second factor is required.
@@ -53,5 +64,6 @@ Initial release of the boilerplate.
 - Rate limiting runs before authentication, so keys are effectively IP-based; `RATE_LIMIT_AUTH` and `RATE_LIMIT_SENSITIVE` are reserved.
 - `pnpm build:vercel` fails on Windows at a symlink step; build that target on Linux or in CI.
 
-[Unreleased]: https://github.com/your-org/your-repo/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/your-org/your-repo/releases/tag/v1.0.0
+[Unreleased]: https://github.com/primahagantha/mejuah-boilerplate/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/primahagantha/mejuah-boilerplate/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/primahagantha/mejuah-boilerplate/releases/tag/v1.0.0

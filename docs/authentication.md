@@ -64,9 +64,9 @@ Sessions are database-backed (`sessions` table with token, expiry, IP, user agen
 
 ## Configuration
 
-| Env                    | Purpose                                  |
-| ---------------------- | ---------------------------------------- |
-| `BETTER_AUTH_SECRET`   | Session/crypto secret (≥ 32 chars)       |
-| `APP_URL`              | Base URL (also the Better-Auth `baseURL`) |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google OAuth |
-| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | GitHub OAuth |
+| Env                                         | Purpose                                   |
+| ------------------------------------------- | ----------------------------------------- |
+| `BETTER_AUTH_SECRET`                        | Session/crypto secret (≥ 32 chars)        |
+| `APP_URL`                                   | Base URL (also the Better-Auth `baseURL`) |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google OAuth                              |
+| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | GitHub OAuth                              |

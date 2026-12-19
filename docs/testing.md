@@ -4,12 +4,12 @@ Four layers, each with its own runner and speed budget. Unit tests must be fast;
 
 ## The Four Layers
 
-| Layer         | Runner                  | Location             | What it covers                                              |
-| ------------- | ----------------------- | -------------------- | ----------------------------------------------------------- |
-| Static        | Biome + `tsc`           | whole repo           | Lint/format (`npx biome ci .`), types (`astro sync && tsc --noEmit`) |
-| Unit          | Vitest 5                | `tests/unit/**`      | Middleware, routes, schema, env, mailer, platform wiring    |
-| E2E           | Playwright 1.63         | `tests/e2e/**`       | Smoke, auth, items, upload journeys against `astro dev`     |
-| Accessibility | axe-core + Playwright   | `tests/e2e/a11y.spec.ts` | Automated a11y assertions on key pages                  |
+| Layer         | Runner                | Location                 | What it covers                                                       |
+| ------------- | --------------------- | ------------------------ | -------------------------------------------------------------------- |
+| Static        | Biome + `tsc`         | whole repo               | Lint/format (`npx biome ci .`), types (`astro sync && tsc --noEmit`) |
+| Unit          | Vitest 5              | `tests/unit/**`          | Middleware, routes, schema, env, mailer, platform wiring             |
+| E2E           | Playwright 1.63       | `tests/e2e/**`           | Smoke, auth, items, upload journeys against `astro dev`              |
+| Accessibility | axe-core + Playwright | `tests/e2e/a11y.spec.ts` | Automated a11y assertions on key pages                               |
 
 ## Headless Rule
 

@@ -14,7 +14,7 @@ Workers target (`DEPLOY_TARGET=cloudflare`, `@astrojs/cloudflare` adapter, `node
 ```
 
 - **Hyperdrive binding placeholder.** `id: "local-hyperdrive"` is a local placeholder, not a real Hyperdrive ID. Create one (`npx wrangler hyperdrive create <name> --connection-string "<postgres-url>"`) and replace the `id` with the returned ID before deploying.
-- **R2 binding.** `R2_BUCKET` maps to the `boilerplate-uploads` bucket; create it (`npx wrangler r2 bucket create boilerplate-uploads`) if it does not exist.
+- **R2 binding.** `R2_BUCKET` maps to the `mejuah-uploads` bucket; create it (`npx wrangler r2 bucket create mejuah-uploads`) if it does not exist.
 
 `src/server/platform/db.ts` reads the Hyperdrive connection string from the `__HYPERDRIVE__` binding (falling back to `HYPERDRIVE_CONNECTION_STRING`, then to plain `DATABASE_URL`) with a single-connection client (`max: 1, prepare: false`) suited to Workers.
 

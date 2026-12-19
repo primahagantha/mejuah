@@ -55,13 +55,13 @@ Tables: `users`, `sessions`, `accounts` (OAuth/password links), `two_factor`, `v
 
 `drizzle.config.ts`: schema `./src/server/core/schema.ts`, output `./drizzle/migrations`, dialect `postgresql`.
 
-| Task                        | Command               |
-| --------------------------- | --------------------- |
-| Generate from schema change | `pnpm db:generate`    |
-| Apply pending migrations    | `pnpm db:migrate`     |
-| Fast sync, dev only         | `pnpm db:push`        |
-| Inspect data                | `pnpm db:studio`      |
-| Reset + reseed              | `pnpm db:reset`       |
+| Task                        | Command            |
+| --------------------------- | ------------------ |
+| Generate from schema change | `pnpm db:generate` |
+| Apply pending migrations    | `pnpm db:migrate`  |
+| Fast sync, dev only         | `pnpm db:push`     |
+| Inspect data                | `pnpm db:studio`   |
+| Reset + reseed              | `pnpm db:reset`    |
 
 The `/db-migrate` command wraps the safe flow. Never hand-edit applied migrations; always `db:generate` a new one.
 

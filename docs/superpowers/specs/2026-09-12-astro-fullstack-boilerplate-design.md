@@ -31,20 +31,20 @@
 
 ## 2. Decisions (Resolved)
 
-| # | Decision | Choice |
-|---|----------|--------|
-| 1 | Session scope | Full production boilerplate, everything wired and runnable |
-| 2 | Serverless target | **Both Vercel and Cloudflare**, selectable at build time |
-| 3 | Database strategy | **Postgres everywhere**; Hyperdrive on Cloudflare, postgres.js elsewhere |
-| 4 | Auth scope | Email/password + Google + GitHub OAuth + TOTP 2FA + email verification/reset |
-| 5 | Demo domain | Thin vertical `items`/`files` slice, deletable |
-| 6 | AI context generation | Generate full `.opencode/` layer ourselves; run `npx skills add Leonxlnx/taste-skill` |
-| 7 | Package manager | pnpm when available, but **every tool must be runnable via `npx`** (no global installs required) |
-| 8 | Docker | Optional for local dev; documented as an external requirement |
-| 9 | Code indexing | **colbymchenry/codegraph**, installed **project-scoped** inside `boilerplate/` (not global) |
-| 10 | User-assistant agent | Dedicated `.opencode/agent/guide.md` subagent that onboards the user and answers build/deploy/feature questions |
-| 11 | Documentation | Full human docs: README (intro, features, deploy) + `docs/` guides (getting-started, architecture, deployment, security, troubleshooting) |
-| 12 | Open items | All unresolved questions captured in `2026-09-12-discovery-questions.md`; defaults assumed if unanswered |
+| #   | Decision              | Choice                                                                                                                                    |
+| --- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Session scope         | Full production boilerplate, everything wired and runnable                                                                                |
+| 2   | Serverless target     | **Both Vercel and Cloudflare**, selectable at build time                                                                                  |
+| 3   | Database strategy     | **Postgres everywhere**; Hyperdrive on Cloudflare, postgres.js elsewhere                                                                  |
+| 4   | Auth scope            | Email/password + Google + GitHub OAuth + TOTP 2FA + email verification/reset                                                              |
+| 5   | Demo domain           | Thin vertical `items`/`files` slice, deletable                                                                                            |
+| 6   | AI context generation | Generate full `.opencode/` layer ourselves; run `npx skills add Leonxlnx/taste-skill`                                                     |
+| 7   | Package manager       | pnpm when available, but **every tool must be runnable via `npx`** (no global installs required)                                          |
+| 8   | Docker                | Optional for local dev; documented as an external requirement                                                                             |
+| 9   | Code indexing         | **colbymchenry/codegraph**, installed **project-scoped** inside `boilerplate/` (not global)                                               |
+| 10  | User-assistant agent  | Dedicated `.opencode/agent/guide.md` subagent that onboards the user and answers build/deploy/feature questions                           |
+| 11  | Documentation         | Full human docs: README (intro, features, deploy) + `docs/` guides (getting-started, architecture, deployment, security, troubleshooting) |
+| 12  | Open items            | All unresolved questions captured in `2026-09-12-discovery-questions.md`; defaults assumed if unanswered                                  |
 
 ---
 
@@ -108,7 +108,9 @@ export interface Env {
 
 ```ts
 // platform/db.ts
-export interface DbProvider { db: DrizzleDb }
+export interface DbProvider {
+  db: DrizzleDb;
+}
 // node/vercel -> postgres.js(DATABASE_URL)
 // cloudflare  -> drizzle(drizzle-orm/postgres-js) over Hyperdrive binding connection string
 ```
@@ -245,16 +247,16 @@ boilerplate/
 
 ### 7.1 Routes
 
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/api/me` | Current user profile |
-| GET | `/api/items` | List own items (paginated) |
-| POST | `/api/items` | Create item (Zod validated) |
-| PATCH | `/api/items/:id` | Update own item |
-| DELETE | `/api/items/:id` | Soft-delete own item |
-| POST | `/api/storage/presign` | Create presigned PUT URL + `pending` file row |
-| POST | `/api/storage/confirm` | Mark file `uploaded` after client PUT |
-| ALL | `/api/auth/*` | Better-Auth handler |
+| Method | Path                   | Description                                   |
+| ------ | ---------------------- | --------------------------------------------- |
+| GET    | `/api/me`              | Current user profile                          |
+| GET    | `/api/items`           | List own items (paginated)                    |
+| POST   | `/api/items`           | Create item (Zod validated)                   |
+| PATCH  | `/api/items/:id`       | Update own item                               |
+| DELETE | `/api/items/:id`       | Soft-delete own item                          |
+| POST   | `/api/storage/presign` | Create presigned PUT URL + `pending` file row |
+| POST   | `/api/storage/confirm` | Mark file `uploaded` after client PUT         |
+| ALL    | `/api/auth/*`          | Better-Auth handler                           |
 
 ### 7.2 Contracts
 
@@ -310,11 +312,11 @@ boilerplate/
 
 ## 12. Deployment Presets
 
-| Target | Astro adapter | DB driver | Storage |
-|--------|---------------|-----------|---------|
-| `node` | `@astrojs/node` (standalone) | postgres.js | AWS SDK v3 → R2 |
-| `vercel` | `@astrojs/vercel` | postgres.js (pooled/Neon) | AWS SDK v3 → R2 |
-| `cloudflare` | `@astrojs/cloudflare` | Hyperdrive | native `R2Bucket` binding |
+| Target       | Astro adapter                | DB driver                 | Storage                   |
+| ------------ | ---------------------------- | ------------------------- | ------------------------- |
+| `node`       | `@astrojs/node` (standalone) | postgres.js               | AWS SDK v3 → R2           |
+| `vercel`     | `@astrojs/vercel`            | postgres.js (pooled/Neon) | AWS SDK v3 → R2           |
+| `cloudflare` | `@astrojs/cloudflare`        | Hyperdrive                | native `R2Bucket` binding |
 
 - `astro.config.mjs` selects the adapter based on `DEPLOY_TARGET` (default `node`).
 - `wrangler.jsonc` declares bindings (Hyperdrive, R2) for Cloudflare.
@@ -338,12 +340,12 @@ Testing is a first-class build phase, not an afterthought. Four layers: **static
 
 ### 13.1 Layer 1 — Static analysis
 
-| Tool | Command | Gate |
-|------|---------|------|
-| Biome (lint + format) | `npx biome ci .` | Zero errors/warnings |
-| TypeScript | `npx tsc --noEmit` | Zero type errors (strict) |
-| Dependency audit | `npx pnpm audit --audit-level high` (or `npm audit`) | No high/critical |
-| Secret scan | `gitleaks detect` (pre-commit + CI) | No leaks |
+| Tool                  | Command                                              | Gate                      |
+| --------------------- | ---------------------------------------------------- | ------------------------- |
+| Biome (lint + format) | `npx biome ci .`                                     | Zero errors/warnings      |
+| TypeScript            | `npx tsc --noEmit`                                   | Zero type errors (strict) |
+| Dependency audit      | `npx pnpm audit --audit-level high` (or `npm audit`) | No high/critical          |
+| Secret scan           | `gitleaks detect` (pre-commit + CI)                  | No leaks                  |
 
 ### 13.2 Layer 2 — Unit & integration (Vitest + React Testing Library)
 
@@ -351,17 +353,17 @@ Config: `vitest.config.ts` with two projects — `node` (server) and `jsdom` (co
 
 Test files (one per unit under test):
 
-| Area | File | What it asserts |
-|------|------|-----------------|
-| Env validation | `tests/unit/env.test.ts` | Missing/invalid server vars fail fast; client schema rejects server secrets |
-| Zod schemas | `tests/unit/schemas.test.ts` | Item create/update accepts valid, rejects bad types, trims/strips strings |
-| Rate limiting | `tests/unit/rate-limit.test.ts` | Key derivation (IP vs userId), limit exceeded → 429 + `Retry-After` |
-| Storage presign | `tests/unit/storage.test.ts` | `StorageProvider` contract: presign returns URL + pending row; confirm flips to uploaded; mime/size rejected |
-| Item routes | `tests/unit/routes/items.test.ts` | Hono `app.request()`: auth guard 401, ownership 403, CRUD happy path, validation 400, pagination cursor |
-| Auth routes | `tests/unit/routes/auth.test.ts` | Session resolution, protectedRoute sets `c.get('user')`, unauthenticated rejected |
-| Error shape | `tests/unit/errors.test.ts` | Errors normalized to `{ error: { code, message, requestId } }` |
-| Components | `tests/unit/components/*.test.tsx` | RTL: ItemsDashboard renders/empty/loading, Uploader validates file type/size, AuthButtons states |
-| React Query hooks | `tests/unit/hooks/items.test.ts` | Query keys correct; mutations invalidate the right keys (mock fetch) |
+| Area              | File                               | What it asserts                                                                                              |
+| ----------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Env validation    | `tests/unit/env.test.ts`           | Missing/invalid server vars fail fast; client schema rejects server secrets                                  |
+| Zod schemas       | `tests/unit/schemas.test.ts`       | Item create/update accepts valid, rejects bad types, trims/strips strings                                    |
+| Rate limiting     | `tests/unit/rate-limit.test.ts`    | Key derivation (IP vs userId), limit exceeded → 429 + `Retry-After`                                          |
+| Storage presign   | `tests/unit/storage.test.ts`       | `StorageProvider` contract: presign returns URL + pending row; confirm flips to uploaded; mime/size rejected |
+| Item routes       | `tests/unit/routes/items.test.ts`  | Hono `app.request()`: auth guard 401, ownership 403, CRUD happy path, validation 400, pagination cursor      |
+| Auth routes       | `tests/unit/routes/auth.test.ts`   | Session resolution, protectedRoute sets `c.get('user')`, unauthenticated rejected                            |
+| Error shape       | `tests/unit/errors.test.ts`        | Errors normalized to `{ error: { code, message, requestId } }`                                               |
+| Components        | `tests/unit/components/*.test.tsx` | RTL: ItemsDashboard renders/empty/loading, Uploader validates file type/size, AuthButtons states             |
+| React Query hooks | `tests/unit/hooks/items.test.ts`   | Query keys correct; mutations invalidate the right keys (mock fetch)                                         |
 
 - DB-touching tests use a disposable Postgres schema per run (transaction rollback or `db:reset` + seed).
 - Hono routes are tested in-process via `app.request()` — no network, no server boot.
@@ -384,14 +386,14 @@ Config: `playwright.config.ts`, **Chromium only by default** (Firefox/WebKit opt
 - **Retries only in CI** (`retries: 1`); `trace: 'on-first-retry'`, `screenshot: 'only-on-failure'`.
 - **Sharding** available (`--shard=i/n`) for larger suites.
 
-| Spec | File | Flow |
-|------|------|------|
-| Auth | `tests/e2e/auth.spec.ts` | Sign up → (verification mocked/bypassed in test) → sign in → sign out → protected route redirects |
-| 2FA | `tests/e2e/two-factor.spec.ts` | Enroll TOTP via test secret → verify → login challenge with code |
-| Items | `tests/e2e/items.spec.ts` | Create, edit, complete, delete an item; list pagination; empty state |
-| Upload | `tests/e2e/upload.spec.ts` | Presign → PUT to a stubbed R2 endpoint → confirm → file listed; oversized/type rejected |
-| A11y | `tests/e2e/a11y.spec.ts` | `@axe-core/playwright` scan landing, login, dashboard — zero serious/critical violations |
-| Smoke | `tests/e2e/smoke.spec.ts` | Landing loads, `/api/health` returns ok, no console errors |
+| Spec   | File                           | Flow                                                                                              |
+| ------ | ------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Auth   | `tests/e2e/auth.spec.ts`       | Sign up → (verification mocked/bypassed in test) → sign in → sign out → protected route redirects |
+| 2FA    | `tests/e2e/two-factor.spec.ts` | Enroll TOTP via test secret → verify → login challenge with code                                  |
+| Items  | `tests/e2e/items.spec.ts`      | Create, edit, complete, delete an item; list pagination; empty state                              |
+| Upload | `tests/e2e/upload.spec.ts`     | Presign → PUT to a stubbed R2 endpoint → confirm → file listed; oversized/type rejected           |
+| A11y   | `tests/e2e/a11y.spec.ts`       | `@axe-core/playwright` scan landing, login, dashboard — zero serious/critical violations          |
+| Smoke  | `tests/e2e/smoke.spec.ts`      | Landing loads, `/api/health` returns ok, no console errors                                        |
 
 - External services (R2, Resend, Upstash) are stubbed in E2E via a local mock server or `page.route`, so E2E needs no cloud accounts.
 - Traces + screenshots captured on failure (retained in CI artifacts).
@@ -408,13 +410,13 @@ Writing tests is not the deliverable — **running them green is**. Every phase 
 
 ### 13.4 Layer 4 — Quality audits
 
-| Audit | Tool | Target | Gate |
-|-------|------|--------|------|
-| Lighthouse CI | `@lhci/cli` against built `build:node` | Landing + dashboard | Perf/a11y/best-practices/SEO ≥ 90 (warn) |
-| Accessibility | `@axe-core/playwright` | Key pages | No serious/critical |
-| Bundle size | build output check | Client JS budget | Island JS under budget (warn) |
-| Container scan | Trivy | `docker/Dockerfile` image | No high/critical CVEs |
-| Dead code / graph | codegraph `codegraph files` / impact | — | Informational |
+| Audit             | Tool                                   | Target                    | Gate                                     |
+| ----------------- | -------------------------------------- | ------------------------- | ---------------------------------------- |
+| Lighthouse CI     | `@lhci/cli` against built `build:node` | Landing + dashboard       | Perf/a11y/best-practices/SEO ≥ 90 (warn) |
+| Accessibility     | `@axe-core/playwright`                 | Key pages                 | No serious/critical                      |
+| Bundle size       | build output check                     | Client JS budget          | Island JS under budget (warn)            |
+| Container scan    | Trivy                                  | `docker/Dockerfile` image | No high/critical CVEs                    |
+| Dead code / graph | codegraph `codegraph files` / impact   | —                         | Informational                            |
 
 ### 13.5 CI pipeline (`.github/workflows/ci.yml`)
 
@@ -549,20 +551,20 @@ Human-facing docs are a deliverable, not an afterthought. Everything below ships
 
 ### 17.2 `docs/` guides (di-`docs/`)
 
-| File | Contents |
-|------|----------|
-| `getting-started.md` | Step-by-step local setup, env vars, first run, default seed account |
-| `architecture.md` | Diagrams, bounded contexts, RPC flow, platform abstraction, codegraph |
-| `authentication.md` | Better-Auth flows, OAuth setup (Google/GitHub), 2FA, email verification |
-| `database.md` | Schema, Drizzle workflow, migrations, seeding, Hyperdrive note |
-| `storage.md` | R2 setup, presigned upload flow, CORS config on the bucket |
-| `security.md` | Middleware order, headers, CORS, rate limiting, secret hygiene |
-| `deployment-node.md` | VPS/Docker deployment |
-| `deployment-vercel.md` | Vercel deployment |
-| `deployment-cloudflare.md` | Workers/Pages + Hyperdrive + R2 bindings |
-| `testing.md` | Vitest/RTL unit & integration, Playwright E2E, axe a11y, Lighthouse, CI job graph, coverage, local QA commands |
-| `troubleshooting.md` | Common errors (env validation, DB connection, R2 presign, Hyperdrive) |
-| `ai-agents.md` | How the AI context layer is organized and how to extend it |
+| File                       | Contents                                                                                                       |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `getting-started.md`       | Step-by-step local setup, env vars, first run, default seed account                                            |
+| `architecture.md`          | Diagrams, bounded contexts, RPC flow, platform abstraction, codegraph                                          |
+| `authentication.md`        | Better-Auth flows, OAuth setup (Google/GitHub), 2FA, email verification                                        |
+| `database.md`              | Schema, Drizzle workflow, migrations, seeding, Hyperdrive note                                                 |
+| `storage.md`               | R2 setup, presigned upload flow, CORS config on the bucket                                                     |
+| `security.md`              | Middleware order, headers, CORS, rate limiting, secret hygiene                                                 |
+| `deployment-node.md`       | VPS/Docker deployment                                                                                          |
+| `deployment-vercel.md`     | Vercel deployment                                                                                              |
+| `deployment-cloudflare.md` | Workers/Pages + Hyperdrive + R2 bindings                                                                       |
+| `testing.md`               | Vitest/RTL unit & integration, Playwright E2E, axe a11y, Lighthouse, CI job graph, coverage, local QA commands |
+| `troubleshooting.md`       | Common errors (env validation, DB connection, R2 presign, Hyperdrive)                                          |
+| `ai-agents.md`             | How the AI context layer is organized and how to extend it                                                     |
 
 - `.env.example` is fully commented; each variable links to the guide that uses it.
 - Docs live in `docs/` (not `docs/superpowers/`, which holds process specs/plans).
@@ -571,21 +573,21 @@ Human-facing docs are a deliverable, not an afterthought. Everything below ships
 
 ## 18. Risks & Mitigations
 
-| Risk | Mitigation |
-|------|-----------|
-| pnpm/Docker not installed on target machine | Every tool runnable via `npx`; document Docker as optional; node build must not require Docker |
-| Better-Auth schema drift | Schema generated from Better-Auth drizzle adapter; covered by migration + unit test |
-| Cloudflare Hyperdrive + postgres.js compatibility | Isolate driver selection in `platform/db.ts`; node/vercel paths fully testable without Cloudflare account |
-| Two serverless targets double maintenance | Shared Hono core; adapters differ only in `astro.config.mjs` + `platform/*` |
-| AI context files drifting/conflicting | `AGENTS.md` is canonical; `CLAUDE.md`/`.cursorrules` are pointers only |
-| R2 presign differences across runtimes | One `StorageProvider` interface, runtime-specific impl, unit-tested contract |
-| codegraph index going stale | Built-in file watcher auto-sync + connect-time reconciliation; `codegraph init` documented for manual rebuild |
-| `.codegraph/` polluting the repo | Project-local, gitignored artifact; never committed |
-| Agent burns tokens re-crawling files | `AGENTS.md` + `guide` agent instruct `codegraph_explore` first; treat returned source as read |
-| Documentation drifting from code | Docs are a build phase deliverable; `guide` agent points to `docs/`; final verification checks links/structure |
-| `npx skills add` (taste-skill) failing or fetching remote content | Run during build, record outcome; failure is non-blocking and documented |
-| E2E suite too slow / flaky | Headless Chromium-first, fully parallel, reused auth state, seeded-once DB with per-test data cleanup, stubbed externals, retries only in CI, sharding available |
-| Tests written but never actually run | §13.3.1 makes execution mandatory; each layer re-run until green and reported with observed output |
+| Risk                                                              | Mitigation                                                                                                                                                       |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| pnpm/Docker not installed on target machine                       | Every tool runnable via `npx`; document Docker as optional; node build must not require Docker                                                                   |
+| Better-Auth schema drift                                          | Schema generated from Better-Auth drizzle adapter; covered by migration + unit test                                                                              |
+| Cloudflare Hyperdrive + postgres.js compatibility                 | Isolate driver selection in `platform/db.ts`; node/vercel paths fully testable without Cloudflare account                                                        |
+| Two serverless targets double maintenance                         | Shared Hono core; adapters differ only in `astro.config.mjs` + `platform/*`                                                                                      |
+| AI context files drifting/conflicting                             | `AGENTS.md` is canonical; `CLAUDE.md`/`.cursorrules` are pointers only                                                                                           |
+| R2 presign differences across runtimes                            | One `StorageProvider` interface, runtime-specific impl, unit-tested contract                                                                                     |
+| codegraph index going stale                                       | Built-in file watcher auto-sync + connect-time reconciliation; `codegraph init` documented for manual rebuild                                                    |
+| `.codegraph/` polluting the repo                                  | Project-local, gitignored artifact; never committed                                                                                                              |
+| Agent burns tokens re-crawling files                              | `AGENTS.md` + `guide` agent instruct `codegraph_explore` first; treat returned source as read                                                                    |
+| Documentation drifting from code                                  | Docs are a build phase deliverable; `guide` agent points to `docs/`; final verification checks links/structure                                                   |
+| `npx skills add` (taste-skill) failing or fetching remote content | Run during build, record outcome; failure is non-blocking and documented                                                                                         |
+| E2E suite too slow / flaky                                        | Headless Chromium-first, fully parallel, reused auth state, seeded-once DB with per-test data cleanup, stubbed externals, retries only in CI, sharding available |
+| Tests written but never actually run                              | §13.3.1 makes execution mandatory; each layer re-run until green and reported with observed output                                                               |
 
 ---
 

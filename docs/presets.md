@@ -6,16 +6,16 @@ After every trim, re-run the gate: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `
 
 **Reading this table:** "Keep" means the module stays as is. "Trim" means delete the listed files and their tests. "Extend" means the file to copy when adding your own domain.
 
-| Module | Files | Portfolio | Simple game/site | SaaS MVP | Large app |
-| ------ | ----- | --------- | ---------------- | -------- | --------- |
-| Auth (server) | `src/server/auth/`, `src/server/middleware/auth.ts`, `src/lib/auth-client.ts` | Trim | Trim | Keep | Keep + roles |
-| Auth UI | `src/islands/LoginForm.tsx`, `SignupForm.tsx`, `AuthButtons.tsx`, `TwoFactorSetup.tsx`, `TwoFactorVerify.tsx`, `src/pages/login.astro`, `signup.astro`, `two-factor.astro` | Trim | Trim | Keep | Keep |
-| Items demo | `src/server/routes/items.ts`, `src/features/items/`, `src/islands/ItemsDashboard.tsx`, `src/pages/dashboard.astro` | Trim | Trim | Extend | Extend |
-| Storage | `src/server/routes/storage.ts`, `src/islands/Uploader.tsx`, `src/server/platform/storage.ts` | Trim | Optional | Keep | Keep |
-| Email | `src/server/email/` | Trim | Trim | Keep | Keep |
-| Rate limit | `src/server/middleware/rate-limit.ts` | Trim | Keep | Keep | Keep + tiers |
-| DB + migrations | `src/server/core/schema.ts`, `drizzle/` | Optional | Optional | Keep | Keep |
-| E2E | `tests/e2e/` | Keep smoke only | Keep smoke only | Keep all | Keep all + flows |
+| Module          | Files                                                                                                                                                                      | Portfolio       | Simple game/site | SaaS MVP | Large app        |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- | ---------------- | -------- | ---------------- |
+| Auth (server)   | `src/server/auth/`, `src/server/middleware/auth.ts`, `src/lib/auth-client.ts`                                                                                              | Trim            | Trim             | Keep     | Keep + roles     |
+| Auth UI         | `src/islands/LoginForm.tsx`, `SignupForm.tsx`, `AuthButtons.tsx`, `TwoFactorSetup.tsx`, `TwoFactorVerify.tsx`, `src/pages/login.astro`, `signup.astro`, `two-factor.astro` | Trim            | Trim             | Keep     | Keep             |
+| Items demo      | `src/server/routes/items.ts`, `src/features/items/`, `src/islands/ItemsDashboard.tsx`, `src/pages/dashboard.astro`                                                         | Trim            | Trim             | Extend   | Extend           |
+| Storage         | `src/server/routes/storage.ts`, `src/islands/Uploader.tsx`, `src/server/platform/storage.ts`                                                                               | Trim            | Optional         | Keep     | Keep             |
+| Email           | `src/server/email/`                                                                                                                                                        | Trim            | Trim             | Keep     | Keep             |
+| Rate limit      | `src/server/middleware/rate-limit.ts`                                                                                                                                      | Trim            | Keep             | Keep     | Keep + tiers     |
+| DB + migrations | `src/server/core/schema.ts`, `drizzle/`                                                                                                                                    | Optional        | Optional         | Keep     | Keep             |
+| E2E             | `tests/e2e/`                                                                                                                                                               | Keep smoke only | Keep smoke only  | Keep all | Keep all + flows |
 
 ## Preset 1 — Portfolio / Landing (smallest)
 

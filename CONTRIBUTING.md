@@ -2,7 +2,7 @@
 
 ## Flow
 
-Trunk-based: branch off `main`, open a PR, merge when green. Keep PRs small and focused; one concern per PR.
+Trunk-based: branch off `master`, open a PR, merge when green. Keep PRs small and focused; one concern per PR.
 
 ## Conventional Commits
 
