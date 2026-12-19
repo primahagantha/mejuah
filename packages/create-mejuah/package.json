@@ -4,7 +4,7 @@
   "description": "Scaffold a new Mejuah Boilerplate project (Astro 7 + React 19 + Hono RPC + Drizzle + Better-Auth 2FA)",
   "type": "module",
   "bin": {
-    "create-mejuah": "./bin/create-mejuah.mjs"
+    "create-mejuah": "bin/create-mejuah.mjs"
   },
   "files": [
     "bin",
@@ -29,11 +29,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/primahagantha/mejuah-boilerplate.git",
+    "url": "git+https://github.com/primahagantha/mejuah.git",
     "directory": "packages/create-mejuah"
   },
-  "homepage": "https://github.com/primahagantha/mejuah-boilerplate#readme",
+  "homepage": "https://github.com/primahagantha/mejuah#readme",
   "bugs": {
-    "url": "https://github.com/primahagantha/mejuah-boilerplate/issues"
+    "url": "https://github.com/primahagantha/mejuah/issues"
   }
 }

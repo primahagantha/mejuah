@@ -6,7 +6,7 @@ import path from "node:path";
 import { stdin as input, stdout as output } from "node:process";
 import { createInterface } from "node:readline/promises";
 
-const DEFAULT_REPO = "https://github.com/primahagantha/mejuah-boilerplate.git";
+const DEFAULT_REPO = "https://github.com/primahagantha/mejuah.git";
 
 function slugify(value) {
   return value
