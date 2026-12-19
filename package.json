@@ -89,7 +89,7 @@
     "dotenv-cli": "^11.0.0",
     "drizzle-kit": "^0.31.11",
     "husky": "^9.1.7",
-    "jsdom": "^30.0.1",
+    "jsdom": "^31.3.0",
     "lint-staged": "^17.5.1",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
