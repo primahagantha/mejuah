@@ -1,19 +1,19 @@
 FROM node:22-alpine AS deps
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
-RUN corepack enable && pnpm install --frozen-lockfile
+RUN corepack enable && corepack prepare pnpm@10 --activate && pnpm install --frozen-lockfile
 
 FROM node:22-alpine AS build
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV DEPLOY_TARGET=node
-RUN corepack enable && pnpm run build:node
+RUN corepack enable && corepack prepare pnpm@10 --activate && pnpm run build:node
 
 FROM node:22-alpine AS prod-deps
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
-RUN corepack enable && pnpm install --frozen-lockfile --prod
+RUN corepack enable && corepack prepare pnpm@10 --activate && pnpm install --frozen-lockfile --prod
 
 FROM node:22-alpine AS runtime
 WORKDIR /app
