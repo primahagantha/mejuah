@@ -1,6 +1,12 @@
+export interface StorageObjectMetadata {
+  contentLength?: number;
+  contentType?: string;
+}
+
 export interface StorageProvider {
   presignPut(key: string, contentType: string, size: number): Promise<string>;
   exists(key: string): Promise<boolean>;
+  head(key: string): Promise<StorageObjectMetadata | null>;
   delete(key: string): Promise<void>;
 }
 

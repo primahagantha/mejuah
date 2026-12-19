@@ -24,7 +24,8 @@ export default function Uploader(): React.JSX.Element {
         body: file,
       });
       if (!put.ok) throw new Error("upload failed");
-      await api.storage.confirm.$post({ json: { id: fileId } });
+      const confirm = await api.storage.confirm.$post({ json: { id: fileId } });
+      if (!confirm.ok) throw new Error("confirm failed");
       setStatus("done");
     } catch {
       setStatus("error");

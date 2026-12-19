@@ -9,9 +9,10 @@ interface Props {
 }
 
 const {
-  title = "Boilerplate",
-  description = "Type-safe fullstack boilerplate: Astro, Hono RPC, Drizzle, Better-Auth, R2, Resend, and Upstash. Deployable to Node, Vercel, or Cloudflare.",
+  title = "Mejuah Boilerplate",
+  description = "Zero-JS Astro 7 shell, type-safe Hono RPC API, Drizzle ORM, Better-Auth 2FA, Cloudflare R2, Resend, and Upstash. Open-source MIT starter.",
 } = Astro.props;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
 ---
 
 <!doctype html>
@@ -23,13 +24,35 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="theme-color" content="#9e1b32" />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem("mejuah-theme");
+        const dark =
+          stored === "dark" ||
+          (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.classList.toggle("dark", dark);
+      })();
+    </script>
   </head>
-  <body class="min-h-screen bg-background text-foreground antialiased">
+  <body class="flex min-h-[100dvh] flex-col bg-background text-foreground antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-accent-foreground focus:outline-none"
+    >
+      Skip to content
+    </a>
+    <div class="uis-rule" aria-hidden="true"></div>
     <Header />
-    <main class="mx-auto w-full max-w-5xl px-4 py-8"><slot /></main>
+    <main id="main-content" class="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8 sm:py-14">
+      <slot />
+    </main>
     <Footer />
   </body>
 </html>

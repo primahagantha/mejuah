@@ -6,6 +6,7 @@ describe("GET /api/health", () => {
     const app = createApp();
     const res = await app.request("/api/health");
     expect(res.status).toBe(200);
+    expect(res.headers.get("cache-control")).toContain("public");
     await expect(res.json()).resolves.toMatchObject({ status: "ok" });
   });
 

@@ -1,6 +1,7 @@
 import { render } from "@react-email/components";
 import { Resend } from "resend";
 import { env } from "../core/env";
+import { logger } from "../core/logger";
 import { ResetPasswordEmail } from "./templates/reset-password";
 import { TwoFactorEnabledEmail } from "./templates/two-factor-enabled";
 import { VerifyEmailEmail } from "./templates/verify-email";
@@ -22,19 +23,41 @@ export function createMailer(options: {
   transport?: (message: MailMessage) => Promise<void>;
   sink?: (message: MailMessage) => void;
 }): Mailer {
+  const client = options.apiKey ? new Resend(options.apiKey) : null;
   return {
     async send(message) {
       if (options.transport) return options.transport(message);
-      if (!options.apiKey) {
-        (options.sink ?? console.log)(message);
+      if (!client) {
+        if (options.sink) {
+          options.sink(message);
+          return;
+        }
+        if (process.env.NODE_ENV === "production") {
+          logger.warn(
+            { to: message.to, subject: message.subject },
+            "Resend API key missing; email dropped in production",
+          );
+          return;
+        }
+        logger.info(
+          { to: message.to, subject: message.subject },
+          "Dev email skipped (RESEND_API_KEY not set)",
+        );
         return;
       }
-      await new Resend(options.apiKey).emails.send({
+      const { error } = await client.emails.send({
         from: options.from,
         to: message.to,
         subject: message.subject,
         html: message.html,
       });
+      if (error) {
+        logger.error(
+          { err: error, to: message.to, subject: message.subject },
+          "Failed to send email via Resend",
+        );
+        throw new Error(`Resend error: ${error.message}`);
+      }
     },
   };
 }

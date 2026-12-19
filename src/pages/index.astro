@@ -4,104 +4,213 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 export const prerender = true;
 
-const stack = ["Astro 7", "Hono RPC", "Drizzle", "Better-Auth", "R2", "Resend", "Upstash"];
+const stack = [
+  "Astro 7.5",
+  "React 19",
+  "Hono RPC",
+  "Drizzle 0.45",
+  "Better-Auth 1.7",
+  "Cloudflare R2",
+  "Resend",
+  "Upstash",
+];
 ---
 
-<BaseLayout title="Boilerplate — type-safe fullstack starter">
-  <section class="py-16 text-center sm:py-24">
-    <p
-      class="inline-block rounded-full border border-border bg-card px-3 py-1 text-xs font-medium uppercase tracking-widest text-muted-foreground"
-    >
-      Live demo ready
-    </p>
-    <h1 class="mx-auto mt-6 max-w-2xl text-4xl font-bold tracking-tight sm:text-5xl">
-      Type-safe fullstack boilerplate
-    </h1>
-    <p class="mx-auto mt-4 max-w-xl leading-relaxed text-muted-foreground">
-      Astro, Hono RPC, Drizzle, Better-Auth, R2, Resend, and Upstash — deployable to Node,
-      Vercel, or Cloudflare.
-    </p>
-    <div class="mt-8 flex items-center justify-center gap-4">
-      <AuthButtons client:idle />
+<BaseLayout title="Mejuah Boilerplate | Astro 7 and Hono RPC starter">
+  <section class="grid gap-10 pb-16 pt-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24 lg:pt-12">
+    <div class="lg:col-span-7">
+      <p
+        class="inline-flex items-center gap-2 border-b border-accent/40 pb-1 text-xs font-semibold uppercase tracking-[0.16em] text-accent"
+      >
+        <span class="h-1.5 w-1.5 rounded-sm bg-accent" aria-hidden="true"></span>
+        Mejuah-juah · MIT starter
+      </p>
+
+      <h1
+        class="mt-6 text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-foreground [text-wrap:balance] sm:text-5xl lg:text-6xl"
+      >
+        Mejuah Boilerplate
+      </h1>
+
+      <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-muted-foreground sm:text-lg">
+        An Astro 7 and Hono RPC starter that ships static HTML for public pages and keeps a typed
+        API on Postgres with Better-Auth, R2 uploads, Resend email, and Upstash rate limits.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <AuthButtons client:idle />
+      </div>
+
+      <p class="mt-5 text-sm text-muted-foreground">
+        After signing in, open the{" "}
+        <a
+          class="font-medium text-foreground underline decoration-accent/50 underline-offset-4 transition-colors hover:decoration-accent"
+          href="/dashboard"
+        >
+          dashboard
+        </a>{" "}
+        to create items, test uploads, and turn on two-factor authentication.
+      </p>
     </div>
-    <p class="mt-4 text-sm text-muted-foreground">
-      New here? Create an account, then open the{" "}
-      <a class="underline underline-offset-4" href="/dashboard">dashboard</a>{" "}
-      to try items and uploads.
-    </p>
-    <ul class="mt-8 flex flex-wrap items-center justify-center gap-2" aria-label="Tech stack">
-      {
-        stack.map((item) => (
-          <li class="rounded-full border border-border bg-card px-3 py-1 text-xs text-muted-foreground">
-            {item}
-          </li>
-        ))
-      }
+
+    <aside class="lg:col-span-5" aria-label="Architecture preview">
+      <div class="uis-surface rounded-xl border border-border bg-card p-6 sm:p-7">
+        <div class="flex items-center justify-between border-b border-border pb-3">
+          <span class="font-mono text-xs font-medium text-foreground">src/server/index.ts</span>
+          <span class="rounded bg-accent/10 px-2 py-0.5 font-mono text-[11px] font-medium text-accent">
+            AppType
+          </span>
+        </div>
+
+        <pre
+          class="mt-4 overflow-x-auto font-mono text-xs leading-6 text-foreground/90"
+        ><code>{`const apiRoutes = new Hono<Env>()
+  .route("/health", healthRoutes)
+  .route("/items", itemsRoutes)
+  .route("/storage", storageRoutes)
+  .route("/me", meRoutes)
+  .route("/billing", billingRoutes)
+  .route("/orgs", orgsRoutes);
+
+export type AppType = typeof apiRoutes;`}</code></pre>
+
+        <dl class="mt-6 grid grid-cols-3 gap-4 border-t border-border pt-4 tabular-nums">
+          <div>
+            <dt class="text-[11px] uppercase tracking-wider text-muted-foreground">Island JS</dt>
+            <dd class="mt-1 font-mono text-sm font-semibold text-foreground">0.5 KB</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] uppercase tracking-wider text-muted-foreground">Unit tests</dt>
+            <dd class="mt-1 font-mono text-sm font-semibold text-foreground">56 pass</dd>
+          </div>
+          <div>
+            <dt class="text-[11px] uppercase tracking-wider text-muted-foreground">Node build</dt>
+            <dd class="mt-1 font-mono text-sm font-semibold text-foreground">1.0 s</dd>
+          </div>
+        </dl>
+      </div>
+    </aside>
+  </section>
+
+  <section class="border-y border-border py-5" aria-label="Technology stack">
+    <ul class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium tracking-wide text-muted-foreground">
+      {stack.map((item) => <li>{item}</li>)}
     </ul>
   </section>
 
-  <section class="py-12 sm:py-16" aria-labelledby="features-heading">
-    <h2 id="features-heading" class="text-center text-2xl font-bold tracking-tight">
-      Everything a demo needs
-    </h2>
-    <div class="mt-8 grid gap-4 sm:grid-cols-3">
-      <article class="rounded-lg border border-border bg-card p-6">
-        <h3 class="font-semibold">Type-safe API</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Every endpoint is validated with Zod and consumed through
-          <code class="rounded bg-muted px-1 font-mono text-xs text-foreground"
-            >hc&lt;AppType&gt;</code
-          >
-          — no hand-written fetch paths, one shared error envelope.
+  <section class="py-16 sm:py-24" aria-labelledby="features-heading">
+    <div class="max-w-xl">
+      <h2
+        id="features-heading"
+        class="text-2xl font-semibold tracking-[-0.025em] text-foreground sm:text-3xl"
+      >
+        What ships in the repo
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+        You get working examples for the parts most apps repeat, wired without a custom meta
+        framework.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 lg:grid-cols-12">
+      <article class="rounded-xl border border-border bg-card p-7 lg:col-span-7">
+        <span class="font-mono text-xs text-accent">01 / API contract</span>
+        <h3 class="mt-3 text-lg font-semibold tracking-tight text-foreground">
+          Typed Hono RPC routes
+        </h3>
+        <p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted-foreground">
+          Register each route on the <code class="font-mono text-xs text-foreground">apiRoutes</code>{" "}
+          chain and call it from React with{" "}
+          <code class="font-mono text-xs text-foreground">hc&lt;AppType&gt;</code>. Zod validates
+          every write path and returns errors with a shared request ID.
         </p>
       </article>
-      <article class="rounded-lg border border-border bg-card p-6">
-        <h3 class="font-semibold">Auth and data</h3>
+
+      <article class="rounded-xl border border-border bg-background p-7 lg:col-span-5">
+        <span class="font-mono text-xs text-accent">02 / Security</span>
+        <h3 class="mt-3 text-lg font-semibold tracking-tight text-foreground">
+          Default headers and guards
+        </h3>
         <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Better-Auth sessions guard the dashboard, Drizzle scopes every query by user, and
-          TanStack Query keeps the item list fresh.
+          Origin checks, a strict CORS allowlist, a 1 MB request body limit, security headers on
+          SSR and static hosts, a fail-closed dashboard redirect, and TOTP 2FA.
         </p>
       </article>
-      <article class="rounded-lg border border-border bg-card p-6">
-        <h3 class="font-semibold">Uploads and email</h3>
+
+      <article class="rounded-xl border border-border bg-background p-7 lg:col-span-5">
+        <span class="font-mono text-xs text-accent">03 / Uploads, mail, billing</span>
+        <h3 class="mt-3 text-lg font-semibold tracking-tight text-foreground">
+          Optional providers with local fallbacks
+        </h3>
         <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-          Files go to R2 through short-lived presigned URLs with existence checks, and
-          transactional mail ships via Resend templates.
+          Presigned R2 PUT URLs check size and content type on confirm. Resend, Upstash, Stripe,
+          Midtrans, and Xendit stay optional until you configure their keys.
+        </p>
+      </article>
+
+      <article class="rounded-xl border border-border bg-card p-7 lg:col-span-7">
+        <span class="font-mono text-xs text-accent">04 / Docs and agents</span>
+        <h3 class="mt-3 text-lg font-semibold tracking-tight text-foreground">
+          Short rules that stay inside context limits
+        </h3>
+        <p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-muted-foreground">
+          A 4.9 KB <code class="font-mono text-xs text-foreground">AGENTS.md</code> keeps core
+          invariants visible to coding agents without truncation, paired with 13 guides and preset
+          trim lists.
         </p>
       </article>
     </div>
   </section>
 
-  <section class="border-t border-border py-12 sm:py-16" aria-labelledby="try-heading">
-    <h2 id="try-heading" class="text-center text-2xl font-bold tracking-tight">
-      Try it in three steps
-    </h2>
-    <ol class="mx-auto mt-8 max-w-2xl space-y-0">
-      <li class="flex gap-4 border-b border-border py-4">
-        <span class="font-mono text-sm text-muted-foreground">01</span>
-        <p class="text-sm leading-relaxed">
-          <a class="font-medium underline underline-offset-4" href="/signup">Sign up</a>{" "}
-          for an account, or{" "}
-          <a class="font-medium underline underline-offset-4" href="/login">log in</a>.
+  <section class="border-t border-border py-16 sm:py-20" aria-labelledby="try-heading">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <h2
+          id="try-heading"
+          class="text-2xl font-semibold tracking-[-0.025em] text-foreground sm:text-3xl"
+        >
+          Try the demo locally
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+          You can run the starter before creating R2, Resend, or Upstash accounts.
         </p>
-      </li>
-      <li class="flex gap-4 border-b border-border py-4">
-        <span class="font-mono text-sm text-muted-foreground">02</span>
-        <p class="text-sm leading-relaxed">
-          Open the{" "}
-          <a class="font-medium underline underline-offset-4" href="/dashboard">dashboard</a>{" "}
-          and create your first item.
-        </p>
-      </li>
-      <li class="flex gap-4 py-4">
-        <span class="font-mono text-sm text-muted-foreground">03</span>
-        <p class="text-sm leading-relaxed">
-          Upload a file, then check service status at{" "}
-          <a class="font-mono text-xs underline underline-offset-4" href="/api/health"
-            >/api/health</a
-          >.
-        </p>
-      </li>
-    </ol>
+      </div>
+
+      <ol class="divide-y divide-border lg:col-span-8">
+        <li class="flex items-baseline gap-6 pb-5">
+          <span class="font-mono text-sm font-medium text-accent tabular-nums">01</span>
+          <p class="text-sm leading-relaxed text-foreground sm:text-base">
+            <a class="font-medium underline decoration-accent/50 underline-offset-4 hover:decoration-accent" href="/signup">
+              Create an account
+            </a>{" "}
+            or{" "}
+            <a class="font-medium underline decoration-accent/50 underline-offset-4 hover:decoration-accent" href="/login">
+              sign in
+            </a>{" "}
+            with email and password, or with Google or GitHub once configured.
+          </p>
+        </li>
+        <li class="flex items-baseline gap-6 py-5">
+          <span class="font-mono text-sm font-medium text-accent tabular-nums">02</span>
+          <p class="text-sm leading-relaxed text-foreground sm:text-base">
+            Open the{" "}
+            <a class="font-medium underline decoration-accent/50 underline-offset-4 hover:decoration-accent" href="/dashboard">
+              dashboard
+            </a>{" "}
+            to add items, run presigned uploads, and enable TOTP two-factor.
+          </p>
+        </li>
+        <li class="flex items-baseline gap-6 pt-5">
+          <span class="font-mono text-sm font-medium text-accent tabular-nums">03</span>
+          <p class="text-sm leading-relaxed text-foreground sm:text-base">
+            Check{" "}
+            <a class="font-mono text-xs font-medium underline decoration-accent/50 underline-offset-4 hover:decoration-accent sm:text-sm" href="/api/health">
+              /api/health
+            </a>{" "}
+            and trim unused modules with <code class="font-mono text-xs text-foreground">pnpm create-app</code>.
+          </p>
+        </li>
+      </ol>
+    </div>
   </section>
 </BaseLayout>

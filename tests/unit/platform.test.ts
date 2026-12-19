@@ -43,4 +43,18 @@ describe("storage provider", () => {
     });
     await expect(provider.exists("missing-key")).resolves.toBe(false);
   });
+
+  it("returns metadata from head() in memory mode", async () => {
+    const provider = createStorageProvider({
+      mode: "memory",
+      allowedMime: ["image/png"],
+      maxBytes: 100,
+    });
+    await provider.presignPut("meta-key", "image/png", 42);
+    await expect(provider.head("meta-key")).resolves.toEqual({
+      contentLength: 42,
+      contentType: "image/png",
+    });
+    await expect(provider.head("missing-key")).resolves.toBeNull();
+  });
 });

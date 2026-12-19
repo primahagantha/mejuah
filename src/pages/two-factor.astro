@@ -4,9 +4,28 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 export const prerender = true;
 ---
-<BaseLayout title="Two-factor verification">
-  <div class="mx-auto max-w-sm">
-    <h1 class="mb-4 text-2xl font-bold">Check your authenticator</h1>
-    <TwoFactorVerify client:load />
-  </div>
+
+<BaseLayout title="Two-factor verification | Mejuah Boilerplate">
+  <section class="mx-auto max-w-md py-6 sm:py-12">
+    <div class="rounded-xl border border-border bg-card p-7 sm:p-8">
+      <p class="font-mono text-xs text-accent">Verification</p>
+      <h1 class="mt-2 text-2xl font-semibold tracking-tight text-foreground">
+        Check your authenticator
+      </h1>
+      <p class="mt-1.5 text-sm text-muted-foreground">
+        Enter the six-digit code from your authenticator app or one of your saved backup codes.
+      </p>
+      <div class="mt-6">
+        <TwoFactorVerify client:load />
+      </div>
+      <p class="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">
+        <a
+          href="/login"
+          class="font-medium text-foreground underline decoration-accent/50 underline-offset-4 hover:decoration-accent"
+        >
+          Back to sign in
+        </a>
+      </p>
+    </div>
+  </section>
 </BaseLayout>

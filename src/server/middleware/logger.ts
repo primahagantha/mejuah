@@ -1,8 +1,11 @@
 import type { Context, Next } from "hono";
 import { createRequestLogger } from "../core/logger";
 
+const REQUEST_ID_RE = /^[a-zA-Z0-9._-]{1,128}$/;
+
 export async function requestLogger(c: Context, next: Next): Promise<void> {
-  const requestId = c.req.header("x-request-id") ?? crypto.randomUUID();
+  const incoming = c.req.header("x-request-id")?.trim();
+  const requestId = incoming && REQUEST_ID_RE.test(incoming) ? incoming : crypto.randomUUID();
   c.set("requestId", requestId);
   c.header("x-request-id", requestId);
   const log = createRequestLogger(requestId);

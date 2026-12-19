@@ -1,6 +1,22 @@
 ---
 ---
 
-<footer class="border-t py-6 text-center text-sm text-muted-foreground">
-  Built with Astro, Hono, and Drizzle.
+<footer class="border-t border-border bg-card/60">
+  <div
+    class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8"
+  >
+    <div class="space-y-1">
+      <p class="font-medium text-foreground">Mejuah Boilerplate</p>
+      <p class="max-w-md text-xs leading-relaxed">
+        Named after <em>mejuah-juah</em>, a traditional Karo greeting from North Sumatra wishing
+        health and resilience.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-5 text-xs font-medium">
+      <a href="/dashboard" class="transition-colors hover:text-foreground">Dashboard</a>
+      <a href="/api/health" class="transition-colors hover:text-foreground">API health</a>
+      <a href="/login" class="transition-colors hover:text-foreground">Sign in</a>
+      <span class="text-muted-foreground">MIT License</span>
+    </div>
+  </div>
 </footer>

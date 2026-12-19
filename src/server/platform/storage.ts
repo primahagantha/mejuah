@@ -33,6 +33,11 @@ export function createStorageProvider(opts: StorageOptions): StorageProvider {
       async exists(key) {
         return store.has(key);
       },
+      async head(key) {
+        const entry = store.get(key);
+        if (!entry) return null;
+        return { contentLength: entry.size, contentType: entry.contentType };
+      },
       async delete(key) {
         store.delete(key);
       },
@@ -58,6 +63,22 @@ export function createStorageProvider(opts: StorageOptions): StorageProvider {
         ContentLength: size,
       });
       return getSignedUrl(client, command, { expiresIn: 300 });
+    },
+    async head(key) {
+      try {
+        const out = await client.send(new HeadObjectCommand({ Bucket: opts.bucket, Key: key }));
+        return {
+          contentLength: out.ContentLength,
+          contentType: out.ContentType,
+        };
+      } catch (error) {
+        const name = (error as { name?: string }).name;
+        if (name === "NotFound" || name === "NoSuchKey") return null;
+        const status = (error as { $metadata?: { httpStatusCode?: number } }).$metadata
+          ?.httpStatusCode;
+        if (status === 404) return null;
+        throw error;
+      }
     },
     async exists(key) {
       try {

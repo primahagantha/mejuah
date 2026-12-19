@@ -4,9 +4,29 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 export const prerender = true;
 ---
-<BaseLayout title="Sign up">
-  <div class="mx-auto max-w-sm">
-    <h1 class="mb-4 text-2xl font-bold">Sign up</h1>
-    <SignupForm client:load />
-  </div>
+
+<BaseLayout title="Create account | Mejuah Boilerplate">
+  <section class="mx-auto max-w-md py-6 sm:py-12">
+    <div class="rounded-xl border border-border bg-card p-7 sm:p-8">
+      <p class="font-mono text-xs text-accent">New account</p>
+      <h1 class="mt-2 text-2xl font-semibold tracking-tight text-foreground">Create an account</h1>
+      <p class="mt-1.5 text-sm text-muted-foreground">
+        Sign up to open the dashboard, test items CRUD, upload files, and configure two-factor
+        authentication.
+      </p>
+      <div class="mt-6">
+        <SignupForm client:load />
+      </div>
+      <p class="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">
+        Already have an account?{" "}
+        <a
+          href="/login"
+          class="font-medium text-foreground underline decoration-accent/50 underline-offset-4 hover:decoration-accent"
+        >
+          Sign in
+        </a>
+        .
+      </p>
+    </div>
+  </section>
 </BaseLayout>

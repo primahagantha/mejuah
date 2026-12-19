@@ -1,13 +1,78 @@
 ---
+const path = Astro.url.pathname;
+const nav = [
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/login", label: "Sign in" },
+];
 ---
 
-<header class="border-b">
-  <nav class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-    <a href="/" class="font-semibold">Boilerplate</a>
-    <div class="flex gap-4 text-sm">
-      <a href="/dashboard">Dashboard</a>
-      <a href="/login">Login</a>
-      <a href="/signup">Sign up</a>
+<header class="sticky top-0 z-40 border-b border-border/80 bg-background/90 backdrop-blur-md">
+  <nav
+    aria-label="Primary navigation"
+    class="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8"
+  >
+    <a
+      href="/"
+      class="group flex items-center gap-2.5 text-base font-semibold tracking-tight text-foreground transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 32 32"
+        class="h-6 w-6 shrink-0"
+        aria-hidden="true"
+      >
+        <rect width="32" height="32" rx="7" fill="currentColor" class="text-foreground" />
+        <path
+          d="M7 22V10h3.6L16 17.6 21.4 10H25v12h-3.4v-7l-4.6 6.4h-2L10.4 15v7H7z"
+          fill="currentColor"
+          class="text-background"
+        />
+        <rect x="6" y="25" width="20" height="2" rx="1" fill="currentColor" class="text-accent" />
+      </svg>
+      <span>Mejuah</span>
+    </a>
+
+    <div class="flex items-center gap-1 sm:gap-2">
+      {
+        nav.map((item) => {
+          const active = path === item.href || path === `${item.href}/`;
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? "page" : undefined}
+              class={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                active
+                  ? "bg-muted text-foreground"
+                  : "text-muted-foreground hover:bg-muted/70 hover:text-foreground"
+              }`}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+      <a
+        href="/signup"
+        class="ml-1 inline-flex items-center rounded-md bg-accent px-3.5 py-1.5 text-sm font-medium text-accent-foreground transition-all duration-150 hover:opacity-90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      >
+        Get started
+      </a>
+      <button
+        id="theme-toggle"
+        type="button"
+        aria-label="Toggle color theme"
+        class="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-md border border-border text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        <span class="dark:hidden" aria-hidden="true">D</span>
+        <span class="hidden dark:inline" aria-hidden="true">L</span>
+      </button>
     </div>
   </nav>
 </header>
+
+<script is:inline>
+  document.getElementById("theme-toggle")?.addEventListener("click", () => {
+    const isDark = document.documentElement.classList.toggle("dark");
+    localStorage.setItem("mejuah-theme", isDark ? "dark" : "light");
+  });
+</script>

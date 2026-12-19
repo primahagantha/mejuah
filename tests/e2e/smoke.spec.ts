@@ -2,9 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("landing loads", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Type-safe fullstack boilerplate",
-  );
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Mejuah Boilerplate");
 });
 
 test("health endpoint", async ({ request }) => {

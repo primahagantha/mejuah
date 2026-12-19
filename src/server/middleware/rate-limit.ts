@@ -4,24 +4,60 @@ import type { Context, Next } from "hono";
 import { env } from "../core/env";
 import { jsonError } from "./error";
 
+const UUID_SEGMENT = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
+
+function normalizePath(path: string): string {
+  return path.replace(UUID_SEGMENT, ":id");
+}
+
+function getClientIp(c: Context): string {
+  const cfIp = c.req.header("cf-connecting-ip")?.trim();
+  if (cfIp) return cfIp;
+  const vercelIp = c.req.header("x-vercel-forwarded-for")?.split(",").at(-1)?.trim();
+  if (vercelIp) return vercelIp;
+  const forwarded = c.req.header("x-forwarded-for");
+  if (forwarded) {
+    const parts = forwarded
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const rightmost = parts.at(-1);
+    if (rightmost) return rightmost;
+  }
+  return c.req.header("x-real-ip")?.trim() || "anonymous";
+}
+
 export function deriveKey(c: Context, userId?: string): string {
-  if (userId) return `user:${userId}:${c.req.path}`;
-  const ip = c.req.header("x-forwarded-for")?.split(",")[0]?.trim() ?? "anonymous";
-  return `ip:${ip}:${c.req.path}`;
+  const path = normalizePath(c.req.path);
+  if (userId) return `user:${userId}:${path}`;
+  return `ip:${getClientIp(c)}:${path}`;
 }
 
 let limiter: Ratelimit | null = null;
+let warnedUnconfigured = false;
 
 function getLimiter(): Ratelimit | null {
-  if (!env.UPSTASH_REDIS_REST_URL || !env.UPSTASH_REDIS_REST_TOKEN) return null;
+  if (!env.UPSTASH_REDIS_REST_URL || !env.UPSTASH_REDIS_REST_TOKEN) {
+    if (!warnedUnconfigured && process.env.NODE_ENV === "production") {
+      warnedUnconfigured = true;
+      console.warn("[rate-limit] Upstash Redis unconfigured in production; limiting disabled");
+    }
+    return null;
+  }
   limiter ??= new Ratelimit({
     redis: new Redis({ url: env.UPSTASH_REDIS_REST_URL, token: env.UPSTASH_REDIS_REST_TOKEN }),
     limiter: Ratelimit.slidingWindow(env.RATE_LIMIT_ANON, "1 m"),
+    ephemeralCache: new Map(),
+    timeout: 2000,
   });
   return limiter;
 }
 
 export async function rateLimitMiddleware(c: Context, next: Next): Promise<Response | undefined> {
+  if (c.req.path === "/api/health" || c.req.path === "/health") {
+    await next();
+    return;
+  }
   const bucket = c.get("user") as { id?: string } | undefined;
   const key = deriveKey(c, bucket?.id);
   const active = getLimiter();
@@ -29,7 +65,13 @@ export async function rateLimitMiddleware(c: Context, next: Next): Promise<Respo
     await next();
     return;
   }
-  const result = await active.limit(key);
+  let result: Awaited<ReturnType<Ratelimit["limit"]>>;
+  try {
+    result = await active.limit(key);
+  } catch {
+    await next();
+    return;
+  }
   c.header("x-ratelimit-remaining", String(result.remaining));
   if (!result.success) {
     c.header("retry-after", String(Math.ceil((result.reset - Date.now()) / 1000)));

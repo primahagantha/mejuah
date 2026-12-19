@@ -38,6 +38,7 @@ export const itemsRoutes = new Hono()
       )
       .orderBy(desc(items.createdAt))
       .limit(limit);
+    c.header("Cache-Control", "private, no-cache");
     return c.json({ items: rows });
   })
   .post("/", zValidator("json", createSchema, validationHook), async (c) => {
@@ -71,7 +72,7 @@ export const itemsRoutes = new Hono()
     const id = c.req.valid("param").id;
     const [deleted] = await db()
       .update(items)
-      .set({ deletedAt: new Date() })
+      .set({ deletedAt: new Date(), updatedAt: new Date() })
       .where(and(eq(items.id, id), eq(items.userId, user.id), isNull(items.deletedAt)))
       .returning();
     if (!deleted) return jsonError(c, "NOT_FOUND", "Item not found", 404);
