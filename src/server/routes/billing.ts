@@ -5,6 +5,7 @@ import { z } from "zod";
 import { getBillingProvider } from "../billing";
 import type { BillingProviderName } from "../billing/types";
 import { env } from "../core/env";
+import { logger } from "../core/logger";
 import { subscriptions } from "../core/schema";
 import { getUser, requireAuth } from "../middleware/auth";
 import { jsonError } from "../middleware/error";
@@ -70,7 +71,11 @@ export const billingRoutes = new Hono()
         .onConflictDoNothing();
       return c.json(result, 201);
     } catch (error) {
-      return jsonError(c, "INTERNAL", (error as Error).message, 502);
+      logger.error(
+        { err: error, provider: targetName },
+        "Billing checkout provider request failed",
+      );
+      return jsonError(c, "INTERNAL", "Payment provider request failed", 502);
     }
   })
   .post(

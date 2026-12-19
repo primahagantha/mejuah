@@ -1,6 +1,6 @@
 FROM node:22-alpine AS deps
 WORKDIR /app
-COPY package.json pnpm-lock.yaml ./
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN corepack enable && corepack prepare pnpm@10 --activate && pnpm install --frozen-lockfile
 
 FROM node:22-alpine AS build
@@ -12,13 +12,14 @@ RUN corepack enable && corepack prepare pnpm@10 --activate && pnpm run build:nod
 
 FROM node:22-alpine AS prod-deps
 WORKDIR /app
-COPY package.json pnpm-lock.yaml ./
-RUN corepack enable && corepack prepare pnpm@10 --activate && pnpm install --frozen-lockfile --prod --ignore-scripts
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN corepack enable && corepack prepare pnpm@10 --activate && pnpm install --frozen-lockfile --prod --ignore-scripts \
+  && rm -rf node_modules/.pnpm/@esbuild+* node_modules/.pnpm/esbuild@* node_modules/.pnpm/@typescript+*
 
 FROM node:22-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
-RUN addgroup -S app && adduser -S app -G app
+RUN apk upgrade --no-cache && addgroup -S app && adduser -S app -G app
 COPY --from=prod-deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json ./

@@ -10,7 +10,7 @@ const globalForDb = globalThis as unknown as { __db?: DrizzleDb };
 export function getDb(): DrizzleDb {
   if (globalForDb.__db) return globalForDb.__db;
   const client = postgres(env.DATABASE_URL, {
-    max: env.DEPLOY_TARGET === "cloudflare" ? 1 : 10,
+    max: env.DEPLOY_TARGET === "cloudflare" || env.DEPLOY_TARGET === "vercel" ? 1 : 10,
     prepare: false,
   });
   const db = drizzle(client, { schema });

@@ -3,7 +3,13 @@ import { HTTPException } from "hono/http-exception";
 import { logger } from "../core/logger";
 
 export type ErrorCode =
-  "VALIDATION_ERROR" | "UNAUTHORIZED" | "FORBIDDEN" | "NOT_FOUND" | "RATE_LIMITED" | "INTERNAL";
+  | "VALIDATION_ERROR"
+  | "UNAUTHORIZED"
+  | "FORBIDDEN"
+  | "NOT_FOUND"
+  | "CONFLICT"
+  | "RATE_LIMITED"
+  | "INTERNAL";
 
 export interface FieldError {
   path: string;
@@ -41,9 +47,11 @@ export async function errorHandler(err: Error, c: Context): Promise<Response> {
             ? "FORBIDDEN"
             : err.status === 404
               ? "NOT_FOUND"
-              : err.status === 429
-                ? "RATE_LIMITED"
-                : "INTERNAL";
+              : err.status === 409
+                ? "CONFLICT"
+                : err.status === 429
+                  ? "RATE_LIMITED"
+                  : "INTERNAL";
     const message = err.status >= 500 ? "Internal server error" : err.message;
     if (err.status >= 500) {
       logger.error({ err, requestId: c.get("requestId") }, "Unhandled HTTPException");

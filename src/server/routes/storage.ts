@@ -3,6 +3,7 @@ import { and, eq } from "drizzle-orm";
 import { Hono } from "hono";
 import { z } from "zod";
 import { allowedMime, env } from "../core/env";
+import { logger } from "../core/logger";
 import { files } from "../core/schema";
 import { getUser, requireAuth } from "../middleware/auth";
 import { jsonError } from "../middleware/error";
@@ -19,6 +20,12 @@ const hasFullR2 = Boolean(
 if (hasAnyR2 && !hasFullR2) {
   throw new Error(
     "Partial R2 configuration detected. Set R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, and R2_BUCKET together.",
+  );
+}
+
+if (!hasFullR2 && process.env.NODE_ENV === "production") {
+  logger.warn(
+    "R2 storage unconfigured in production; using ephemeral in-memory storage fallback (not suitable for multi-instance production)",
   );
 }
 
@@ -46,7 +53,11 @@ export const storageRoutes = new Hono()
   .post("/presign", zValidator("json", presignSchema, validationHook), async (c) => {
     const user = getUser(c);
     const { filename, mime, size } = c.req.valid("json");
-    const safe = filename.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const safe =
+      filename
+        .replace(/[^a-zA-Z0-9._-]/g, "_")
+        .replace(/^\.+/, "")
+        .slice(0, 180) || "file";
     const key = `users/${user.id}/${crypto.randomUUID()}-${safe}`;
     let url: string;
     try {
