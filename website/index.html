@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Mejuah Boilerplate | Astro 7 and Hono RPC SaaS Starter</title>
+    <meta
+      name="description"
+      content="Technical documentation and showcase for Mejuah Boilerplate: Astro 7.5, React 19 islands, Hono RPC, Drizzle ORM, Better-Auth 2FA, R2 uploads, Resend, Upstash, optional billing, and multi-tenant RBAC."
+    />
+    <meta property="og:title" content="Mejuah Boilerplate" />
+    <meta
+      property="og:description"
+      content="An Astro 7 and Hono RPC starter with static public pages, Postgres via Drizzle, Better-Auth 2FA, optional billing (Stripe, Midtrans, Xendit), and orgs RBAC."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://primahagantha.github.io/mejuah/" />
+    <meta property="og:image" content="https://primahagantha.github.io/mejuah/assets/landing.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mejuah Boilerplate" />
+    <meta
+      name="twitter:description"
+      content="An Astro 7 and Hono RPC starter built for speed, strict types, and coding agents."
+    />
+    <meta name="twitter:image" content="https://primahagantha.github.io/mejuah/assets/landing.png" />
+    <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://primahagantha.github.io/mejuah/" />
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Mejuah Boilerplate",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Cross-platform",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://primahagantha.github.io/mejuah/",
+        "softwareVersion": "1.2.0",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="uis-rule" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container nav-row">
+        <a class="brand" href="#top">
+          <img src="assets/logo.jpg" alt="Mejuah Boilerplate logo" width="28" height="28" />
+          <span>Mejuah</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="#overview">Overview</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#docs">Docs</a>
+          <a href="#compare">Compare</a>
+          <a href="#release">Release gate</a>
+        </nav>
+        <div class="nav-actions">
+          <a
+            class="btn btn-secondary"
+            href="https://github.com/primahagantha/mejuah/releases/tag/v1.2.0"
+          >
+            v1.2.0
+          </a>
+          <a class="btn btn-primary" href="https://github.com/primahagantha/mejuah">GitHub</a>
+          <button
+            id="theme-toggle"
+            class="btn-icon"
+            type="button"
+            aria-label="Toggle color theme"
+          >
+            D
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section id="top" class="container hero">
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Mejuah-juah · MIT Open Source · v1.2.0
+          </p>
+          <h1>Mejuah Boilerplate</h1>
+          <p class="hero-lead">
+            An Astro 7.5 and Hono RPC starter for teams that want static public pages and a typed
+            backend on Postgres. Includes Better-Auth 2FA, R2 presigned uploads, Resend email,
+            Upstash rate limiting, optional billing, multi-tenant RBAC, and agent-ready rules.
+          </p>
+
+          <section class="cli-box" aria-label="Scaffold command">
+            <div class="cli-tabs" role="tablist">
+              <button class="cli-tab" type="button" role="tab" aria-selected="true" data-pm="npm">npm</button>
+              <button class="cli-tab" type="button" role="tab" aria-selected="false" data-pm="pnpm">pnpm</button>
+              <button class="cli-tab" type="button" role="tab" aria-selected="false" data-pm="npx">npx</button>
+            </div>
+            <div class="cli-row">
+              <code id="cli-command">npm create mejuah@latest</code>
+              <button id="cli-copy" class="cli-copy" type="button">Copy</button>
+            </div>
+          </section>
+
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#docs">Read technical docs</a>
+            <a class="btn btn-secondary" href="https://github.com/primahagantha/mejuah">
+              View source on GitHub
+            </a>
+          </div>
+        </div>
+
+        <aside class="blueprint-card" aria-label="API contract preview">
+          <div class="blueprint-head">
+            <span>src/server/index.ts</span>
+            <span class="pill-tag">AppType</span>
+          </div>
+          <pre><code>const apiRoutes = new Hono&lt;Env&gt;()
+  .route("/health", healthRoutes)
+  .route("/items", itemsRoutes)
+  .route("/storage", storageRoutes)
+  .route("/me", meRoutes)
+  .route("/billing", billingRoutes)
+  .route("/orgs", orgsRoutes);
+
+export type AppType = typeof apiRoutes;</code></pre>
+          <dl class="metrics-grid">
+            <div>
+              <dt>Island JS</dt>
+              <dd>0.5 KB</dd>
+            </div>
+            <div>
+              <dt>Unit tests</dt>
+              <dd>56 pass</dd>
+            </div>
+            <div>
+              <dt>Crit CVEs</dt>
+              <dd>0 prod</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <!-- Stack strip -->
+      <div class="stack-strip">
+        <div class="container">
+          <ul class="stack-list">
+            <li>Astro 7.5.2</li>
+            <li>React 19.3.1</li>
+            <li>Tailwind 4.3.5</li>
+            <li>Hono 4.13.7</li>
+            <li>Drizzle 0.45.4</li>
+            <li>Postgres 16</li>
+            <li>Better-Auth 1.7.31</li>
+            <li>Biome 2.6.11</li>
+            <li>Vitest 5.1.2</li>
+            <li>Playwright 1.63</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Overview Bento -->
+      <section id="overview" class="container section">
+        <h2>Why build on Mejuah</h2>
+        <p class="section-lead">
+          Most open-source Astro starters stop at marketing sites. Most fullstack SaaS starters
+          lock you into Next.js and a monorepo. Mejuah keeps the public shell static and gives your
+          API a strict single-repo Hono contract.
+        </p>
+
+        <div class="bento">
+          <article class="card span-7">
+            <span class="card-kicker">01 / API contract</span>
+            <h3>Typed end-to-end without codegen</h3>
+            <p>
+              Register every route on the <code>apiRoutes</code> chain and consume it from React
+              with <code>hc&lt;AppType&gt;</code>. All write paths use Zod and the shared
+              <code>validationHook</code>, returning one consistent error envelope with
+              <code>requestId</code>.
+            </p>
+          </article>
+          <article class="card card-plain span-5">
+            <span class="card-kicker">02 / Security defaults</span>
+            <h3>Hardened across HTML and API</h3>
+            <p>
+              Strict CORS allowlist returning <code>null</code> for unknown origins, 1 MB body
+              limit, CSP/HSTS/X-Frame-Options mirrored in <code>src/middleware.ts</code>,
+              <code>vercel.json</code>, and <code>public/_headers</code>, plus fail-closed SSR
+              dashboard redirect.
+            </p>
+          </article>
+          <article class="card card-plain span-5">
+            <span class="card-kicker">03 / Optional providers</span>
+            <h3>Zero external accounts needed to start</h3>
+            <p>
+              Run locally with memory storage fallback, Upstash pass-through, safe dev email
+              handling, and hidden OAuth buttons until you supply keys. Enable Stripe, Midtrans, or
+              Xendit with one env var.
+            </p>
+          </article>
+          <article class="card span-7">
+            <span class="card-kicker">04 / AI-agent ready</span>
+            <h3>Rules that never truncate</h3>
+            <p>
+              <code>AGENTS.md</code> stays at 14.1 KB, well under the 24 KB Antigravity cap, with
+              clear invariants, skill routing, codegraph freshness checks, and mandatory
+              <code>GoogleChrome/modern-web-guidance</code> compliance (0 legacy findings).
+            </p>
+          </article>
+        </div>
+
+        <div class="preview-frame">
+          <img
+            src="assets/landing.png"
+            alt="Mejuah Boilerplate redesigned landing page preview"
+            width="1280"
+            height="800"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <!-- Architecture flow -->
+      <section id="architecture" class="container section section-alt">
+        <h2>Request lifecycle</h2>
+        <p class="section-lead">
+          Middleware order is load-bearing. Every API call passes through the same sequence before
+          reaching Drizzle, R2, Resend, or billing providers.
+        </p>
+
+        <ol class="flow" aria-label="Request pipeline">
+          <li class="flow-step">
+            <span>01</span>
+            <strong>Browser &amp; islands</strong>
+            <small>Static HTML shell + narrow <code>client:*</code> hydration</small>
+          </li>
+          <li class="flow-step">
+            <span>02</span>
+            <strong>Logger &amp; headers</strong>
+            <small>Sanitized <code>x-request-id</code>, CSP, HSTS, nosniff</small>
+          </li>
+          <li class="flow-step">
+            <span>03</span>
+            <strong>CORS &amp; origin</strong>
+            <small>Allowlist check, rejects unknown origins</small>
+          </li>
+          <li class="flow-step">
+            <span>04</span>
+            <strong>bodyLimit &amp; rate limit</strong>
+            <small>1 MB cap (413), trusted IP + UUID path norm</small>
+          </li>
+          <li class="flow-step">
+            <span>05</span>
+            <strong>apiRoutes / Auth</strong>
+            <small>Better-Auth session + <code>requireAuth</code> / RBAC</small>
+          </li>
+          <li class="flow-step">
+            <span>06</span>
+            <strong>Adapters</strong>
+            <small>Drizzle PG, R2 <code>head()</code>, Resend, billing</small>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Technical Docs -->
+      <section id="docs" class="container section section-alt">
+        <h2>Technical documentation</h2>
+        <p class="section-lead">
+          Core specifications directly matching the shipped <code>v1.2.0</code> codebase.
+        </p>
+
+        <div class="docs-layout">
+          <nav class="docs-toc" aria-label="Documentation sections">
+            <a href="#doc-start">Quick start</a>
+            <a href="#doc-env">Environment</a>
+            <a href="#doc-auth">Auth &amp; 2FA</a>
+            <a href="#doc-billing">Billing webhooks</a>
+            <a href="#doc-orgs">Orgs &amp; RBAC</a>
+            <a href="#doc-storage">Storage R2</a>
+            <a href="#doc-deploy">Deploy targets</a>
+            <a href="#doc-ai">AI context &amp; SEO</a>
+            <a href="#release">Release gate</a>
+          </nav>
+
+          <div>
+            <article id="doc-start" class="doc-block">
+              <h3>Quick start</h3>
+              <p>Clone the template repository and run locally with Docker Postgres 16:</p>
+              <pre><code>git clone https://github.com/primahagantha/mejuah.git
+cd mejuah
+pnpm install
+cp .env.example .env
+pnpm docker:up
+pnpm db:migrate
+pnpm db:seed
+pnpm dev</code></pre>
+              <p>
+                <code>drizzle/seed.ts</code> refuses to run in production and skips duplicate
+                inserts. <code>scripts/db-reset.ts</code> requires <code>--force</code>.
+              </p>
+            </article>
+
+            <article id="doc-env" class="doc-block">
+              <h3>Environment boundary</h3>
+              <p>
+                All env variables are validated via <code>@t3-oss/env-core</code> in
+                <code>src/server/core/env.ts</code> (34 server variables + 1 public client
+                variable <code>PUBLIC_APP_NAME</code>). Never read raw <code>process.env</code> in
+                application code.
+              </p>
+              <pre><code>UPLOAD_ALLOWED_MIME=image/png,image/jpeg,image/webp,image/gif,application/pdf
+BILLING_PROVIDER=none   # none | stripe | midtrans | xendit
+DEPLOY_TARGET=node      # node | vercel | cloudflare</code></pre>
+            </article>
+
+            <article id="doc-auth" class="doc-block">
+              <h3>Authentication &amp; TOTP 2FA</h3>
+              <p>
+                Configured in <code>src/server/auth/index.ts</code> using Better-Auth
+                <code>1.7.31</code> (patched against CVE-2026-114607):
+              </p>
+              <ul>
+                <li><code>appName: "Mejuah"</code>, <code>cookiePrefix: "mejuah"</code>, 2FA issuer <code>"Mejuah"</code></li>
+                <li><code>useSecureCookies</code> enabled automatically on HTTPS <code>APP_URL</code></li>
+                <li>Password bounds: 8 to 128 characters, email verification required</li>
+                <li><code>user.additionalFields.role</code> declared explicitly (<code>input: false</code>)</li>
+                <li>Verification and reset URLs encode tokens with <code>encodeURIComponent</code></li>
+              </ul>
+            </article>
+
+            <article id="doc-billing" class="doc-block">
+              <h3>Billing module (Stripe, Midtrans, Xendit)</h3>
+              <p>
+                Routes live in <code>src/server/routes/billing.ts</code> and persist into the
+                <code>subscriptions</code> table. Webhook signatures are verified against the raw
+                request body using <code>crypto.timingSafeEqual</code>.
+              </p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Endpoint</th>
+                      <th>Auth</th>
+                      <th>Verification / Behavior</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>GET /api/billing/subscription</code></td>
+                      <td>Session</td>
+                      <td>Returns active provider &amp; latest user subscription</td>
+                    </tr>
+                    <tr>
+                      <td><code>POST /api/billing/checkout</code></td>
+                      <td>Session</td>
+                      <td>Creates checkout URL &amp; inserts <code>incomplete</code> record</td>
+                    </tr>
+                    <tr>
+                      <td><code>POST /api/billing/webhook/:provider</code></td>
+                      <td>Signature</td>
+                      <td>Stripe HMAC-SHA256, Midtrans SHA-512, Xendit callback token</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article id="doc-orgs" class="doc-block">
+              <h3>Organizations &amp; multi-tenant RBAC</h3>
+              <p>
+                Tables <code>organizations</code> and <code>memberships</code> support
+                <code>owner</code>, <code>admin</code>, and <code>member</code> roles via
+                <code>getOrgRole()</code> and <code>hasRequiredRole()</code> in
+                <code>src/server/middleware/rbac.ts</code>. Creating an organization wraps the
+                initial <code>owner</code> membership in a database transaction.
+              </p>
+              <pre><code>GET  /api/orgs
+POST /api/orgs
+GET  /api/orgs/:orgId/members
+POST /api/orgs/:orgId/members   # owner or admin only</code></pre>
+            </article>
+
+            <article id="doc-storage" class="doc-block">
+              <h3>Storage R2 presigned uploads</h3>
+              <p>
+                <code>POST /api/storage/presign</code> returns a 300-second presigned PUT URL
+                bound to <code>ContentType</code> and <code>ContentLength</code>.
+                <code>POST /api/storage/confirm</code> calls <code>head()</code> to verify byte
+                size, MIME type, ownership, and <code>status === "pending"</code> before marking
+                the file uploaded. Partial R2 configuration fails fast at boot.
+              </p>
+            </article>
+
+            <article id="doc-deploy" class="doc-block">
+              <h3>Deploy targets</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Target</th>
+                      <th>Command</th>
+                      <th>Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>node</code> (default)</td>
+                      <td><code>pnpm build:node</code></td>
+                      <td>Multi-stage non-root Dockerfile with <code>prod-deps</code> &amp; <code>HEALTHCHECK</code></td>
+                    </tr>
+                    <tr>
+                      <td><code>vercel</code></td>
+                      <td><code>pnpm build:vercel</code></td>
+                      <td>Headers mirrored in <code>vercel.json</code>; build on Linux/CI</td>
+                    </tr>
+                    <tr>
+                      <td><code>cloudflare</code></td>
+                      <td><code>pnpm build:cloudflare</code></td>
+                      <td>Compiles cleanly on v15; add <code>cloudflare.config.ts</code> with Hyperdrive ID for live runtime</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article id="doc-ai" class="doc-block">
+              <h3>AI context, code indexing &amp; SEO</h3>
+              <ul>
+                <li><strong><code>AGENTS.md</code> (14.1 KB):</strong> complete canonical context under the 24 KB rule cap, never truncated.</li>
+                <li><strong>Codegraph:</strong> refresh with <code>npx @colbymchenry/codegraph init</code> before trusting structural queries.</li>
+                <li><strong>Modern Web Guidance:</strong> mandatory for HTML, CSS, dark mode, and SEO (<code>legacy-scan .</code> reports 0 findings).</li>
+                <li><strong>SEO built in:</strong> <code>@astrojs/sitemap</code> filtering private/auth routes, <code>noindex</code> on auth/dashboard, factual JSON-LD, <code>robots.txt</code>, and Open Graph image.</li>
+              </ul>
+            </article>
+
+            <article id="release" class="doc-block">
+              <h3>Branch protection &amp; release gate</h3>
+              <p>
+                <code>master</code> is protected by GitHub ruleset <code>protect-master</code>
+                (ID <code>29975734</code>), blocking deletion and force pushes and requiring
+                <code>static</code>, <code>unit</code>, and <code>build (node)</code> checks.
+              </p>
+              <pre><code>pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build:node
+pnpm test:e2e
+pnpm audit --prod --audit-level critical
+npx --yes modern-web-guidance@latest legacy-scan .</code></pre>
+              <p>
+                Release sequence: update <code>CHANGELOG.md</code>, run
+                <code>pnpm release:minor</code> (or <code>patch</code> / <code>major</code>),
+                open a PR to <code>master</code>, push tags, create the GitHub Release, and publish
+                <code>create-mejuah</code> with your npm 2FA OTP.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Competitor Compare -->
+      <section id="compare" class="container section section-alt">
+        <h2>How Mejuah compares</h2>
+        <p class="section-lead">
+          An honest side-by-side view against popular commercial and open-source starters.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Starter</th>
+                <th>Stack</th>
+                <th>Auth &amp; 2FA</th>
+                <th>Billing</th>
+                <th>Orgs / RBAC</th>
+                <th>License / Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Mejuah Boilerplate</strong></td>
+                <td>Astro 7.5 + React 19 + Hono RPC</td>
+                <td>Better-Auth + TOTP 2FA</td>
+                <td>Stripe, Midtrans, Xendit</td>
+                <td>Optional module</td>
+                <td>MIT (free)</td>
+              </tr>
+              <tr>
+                <td>AstroWind / Astroship</td>
+                <td>Astro + Tailwind</td>
+                <td>None (marketing only)</td>
+                <td>None</td>
+                <td>None</td>
+                <td>MIT (free)</td>
+              </tr>
+              <tr>
+                <td>Open SaaS</td>
+                <td>Wasp (React + Node + Prisma)</td>
+                <td>Built-in</td>
+                <td>Stripe / Polar / LS</td>
+                <td>Limited</td>
+                <td>MIT (free)</td>
+              </tr>
+              <tr>
+                <td>next-forge</td>
+                <td>Next.js + Turborepo</td>
+                <td>Clerk</td>
+                <td>Stripe</td>
+                <td>Clerk Orgs</td>
+                <td>MIT (free)</td>
+              </tr>
+              <tr>
+                <td>Better-T-Stack</td>
+                <td>Modular CLI</td>
+                <td>Better-Auth / Clerk</td>
+                <td>Polar</td>
+                <td>Custom</td>
+                <td>MIT (free)</td>
+              </tr>
+              <tr>
+                <td>ShipFast / Makerkit</td>
+                <td>Next.js</td>
+                <td>Built-in</td>
+                <td>Stripe / LS</td>
+                <td>Makerkit B2B</td>
+                <td>Commercial ($199 to $599+)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <div>
+          <strong>Mejuah Boilerplate</strong> · Named after <em>mejuah-juah</em>, a traditional Karo
+          greeting from North Sumatra wishing health and resilience.
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/primahagantha/mejuah">GitHub</a>
+          <a href="https://github.com/primahagantha/mejuah/releases">Releases</a>
+          <a href="https://github.com/primahagantha/mejuah/blob/master/LICENSE">MIT License</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
