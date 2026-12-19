@@ -1,36 +1,54 @@
-# AI Agents
+# AI Agents, Skills & Token Hygiene
 
-How the AI context layer fits together: checked-in rules, OpenCode agents/skills/commands, the guide subagent, codegraph, taste-skills, and the Lighthouse tuning note.
+How the AI context layer fits together in **Mejuah Boilerplate**: checked-in rules, OpenCode agents/skills/commands, `.agents/skills/`, `GoogleChrome/modern-web-guidance`, codegraph indexing, and token budgeting.
 
 ## Rule Files Split
 
-- `AGENTS.md` — canonical. Architecture, file boundaries, commands, coding and security rules, the `apiRoutes` invariant, the commit convention, the release flow, agent playbooks, decision records, and the Codegraph note. Edit this one when rules change.
-- `CLAUDE.md` — pointer to `AGENTS.md` plus the non-negotiables (commit convention, `apiRoutes` invariant, `validationHook`, headless E2E, the pre-handoff gate). Keeps Claude Code oriented without duplicating rules.
-- `.cursorrules` — same pointer with the hard rules inline (strict TS, no `any`, Biome, Zod validation, no server secrets on the client, Conventional Commits).
+- **`AGENTS.md`** — canonical single source of truth kept **under 20 KB** (Antigravity Desktop silently truncates rules above 24,000 bytes). Covers stack, repo map, 8 load-bearing invariants, coding/security rules, skill routing, code indexing, commands, and release gate.
+- **`CLAUDE.md`** — thin pointer to `AGENTS.md` plus non-negotiables (Conventional Commits, `apiRoutes`, `validationHook`, mandatory `modern-web-guidance`, headless E2E, pre-handoff gate).
+- **`.cursorrules`** — thin pointer to `AGENTS.md` with hard rules inline.
+
+## Mandatory External Web Standard
+
+Before changing HTML, CSS, DOM, dark mode, SEO, or performance code, consult **`GoogleChrome/modern-web-guidance`**:
+
+```sh
+npx --yes modern-web-guidance@latest search "<topic>"
+npx --yes modern-web-guidance@latest legacy-scan .
+```
+
+Optional install per harness: `npx skills add GoogleChrome/modern-web-guidance` or `agy plugin install https://github.com/GoogleChrome/modern-web-guidance`.
 
 ## `.opencode/` Contents
 
-- `agent/` — six subagents: `architect` (design), `backend` (Hono/Drizzle), `frontend` (Astro islands), `reviewer` (code review), `security` (threat review), `guide` (answers how-to questions from these docs).
-- `skill/` — 21 repo skills keyframing the stack: `hono-rpc`, `hono-security`, `drizzle-schema`, `drizzle-migrations`, `better-auth`, `r2-presign`, `resend-email`, `upstash-rate-limit`, `t3-env`, `zod-schemas`, `tanstack-query`, `zustand`, `astro-islands`, `vitest`, `playwright`, `axe-a11y`, `biome`, `docker`, `owasp-top-10`, `codegraph`, `semantic-commits`.
-- `command/` — `/db-migrate` (safe migrate flow), `/review` (review pass), `/new-island` (scaffold an island + feature slice), `/deploy` (target-aware deploy), `/index-code` (re-index codegraph), `/commit` (Conventional Commit validated by commitlint), `/release` (semver bump + changelog + tag).
+- **`agent/` (6):** `architect`, `backend`, `frontend`, `reviewer`, `security`, `guide`.
+- **`command/` (7):** `/db-migrate`, `/review`, `/new-island`, `/deploy`, `/index-code`, `/commit`, `/release`.
+- **`skill/` (32):**
+  - Core stack, ops, a11y & perf (23): `astro-islands`, `axe-a11y`, `better-auth`, `biome`, `codegraph`, `docker`, `drizzle-migrations`, `drizzle-schema`, `hono-rpc`, `hono-security`, `owasp-top-10`, `playwright`, `r2-presign`, `resend-email`, `semantic-commits`, `t3-env`, `tanstack-query`, `upstash-rate-limit`, `vitest`, `wcag-a11y`, `web-perf-lighthouse`, `zod-schemas`, `zustand`.
+  - SEO workflows (9, adapted from `every-app/open-seo`): `competitive-landscape`, `competitor-analysis`, `keyword-clustering`, `keyword-research`, `link-prospecting`, `local-seo`, `seo-audit`, `seo-coach`, `seo-project-setup`.
 
-## Guide Subagent
+## `.agents/skills/` (25)
 
-The `guide` subagent (`.opencode/agent/guide.md`) is the conversational front door to this `docs/` folder. Point how-to questions at it before adding new docs — most answers already exist here.
+Mirrored to `agent/skills/` and `.claude/skills/`:
 
-## Codegraph
+- Design & frontend systems (13): `brandkit`, `design-taste-frontend`, `design-taste-frontend-v1`, `full-output-enforcement`, `gpt-taste`, `high-end-visual-design`, `image-to-code`, `imagegen-frontend-mobile`, `imagegen-frontend-web`, `industrial-brutalist-ui`, `minimalist-ui`, `redesign-existing-projects`, `stitch-design-taste`.
+- Shared auth, a11y, perf & SEO (12): `better-auth`, `wcag-a11y`, `web-perf-lighthouse`, plus the 9 SEO skills listed above.
 
-Structural search over the repo; `AGENTS.md` mandates explore-first (`codegraph_explore` before grep/read).
+> **Maintenance note:** edit stack skills inside `.opencode/skill/` and keep shared skills synced only when intentionally updating mirrors. Do not re-add full symbol dumps to `AGENTS.md`.
 
-- Project-local install: `npx @colbymchenry/codegraph init` (no global install; the `install` script is NOT run — it would install globally).
-- MCP wiring is manual: add the server config to the agent host after `init`.
-- Keep the index fresh with `/index-code` (`codegraph init`); verify it covers `src/`, `tests/`, `drizzle/`, `scripts/`. Re-index after large refactors.
-- `.codegraph/` is gitignored — never commit the index.
+## Codegraph (Structural Indexing)
 
-## Taste-Skill Outcome
+- Local install: `npx @colbymchenry/codegraph init` (never commit `.codegraph/`, it is gitignored).
+- Freshness check: compare `.codegraph/codegraph.db` mtime against `src/` before trusting results. Run `/index-code` (`codegraph init`) after major refactors.
+- When fresh, prefer `codegraph_explore` before blind grep/full-file reads to save tokens.
 
-`.agents/skills/` holds 13 taste-skills (frontend design system variants such as `design-taste-frontend`, `minimalist-ui`, `gpt-taste`, `brandkit`, and siblings), pinned by `skills-lock.json` with source hashes. They are design references for islands and pages, not runtime code.
+## Token-Saving Guidelines
 
-## Lighthouse CI Tuning Note
+1. Keep `AGENTS.md` under 20 KB so zero rules are silently truncated.
+2. Search with `files_with_matches` / `count` first, then read targeted line ranges (<= 200 lines).
+3. Delegate noisy audits, large log analysis, and bulk screenshot QA to subagents that return concise text summaries with `file:line` citations.
+4. Batch independent shell commands and multi-file edits into single calls when your harness supports it.
 
-The `lighthouse` CI job builds the `node` target, serves `dist/server/entry.mjs`, waits on `http://localhost:4321`, and runs `@lhci/cli autorun` with `.lighthouserc.json` (`assert.preset: "lighthouse:no-pwa"`, one run over `/` and `/dashboard`). That preset can fail the pipeline on scores unrelated to your change. To relax: replace the preset with explicit `assertions` (e.g. `categories:performance: ["warn", { "minScore": 0.8 }]`) or raise `numberOfRuns` and average — then re-tighten once the baseline is green.
+## Lighthouse CI Note
+
+`.lighthouserc.json` runs against `/`, `/login`, and `/signup` (`numberOfRuns: 1`, category assertions set to `warn`). Raise `numberOfRuns` to 3 and tighten thresholds once baselines stabilize on your production host.
