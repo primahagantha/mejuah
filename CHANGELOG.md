@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-19
+
+Full SEO & `GoogleChrome/modern-web-guidance` alignment, Nano Banana logo, publish-ready `create-mejuah` CLI package, comprehensive `AGENTS.md` (14.1 KB, zero truncation), `docs/release-playbook.md`, `protect-master` branch ruleset, and GitHub Actions CI fixes (`8/9` green).
+
+### Added
+
+- **CLI package** — `packages/create-mejuah` (`create-mejuah@1.2.0`, ready for `npm create mejuah@latest`).
+- **Brand logo** — Nano Banana geometric monogram saved at `public/logo.jpg` and `docs/images/logo.jpg`.
+- **SEO & modern web standards** — `@astrojs/sitemap`, JSON-LD `SoftwareApplication`, `og:image` (`public/og-image.png`), `noindex` on auth/private routes, `robots.txt`, and `<meta name="color-scheme">` synced with `.dark` (`modern-web-guidance legacy-scan .` = 0 findings).
+- **Release playbook & agent context** — `docs/release-playbook.md`, expanded `AGENTS.md` (14.1 KB), synced `docs/ai-agents.md`, and mandatory `modern-web-guidance` rules in `AGENTS.md`/`CLAUDE.md`/`.cursorrules`.
+- **Branch protection** — GitHub ruleset `protect-master` (ID `29975734`) blocking deletion/force-push and requiring `static`, `unit`, and `build (node)`.
+
+### Fixed
+
+- **CI workflow** — upgraded `pnpm/action-setup` from v9 to v10 (fixing `packages field missing or empty`), bumped `aquasecurity/trivy-action` to `v0.36.0`, added `GITHUB_TOKEN` + `fetch-depth: 0` for gitleaks, and scoped `audit` gate to `--prod --audit-level critical`.
+- **Docker `prod-deps`** — pinned `pnpm@10` via Corepack and added `--ignore-scripts` to prevent dev-only `husky` errors in production image builds.
+
 ## [1.1.0] - 2026-12-19
 
 Rebrand to **Mejuah Boilerplate**, upgrade core dependencies (Astro 7.5.2, Better-Auth 1.7.31, TypeScript 7.1.2, Biome 2.6.11), resolve all critical CVEs, harden security/UX defaults, redesign the UI, and add optional billing, organizations/RBAC, and the `create-mejuah-app` CLI scaffold.
@@ -64,6 +81,7 @@ Initial release of the boilerplate.
 - Rate limiting runs before authentication, so keys are effectively IP-based; `RATE_LIMIT_AUTH` and `RATE_LIMIT_SENSITIVE` are reserved.
 - `pnpm build:vercel` fails on Windows at a symlink step; build that target on Linux or in CI.
 
-[Unreleased]: https://github.com/primahagantha/mejuah-boilerplate/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/primahagantha/mejuah-boilerplate/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/primahagantha/mejuah-boilerplate/releases/tag/v1.0.0
+[Unreleased]: https://github.com/primahagantha/mejuah/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/primahagantha/mejuah/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/primahagantha/mejuah/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/primahagantha/mejuah/releases/tag/v1.0.0
