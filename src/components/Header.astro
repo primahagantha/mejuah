@@ -74,5 +74,7 @@ const nav = [
   document.getElementById("theme-toggle")?.addEventListener("click", () => {
     const isDark = document.documentElement.classList.toggle("dark");
     localStorage.setItem("mejuah-theme", isDark ? "dark" : "light");
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) meta.setAttribute("content", isDark ? "dark" : "light");
   });
 </script>

@@ -1,3 +1,3 @@
 Canonical project rules: see AGENTS.md.
-Hard rules: TypeScript strict, no `any`, explicit return types, Biome formatting, validate inputs with Zod, never expose server secrets to the client.
+Hard rules: TypeScript strict, no `any`, explicit return types, Biome formatting, validate inputs with Zod, never expose server secrets to the client. For all web/UI/CSS/SEO work, consult GoogleChrome/modern-web-guidance first (`npx modern-web-guidance@latest search` / `legacy-scan .`).
 Commits: Conventional Commits (`type(scope): subject`), enforced by commitlint; never bypass hooks.

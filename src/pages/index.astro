@@ -14,9 +14,25 @@ const stack = [
   "Resend",
   "Upstash",
 ];
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Mejuah Boilerplate",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Cross-platform",
+  license: "https://opensource.org/licenses/MIT",
+  url: new URL("/", Astro.site ?? Astro.url).toString(),
+  description:
+    "Open-source Astro 7 and Hono RPC starter with Drizzle, Postgres, Better-Auth 2FA, R2 uploads, Resend email, and optional billing.",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+};
 ---
 
-<BaseLayout title="Mejuah Boilerplate | Astro 7 and Hono RPC starter">
+<BaseLayout title="Mejuah Boilerplate | Astro 7 and Hono RPC starter" jsonLd={structuredData}>
   <section class="grid gap-10 pb-16 pt-6 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-24 lg:pt-12">
     <div class="lg:col-span-7">
       <p

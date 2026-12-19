@@ -40,6 +40,7 @@ docs/                  # 13 detailed guides (architecture, security, presets, te
 4. Scope every user query by `eq(table.userId, user.id)` and `isNull(items.deletedAt)`.
 5. Always read env vars via `env` from `src/server/core/env.ts` (never raw `process.env` in app code). Exact `UPLOAD_ALLOWED_MIME` default: `image/png,image/jpeg,image/webp,image/gif,application/pdf`.
 6. Static prerendered pages bypass `src/middleware.ts` on `@astrojs/node`; mirror headers in `vercel.json` / `public/_headers` / reverse proxy.
+7. **Modern Web Guidance (mandatory for UI/web/SEO work):** consult `GoogleChrome/modern-web-guidance` first (`npx modern-web-guidance@latest search "<topic>"` or `legacy-scan .`) before changing HTML, CSS, DOM, dark mode, SEO, or performance code. Keep `<meta name="color-scheme">` synced with `.dark`, `@astrojs/sitemap` active, `noindex` on auth/private routes, and JSON-LD factual.
 
 ## Commands (Verification Gate)
 
