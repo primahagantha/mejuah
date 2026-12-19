@@ -5,6 +5,19 @@ import { env } from "../core/env";
 import { jsonError } from "./error";
 
 const UUID_SEGMENT = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi;
+const SENSITIVE_PATHS = [
+  "/api/auth/sign-in",
+  "/api/auth/sign-up",
+  "/api/auth/forget-password",
+  "/api/auth/request-password-reset",
+  "/api/auth/two-factor",
+  "/api/billing/checkout",
+  "/api/storage/presign",
+];
+
+function isSensitivePath(path: string): boolean {
+  return SENSITIVE_PATHS.some((prefix) => path.startsWith(prefix));
+}
 
 function normalizePath(path: string): string {
   return path.replace(UUID_SEGMENT, ":id");
@@ -33,10 +46,11 @@ export function deriveKey(c: Context, userId?: string): string {
   return `ip:${getClientIp(c)}:${path}`;
 }
 
-let limiter: Ratelimit | null = null;
+let anonLimiter: Ratelimit | null = null;
+let sensitiveLimiter: Ratelimit | null = null;
 let warnedUnconfigured = false;
 
-function getLimiter(): Ratelimit | null {
+function getLimiter(sensitive: boolean): Ratelimit | null {
   if (!env.UPSTASH_REDIS_REST_URL || !env.UPSTASH_REDIS_REST_TOKEN) {
     if (!warnedUnconfigured && process.env.NODE_ENV === "production") {
       warnedUnconfigured = true;
@@ -44,13 +58,23 @@ function getLimiter(): Ratelimit | null {
     }
     return null;
   }
-  limiter ??= new Ratelimit({
-    redis: new Redis({ url: env.UPSTASH_REDIS_REST_URL, token: env.UPSTASH_REDIS_REST_TOKEN }),
+  const redis = new Redis({ url: env.UPSTASH_REDIS_REST_URL, token: env.UPSTASH_REDIS_REST_TOKEN });
+  if (sensitive) {
+    sensitiveLimiter ??= new Ratelimit({
+      redis,
+      limiter: Ratelimit.slidingWindow(env.RATE_LIMIT_SENSITIVE, "1 m"),
+      ephemeralCache: new Map(),
+      timeout: 2000,
+    });
+    return sensitiveLimiter;
+  }
+  anonLimiter ??= new Ratelimit({
+    redis,
     limiter: Ratelimit.slidingWindow(env.RATE_LIMIT_ANON, "1 m"),
     ephemeralCache: new Map(),
     timeout: 2000,
   });
-  return limiter;
+  return anonLimiter;
 }
 
 export async function rateLimitMiddleware(c: Context, next: Next): Promise<Response | undefined> {
@@ -58,9 +82,10 @@ export async function rateLimitMiddleware(c: Context, next: Next): Promise<Respo
     await next();
     return;
   }
+  const sensitive = isSensitivePath(c.req.path);
   const bucket = c.get("user") as { id?: string } | undefined;
   const key = deriveKey(c, bucket?.id);
-  const active = getLimiter();
+  const active = getLimiter(sensitive);
   if (!active) {
     await next();
     return;

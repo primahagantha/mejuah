@@ -7,7 +7,7 @@ export const authHooks = {
     create: {
       after: async (user: { email: string; name: string }): Promise<void> => {
         void sendWelcomeEmail(user.email, user.name).catch((err: unknown) => {
-          logger.error({ err, email: user.email }, "Failed to send welcome email asynchronously");
+          logger.error({ err }, "Failed to send welcome email asynchronously");
         });
       },
     },

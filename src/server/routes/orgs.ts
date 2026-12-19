@@ -47,17 +47,27 @@ export const orgsRoutes = new Hono()
   .post("/", zValidator("json", createOrgSchema, validationHook), async (c) => {
     const user = getUser(c);
     const input = c.req.valid("json");
-    const created = await db().transaction(async (tx) => {
-      const [org] = await tx.insert(organizations).values(input).returning();
-      if (!org) throw new Error("Failed to create organization");
-      await tx.insert(memberships).values({
-        organizationId: org.id,
-        userId: user.id,
-        role: "owner",
+    try {
+      const created = await db().transaction(async (tx) => {
+        const [org] = await tx.insert(organizations).values(input).returning();
+        if (!org) throw new Error("Failed to create organization");
+        await tx.insert(memberships).values({
+          organizationId: org.id,
+          userId: user.id,
+          role: "owner",
+        });
+        return org;
       });
-      return org;
-    });
-    return c.json({ organization: created }, 201);
+      return c.json({ organization: created }, 201);
+    } catch (error) {
+      const pgCode =
+        (error as { code?: string; cause?: { code?: string } }).code ??
+        (error as { cause?: { code?: string } }).cause?.code;
+      if (pgCode === "23505") {
+        return jsonError(c, "CONFLICT", "Organization slug is already taken", 409);
+      }
+      throw error;
+    }
   })
   .get("/:orgId/members", zValidator("param", orgIdParam, validationHook), async (c) => {
     const user = getUser(c);
