@@ -57,7 +57,7 @@
     "@react-email/components": "^1.0.12",
     "@t3-oss/env-core": "^0.13.11",
     "@tailwindcss/vite": "^4.3.5",
-    "@tanstack/react-query": "^5.102.8",
+    "@tanstack/react-query": "^5.108.7",
     "@upstash/ratelimit": "^2.0.8",
     "@upstash/redis": "^1.38.4",
     "astro": "^7.5.2",
