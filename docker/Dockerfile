@@ -13,7 +13,7 @@ RUN corepack enable && corepack prepare pnpm@10 --activate && pnpm run build:nod
 FROM node:22-alpine AS prod-deps
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
-RUN corepack enable && corepack prepare pnpm@10 --activate && pnpm install --frozen-lockfile --prod
+RUN corepack enable && corepack prepare pnpm@10 --activate && pnpm install --frozen-lockfile --prod --ignore-scripts
 
 FROM node:22-alpine AS runtime
 WORKDIR /app
