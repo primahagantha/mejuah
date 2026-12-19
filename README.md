@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/images/logo.jpg" alt="Mejuah Boilerplate logo" width="88" height="88" />
+
 # Mejuah Boilerplate
 
 An Astro 7 and Hono RPC starter for teams that want static public pages and a typed backend on Postgres.
@@ -30,7 +32,17 @@ You can run the starter without R2, Resend, Upstash, or billing accounts. Storag
 
 ## Quick start
 
-Prerequisites: Node 20 or newer, pnpm, and Docker for local Postgres.
+Scaffold a new project via npm/pnpm/npx (once `create-mejuah` is published to npm):
+
+```sh
+npm create mejuah@latest
+# or
+pnpm create mejuah
+# or
+npx create-mejuah my-app --target node --billing stripe --orgs true
+```
+
+Or clone and run locally (requires Node 20 or newer, pnpm, and Docker for local Postgres):
 
 ```sh
 pnpm install
@@ -43,7 +55,7 @@ pnpm dev
 
 Open `http://localhost:4321`. Sign up, open `/dashboard`, create an item, upload a file, and enable two-factor authentication.
 
-To scaffold a customized copy interactively (choose deploy target, billing provider, and whether to keep organizations/RBAC):
+To run the local scaffold CLI inside this repo:
 
 ```sh
 pnpm create-app
