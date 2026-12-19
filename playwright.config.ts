@@ -20,7 +20,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     env: {
-      DATABASE_URL: "postgres://postgres:postgres@localhost:5432/boilerplate",
+      DATABASE_URL: "postgres://postgres:postgres@localhost:5432/mejuah",
       BETTER_AUTH_SECRET: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
       APP_URL: "http://localhost:4321",
       CORS_ORIGINS: "http://localhost:4321",

@@ -15,3 +15,7 @@ test-results/
 !.env.example
 !.env.test
 .DS_Store
+.playwright-mcp/
+
+.cloudflare/
+
