@@ -22,7 +22,7 @@ importers:
     dependencies:
       '@astrojs/node':
         specifier: ^11.2.1
-        version: 11.2.1(astro@7.5.2(@types/node@22.20.2)(@upstash/redis@1.38.4)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+        version: 11.2.1(astro@7.5.2(@types/node@22.20.2)(@upstash/redis@1.41.1)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(supports-color@10.2.2)
       '@astrojs/react':
         specifier: ^7.1.10
         version: 7.1.10(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vite@8.4.4(@types/node@22.20.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
@@ -46,16 +46,16 @@ importers:
         version: 5.102.8(react@19.3.1)
       '@upstash/ratelimit':
         specifier: ^2.0.8
-        version: 2.0.8(@upstash/redis@1.38.4)
+        version: 2.0.8(@upstash/redis@1.41.1)
       '@upstash/redis':
-        specifier: ^1.38.4
-        version: 1.38.4
+        specifier: ^1.41.1
+        version: 1.41.1
       astro:
         specifier: ^7.5.2
-        version: 7.5.2(@types/node@22.20.2)(@upstash/redis@1.38.4)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+        version: 7.5.2(@types/node@22.20.2)(@upstash/redis@1.41.1)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
       better-auth:
         specifier: 1.7.31
-        version: 1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(postgres@3.4.9))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2)
+        version: 1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.41.1)(kysely@0.29.5)(postgres@3.4.9))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2)
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -64,7 +64,7 @@ importers:
         version: 2.1.1
       drizzle-orm:
         specifier: ^0.45.4
-        version: 0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(postgres@3.4.9)
+        version: 0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.41.1)(kysely@0.29.5)(postgres@3.4.9)
       hono:
         specifier: ^4.13.11
         version: 4.13.27
@@ -98,13 +98,13 @@ importers:
     devDependencies:
       '@astrojs/cloudflare':
         specifier: ^15.0.0
-        version: 15.0.0(@types/node@22.20.2)(astro@7.5.2(@types/node@22.20.2)(@upstash/redis@1.38.4)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(workerd@1.20261216.1)(yaml@2.9.1)
+        version: 15.0.0(@types/node@22.20.2)(astro@7.5.2(@types/node@22.20.2)(@upstash/redis@1.41.1)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(workerd@1.20261216.1)(yaml@2.9.1)
       '@astrojs/sitemap':
         specifier: ^3.7.8
         version: 3.7.8
       '@astrojs/vercel':
         specifier: ^12.0.2
-        version: 12.0.2(@aws-sdk/credential-provider-web-identity@3.973.2)(astro@7.5.2(@types/node@22.20.2)(@upstash/redis@1.38.4)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(react@19.3.1)(ws@8.23.1)
+        version: 12.0.2(@aws-sdk/credential-provider-web-identity@3.973.2)(astro@7.5.2(@types/node@22.20.2)(@upstash/redis@1.41.1)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(react@19.3.1)(supports-color@10.2.2)(ws@8.23.1)
       '@axe-core/playwright':
         specifier: ^4.14.1
         version: 4.14.1(playwright-core@1.63.0)
@@ -2087,8 +2087,8 @@ packages:
     peerDependencies:
       '@upstash/redis': ^1.34.3
 
-  '@upstash/redis@1.38.4':
-    resolution: {integrity: sha512-ZX69mKReun/yieyHYLoBg0eSiF6hjCQjd8zUKkJ5eCHehDV6P8S8oZOHxGSfkH1spfOhGZk0EGerBrfUsXow8g==}
+  '@upstash/redis@1.41.1':
+    resolution: {integrity: sha512-HT5ixMRbylOM058GETYbh1DKV0Q5qL5bRf7YpOzpp3VR2YZNoYqsWznPvFWNFQEBTPcGANWoCDvA1+M2f6ub4w==}
 
   '@vercel/analytics@2.0.1':
     resolution: {integrity: sha512-MTQG6V9qQrt1tsDeF+2Uoo5aPjqbVPys1xvnIftXSJYG2SrwXRHnqEvVoYID7BTruDz4lCd2Z7rM1BdkUehk2g==}
@@ -4121,12 +4121,12 @@ snapshots:
       is-potential-custom-element-name: 1.0.1
       lru-cache: 11.5.2
 
-  '@astrojs/cloudflare@15.0.0(@types/node@22.20.2)(astro@7.5.2(@types/node@22.20.2)(@upstash/redis@1.38.4)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(workerd@1.20261216.1)(yaml@2.9.1)':
+  '@astrojs/cloudflare@15.0.0(@types/node@22.20.2)(astro@7.5.2(@types/node@22.20.2)(@upstash/redis@1.41.1)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(workerd@1.20261216.1)(yaml@2.9.1)':
     dependencies:
       '@astrojs/internal-helpers': 0.14.0
       '@astrojs/underscore-redirects': 1.0.5
       '@cloudflare/vite-plugin': 2.2.0(@types/node@22.20.2)(vite@8.4.4(@types/node@22.20.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(workerd@1.20261216.1)
-      astro: 7.5.2(@types/node@22.20.2)(@upstash/redis@1.38.4)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+      astro: 7.5.2(@types/node@22.20.2)(@upstash/redis@1.41.1)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
       piccolore: 0.1.3
       prismjs: 1.30.0
       vite: 8.4.4(@types/node@22.20.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
@@ -4220,11 +4220,11 @@ snapshots:
       github-slugger: 2.0.0
       satteri: 0.11.7
 
-  '@astrojs/node@11.2.1(astro@7.5.2(@types/node@22.20.2)(@upstash/redis@1.38.4)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))':
+  '@astrojs/node@11.2.1(astro@7.5.2(@types/node@22.20.2)(@upstash/redis@1.41.1)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(supports-color@10.2.2)':
     dependencies:
       '@astrojs/internal-helpers': 0.14.0
-      astro: 7.5.2(@types/node@22.20.2)(@upstash/redis@1.38.4)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
-      send: 1.2.1
+      astro: 7.5.2(@types/node@22.20.2)(@upstash/redis@1.41.1)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+      send: 1.2.1(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
@@ -4282,14 +4282,14 @@ snapshots:
 
   '@astrojs/underscore-redirects@1.0.5': {}
 
-  '@astrojs/vercel@12.0.2(@aws-sdk/credential-provider-web-identity@3.973.2)(astro@7.5.2(@types/node@22.20.2)(@upstash/redis@1.38.4)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(react@19.3.1)(ws@8.23.1)':
+  '@astrojs/vercel@12.0.2(@aws-sdk/credential-provider-web-identity@3.973.2)(astro@7.5.2(@types/node@22.20.2)(@upstash/redis@1.41.1)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(react@19.3.1)(supports-color@10.2.2)(ws@8.23.1)':
     dependencies:
       '@astrojs/internal-helpers': 0.14.0
       '@vercel/analytics': 2.0.1(react@19.3.1)
       '@vercel/functions': 4.0.5(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1)
-      '@vercel/nft': 1.11.23
+      '@vercel/nft': 1.11.23(supports-color@10.2.2)
       '@vercel/routing-utils': 6.6.4
-      astro: 7.5.2(@types/node@22.20.2)(@upstash/redis@1.38.4)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
+      astro: 7.5.2(@types/node@22.20.2)(@upstash/redis@1.41.1)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
       rolldown: 1.5.1
       tinyglobby: 0.2.17
     transitivePeerDependencies:
@@ -4536,12 +4536,12 @@ snapshots:
       nanostores: 1.5.3
       zod: 4.6.7
 
-  '@better-auth/drizzle-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.5)(nanostores@1.5.3))(@better-auth/utils@0.5.3)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(postgres@3.4.9))':
+  '@better-auth/drizzle-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.5)(nanostores@1.5.3))(@better-auth/utils@0.5.3)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.41.1)(kysely@0.29.5)(postgres@3.4.9))':
     dependencies:
       '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.5)(nanostores@1.5.3)
       '@better-auth/utils': 0.5.3
     optionalDependencies:
-      drizzle-orm: 0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(postgres@3.4.9)
+      drizzle-orm: 0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.41.1)(kysely@0.29.5)(postgres@3.4.9)
 
   '@better-auth/kysely-adapter@1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.5)(nanostores@1.5.3))(@better-auth/utils@0.5.3)(kysely@0.29.5)':
     dependencies:
@@ -5153,11 +5153,11 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  '@mapbox/node-pre-gyp@2.0.3':
+  '@mapbox/node-pre-gyp@2.0.3(supports-color@10.2.2)':
     dependencies:
       consola: 3.4.2
       detect-libc: 2.1.2
-      https-proxy-agent: 7.0.6
+      https-proxy-agent: 7.0.6(supports-color@10.2.2)
       node-fetch: 2.7.0
       nopt: 8.1.0
       semver: 7.8.6
@@ -5772,14 +5772,14 @@ snapshots:
 
   '@upstash/core-analytics@0.0.10':
     dependencies:
-      '@upstash/redis': 1.38.4
+      '@upstash/redis': 1.41.1
 
-  '@upstash/ratelimit@2.0.8(@upstash/redis@1.38.4)':
+  '@upstash/ratelimit@2.0.8(@upstash/redis@1.41.1)':
     dependencies:
       '@upstash/core-analytics': 0.0.10
-      '@upstash/redis': 1.38.4
+      '@upstash/redis': 1.41.1
 
-  '@upstash/redis@1.38.4':
+  '@upstash/redis@1.41.1':
     dependencies:
       uncrypto: 0.1.3
 
@@ -5822,9 +5822,9 @@ snapshots:
       '@aws-sdk/credential-provider-web-identity': 3.973.2
       ws: 8.23.1
 
-  '@vercel/nft@1.11.23':
+  '@vercel/nft@1.11.23(supports-color@10.2.2)':
     dependencies:
-      '@mapbox/node-pre-gyp': 2.0.3
+      '@mapbox/node-pre-gyp': 2.0.3(supports-color@10.2.2)
       '@rollup/pluginutils': 5.4.0
       acorn: 8.18.0
       acorn-import-attributes: 1.9.5(acorn@8.18.0)
@@ -5959,7 +5959,7 @@ snapshots:
       estree-walker: 3.0.3
       js-tokens: 10.0.3
 
-  astro@7.5.2(@types/node@22.20.2)(@upstash/redis@1.38.4)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1):
+  astro@7.5.2(@types/node@22.20.2)(@upstash/redis@1.41.1)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
       '@astrojs/internal-helpers': 0.14.0
@@ -6007,7 +6007,7 @@ snapshots:
       tinyps: 0.5.2
       ultrahtml: 1.7.0
       unifont: 1.1.0
-      unstorage: 1.17.6(@upstash/redis@1.38.4)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))
+      unstorage: 1.17.6(@upstash/redis@1.41.1)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1))
       verkit: 0.5.0
       vite: 8.4.4(@types/node@22.20.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)
       vitefu: 1.1.4(vite@8.4.4(@types/node@22.20.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
@@ -6061,10 +6061,10 @@ snapshots:
 
   balanced-match@4.0.4: {}
 
-  better-auth@1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(postgres@3.4.9))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2):
+  better-auth@1.7.31(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.41.1)(kysely@0.29.5)(postgres@3.4.9))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2):
     dependencies:
       '@better-auth/core': 1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.5)(nanostores@1.5.3)
-      '@better-auth/drizzle-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.5)(nanostores@1.5.3))(@better-auth/utils@0.5.3)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(postgres@3.4.9))
+      '@better-auth/drizzle-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.5)(nanostores@1.5.3))(@better-auth/utils@0.5.3)(drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.41.1)(kysely@0.29.5)(postgres@3.4.9))
       '@better-auth/kysely-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.5)(nanostores@1.5.3))(@better-auth/utils@0.5.3)(kysely@0.29.5)
       '@better-auth/memory-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.5)(nanostores@1.5.3))(@better-auth/utils@0.5.3)
       '@better-auth/mongo-adapter': 1.7.31(@better-auth/core@1.7.31(@better-auth/utils@0.5.3)(@better-fetch/fetch@1.3.3)(better-call@1.4.6(zod@4.6.7))(jose@6.2.12)(kysely@0.29.5)(nanostores@1.5.3))(@better-auth/utils@0.5.3)
@@ -6082,7 +6082,7 @@ snapshots:
       zod: 4.6.7
     optionalDependencies:
       drizzle-kit: 0.31.11
-      drizzle-orm: 0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(postgres@3.4.9)
+      drizzle-orm: 0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.41.1)(kysely@0.29.5)(postgres@3.4.9)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
       vitest: 5.1.2(@types/node@22.20.2)(@vitest/coverage-v8@5.1.2)(jsdom@30.0.1(@noble/hashes@2.4.0))(vite@8.4.4(@types/node@22.20.2)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
@@ -6236,9 +6236,11 @@ snapshots:
     transitivePeerDependencies:
       - '@noble/hashes'
 
-  debug@4.4.3:
+  debug@4.4.3(supports-color@10.2.2):
     dependencies:
       ms: 2.1.3
+    optionalDependencies:
+      supports-color: 10.2.2
 
   decimal.js@10.6.0: {}
 
@@ -6306,10 +6308,10 @@ snapshots:
       esbuild: 0.28.2
       tsx: 4.23.16
 
-  drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.38.4)(kysely@0.29.5)(postgres@3.4.9):
+  drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261216.1)(@upstash/redis@1.41.1)(kysely@0.29.5)(postgres@3.4.9):
     optionalDependencies:
       '@cloudflare/workers-types': 5.20261216.1
-      '@upstash/redis': 1.38.4
+      '@upstash/redis': 1.41.1
       kysely: 0.29.5
       postgres: 3.4.9
 
@@ -6544,10 +6546,10 @@ snapshots:
       statuses: 2.0.2
       toidentifier: 1.0.1
 
-  https-proxy-agent@7.0.6:
+  https-proxy-agent@7.0.6(supports-color@10.2.2):
     dependencies:
       agent-base: 7.1.4
-      debug: 4.4.3
+      debug: 4.4.3(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
@@ -7105,9 +7107,9 @@ snapshots:
 
   semver@7.8.6: {}
 
-  send@1.2.1:
+  send@1.2.1(supports-color@10.2.2):
     dependencies:
-      debug: 4.4.3
+      debug: 4.4.3(supports-color@10.2.2)
       encodeurl: 2.0.0
       escape-html: 1.0.3
       etag: 1.8.1
@@ -7393,7 +7395,7 @@ snapshots:
       unist-util-is: 6.0.1
       unist-util-visit-parents: 6.0.2
 
-  unstorage@1.17.6(@upstash/redis@1.38.4)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1)):
+  unstorage@1.17.6(@upstash/redis@1.41.1)(@vercel/functions@3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1)):
     dependencies:
       anymatch: 3.1.3
       chokidar: 5.0.0
@@ -7404,7 +7406,7 @@ snapshots:
       ofetch: 1.5.1
       ufo: 1.6.4
     optionalDependencies:
-      '@upstash/redis': 1.38.4
+      '@upstash/redis': 1.41.1
       '@vercel/functions': 3.9.7(@aws-sdk/credential-provider-web-identity@3.973.2)(ws@8.23.1)
 
   uri-js@4.4.1:
