@@ -1,4 +1,5 @@
 ---
+
 name: playwright
 description: Headless E2E with Playwright. Use for tests/e2e flows and cross-target smoke tests.
 ---

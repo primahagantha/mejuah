@@ -1,4 +1,5 @@
 ---
+
 description: Build Astro pages, React islands, and feature slices with TanStack Query and Zustand. Use for any UI, island, or client-state change.
 mode: subagent
 ---

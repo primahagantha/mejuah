@@ -1,4 +1,5 @@
 ---
+
 name: tanstack-query
 description: Server state via TanStack Query 5 and typed RPC. Use for any data fetching or mutation.
 ---

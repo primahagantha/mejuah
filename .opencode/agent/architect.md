@@ -1,4 +1,5 @@
 ---
+
 description: Decide architecture, bounded contexts, and deploy targets for this Astro+Hono boilerplate. Use for structural cuts, platform splits, and apiRoutes design.
 mode: subagent
 ---

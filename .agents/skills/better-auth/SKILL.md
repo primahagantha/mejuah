@@ -1,4 +1,5 @@
 ---
+
 name: better-auth
 description: Better-Auth session auth on Hono. Use for login, signup, sessions, and protected routes.
 ---

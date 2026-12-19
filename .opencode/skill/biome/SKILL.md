@@ -1,4 +1,5 @@
 ---
+
 name: biome
 description: Biome lint and format, the repo's only toolchain. Use before every commit.
 ---

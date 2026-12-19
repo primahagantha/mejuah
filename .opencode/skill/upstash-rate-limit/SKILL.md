@@ -1,4 +1,5 @@
 ---
+
 name: upstash-rate-limit
 description: Upstash sliding-window rate limiting tiers. Use when adding limits or handling 429s.
 ---

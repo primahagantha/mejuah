@@ -1,4 +1,5 @@
 ---
+
 name: semantic-commits
 description: Conventional Commits and semver releases for this boilerplate. Use when committing, versioning, or tagging.
 ---

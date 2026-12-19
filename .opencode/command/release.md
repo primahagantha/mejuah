@@ -1,6 +1,6 @@
 ---
-description: "Cut a semver release for this boilerplate: verify the gate, update CHANGELOG.md, then bump and tag."
----
+
+## description: "Cut a semver release for this boilerplate: verify the gate, update CHANGELOG.md, then bump and tag."
 
 # /release
 

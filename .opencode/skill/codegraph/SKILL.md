@@ -1,4 +1,5 @@
 ---
+
 name: codegraph
 description: Structural code search over this repo. Use before grep/read for where and how questions.
 ---

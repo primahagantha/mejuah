@@ -1,4 +1,5 @@
 ---
+
 description: Audit auth, CORS, origin, rate limits, uploads, and secrets on this boilerplate. Use for security reviews and OWASP checks.
 mode: subagent
 ---

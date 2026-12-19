@@ -1,6 +1,6 @@
 ---
-description: Scaffold a new React island under src/islands/ wired to a feature slice.
----
+
+## description: Scaffold a new React island under src/islands/ wired to a feature slice.
 
 # /new-island
 

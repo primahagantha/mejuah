@@ -1,4 +1,5 @@
 ---
+
 name: resend-email
 description: Transactional email via Resend plus React Email templates. Use for auth and notification mail.
 ---

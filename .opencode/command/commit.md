@@ -1,6 +1,6 @@
 ---
-description: "Create a Conventional Commit for staged work in this boilerplate, validated by commitlint before committing."
----
+
+## description: "Create a Conventional Commit for staged work in this boilerplate, validated by commitlint before committing."
 
 # /commit
 

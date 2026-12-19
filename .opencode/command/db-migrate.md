@@ -1,6 +1,6 @@
 ---
-description: Generate, apply, and seed Drizzle Postgres migrations for this boilerplate.
----
+
+## description: Generate, apply, and seed Drizzle Postgres migrations for this boilerplate.
 
 # /db-migrate
 

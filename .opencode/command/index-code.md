@@ -1,6 +1,6 @@
 ---
-description: Rebuild the codegraph index so structural search reflects the current tree.
----
+
+## description: Rebuild the codegraph index so structural search reflects the current tree.
 
 # /index-code
 

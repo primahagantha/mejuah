@@ -8,7 +8,7 @@ Workers target (`DEPLOY_TARGET=cloudflare`, `@astrojs/cloudflare` adapter, `node
 
 ```jsonc
 {
-  "r2_buckets": [{ "binding": "R2_BUCKET", "bucket_name": "boilerplate-uploads" }],
+  "r2_buckets": [{ "binding": "R2_BUCKET", "bucket_name": "mejuah-uploads" }],
   "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "local-hyperdrive" }]
 }
 ```

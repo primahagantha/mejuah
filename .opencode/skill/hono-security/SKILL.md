@@ -1,4 +1,5 @@
 ---
+
 name: hono-security
 description: Fixed Hono middleware pipeline and error envelope. Use when touching middleware, CORS, origin, or errors.
 ---

@@ -1,4 +1,5 @@
 ---
+
 name: web-perf-lighthouse
 description: Measure web performance with Lighthouse CI and lab traces on this boilerplate, then fix the finding with the best cost-benefit ratio.
 ---

@@ -1,4 +1,5 @@
 ---
+
 description: Implement Hono API routes, middleware, Drizzle queries, auth, storage, and email. Use for any /api change, schema, or server bug.
 mode: subagent
 ---

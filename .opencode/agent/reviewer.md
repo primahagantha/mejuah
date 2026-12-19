@@ -1,4 +1,5 @@
 ---
+
 description: Review diffs for invariants, types, and tests on this boilerplate. Use for pre-commit and pre-push checks.
 mode: subagent
 ---

@@ -1,6 +1,6 @@
 ---
-description: Build this boilerplate for a deploy target (node, vercel, or cloudflare).
----
+
+## description: Build this boilerplate for a deploy target (node, vercel, or cloudflare).
 
 # /deploy <target>
 

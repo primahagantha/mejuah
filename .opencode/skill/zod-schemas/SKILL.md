@@ -1,4 +1,5 @@
 ---
+
 name: zod-schemas
 description: Zod validation with the shared validationHook. Use for any request/response schema.
 ---

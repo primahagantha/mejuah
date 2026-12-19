@@ -1,4 +1,5 @@
 ---
+
 name: hono-rpc
 description: Type-safe Hono API consumed via hc<AppType> RPC. Use when adding or changing any /api route.
 ---

@@ -1,4 +1,5 @@
 ---
+
 name: wcag-a11y
 description: Ship WCAG 2.2 AA interfaces on this boilerplate using axe-core automation plus targeted manual checks.
 ---

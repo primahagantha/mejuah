@@ -1,4 +1,5 @@
 ---
+
 name: astro-islands
 description: Astro shell with React 19 interactive islands. Use when adding pages, layouts, or islands.
 ---
